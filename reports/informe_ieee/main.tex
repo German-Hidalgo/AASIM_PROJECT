@@ -1,0 +1,858 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{icomma}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figuras/}}
+
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\begin{document}
+
+\title{AASIM: estimación continua de la presión arterial sistólica sin manguito a partir de ECG y PPG en PulseDB v2.0}
+
+\author{Juan~Manuel~Buitrago,
+        Luis~Carlos~Rocha
+        y~German~Alberto~Hidalgo
+\thanks{Los autores pertenecen a la Escuela Colombiana de Ingeniería Julio Garavito, Bogotá, Colombia. Trabajo final del curso ASIM, noviembre de 2026.}
+\thanks{Juan Manuel Buitrago estuvo a cargo de la validación clínica y hemodinámica, Luis Carlos Rocha de la ingeniería de señales y modelos, y German Alberto Hidalgo de la ética, la gobernanza y la relación con los pacientes.}}
+
+\markboth{Escuela Colombiana de Ingeniería, Curso ASIM, noviembre de 2026}%
+{Buitrago, Rocha y Hidalgo: AASIM, estimación de PAS sin manguito}
+
+\maketitle
+
+\begin{abstract}
+La medición de la presión arterial con manguito es intermitente y deja intervalos sin información entre una toma y la siguiente. Este trabajo presenta AASIM, un software académico de investigación que opera en modo sombra y estima la presión arterial sistólica en ventanas de 10~s a partir del electrocardiograma y la fotopletismografía, usando 500 sujetos de PulseDB v2.0 provenientes de MIMIC-III y VitalDB. El flujo incluye partición estricta por paciente, una compuerta de calidad de señal que rechazó el 16,7~\% de las ventanas, la corrección de un retardo instrumental del monitor de 576~ms en MIMIC y 720~ms en VitalDB, y una escalera de modelos que va desde un predictor de la media hasta redes LSTM y un modelo fundacional de PPG. Sin calibración ningún modelo superó de forma útil a la media de la cohorte, con un MAE de 18,63~mmHg frente a 19,58~mmHg y un veredicto de ausencia de señal en la prueba con etiquetas barajadas. Con una calibración inicial de tres ventanas, un LightGBM que predice el cambio de presión a partir del cambio de las variables alcanzó un MAE de 12,88~mmHg, un sesgo de $-1{,}23$~mmHg, una correlación de 0,777 y un AUC de 0,890 para hipertensión en un conjunto de prueba congelado de 72 pacientes evaluado una sola vez. La desviación estándar del error, de 16,56~mmHg, duplica el límite de 8~mmHg de la norma AAMI e ISO 81060-2, el error crece con el tiempo desde la calibración y el modelo subestima las subidas agudas. Por estas razones la matriz de decisión del proyecto concluye NO\_GO para uso clínico, mientras se demuestra que la calibración convierte un problema sin señal en uno con señal fisiológica medible.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Presión arterial sin manguito, electrocardiograma, fotopletismografía, tiempo de llegada del pulso, PulseDB, LightGBM, calibración, software como dispositivo médico, equidad algorítmica.
+\end{IEEEkeywords}
+
+\section{Introducción}
+
+\IEEEPARstart{L}{a} presión arterial es una de las variables fisiológicas más vigiladas en los servicios hospitalarios. En la práctica cotidiana se mide con un esfigmomanómetro de manguito que toma lecturas cada cierto tiempo, de modo que entre una medición y la siguiente el equipo clínico no sabe lo que ocurre con el paciente. Esos intervalos son puntos ciegos en los que puede desarrollarse una crisis hipertensiva sin que nadie lo note a tiempo. La presión invasiva medida con catéter arterial resuelve el problema de la continuidad, pero solo se usa en unidades de cuidado intensivo y quirófanos por su carácter invasivo y sus riesgos.
+
+Las tecnologías sin manguito buscan estimar la presión de forma continua a partir de señales que ya se registran de rutina, como el electrocardiograma, ECG, y la fotopletismografía, PPG, que es la señal óptica del sensor que se coloca en el dedo. La base física de estas propuestas es el tiempo que tarda la onda de pulso en viajar por el árbol arterial, que depende de la rigidez de la pared y por lo tanto de la presión \cite{mukkamala2015}. El interés por estos métodos ha crecido con la disponibilidad de grandes bases de datos públicas, entre ellas PulseDB, que reúne segmentos sincronizados de ECG, PPG y presión arterial invasiva provenientes de MIMIC-III y VitalDB \cite{wang2023pulsedb,johnson2016mimic,lee2022vitaldb}.
+
+Un problema recurrente en la literatura es que muchos resultados optimistas dependen de la forma en que se separan los datos. Cuando un mismo paciente aparece en entrenamiento y en prueba, los modelos aprenden a reconocer a la persona y no la relación fisiológica, y los errores reportados resultan mucho menores que los que se obtendrían con un paciente nuevo \cite{wang2023pulsedb,moulaeifard2025}. Por esa razón este proyecto se planteó desde el inicio con una partición estricta por paciente y con un conjunto de prueba congelado que se evaluó una sola vez.
+
+El objetivo de AASIM es estimar la presión arterial sistólica, PAS, en ventanas de 10~s a partir de ECG y PPG, con la meta clínica de anticipar crisis hipertensivas entre 15 y 30 minutos antes de que se detecten con el manguito. El sistema se concibe como un software como dispositivo médico, SaMD, de carácter académico, que funciona en modo sombra. Esto significa que procesa registros ya grabados y que su salida nunca llega al personal clínico, de manera que se trata de una prueba de concepto no apta para diagnóstico.
+
+El trabajo se organizó alrededor de tres preguntas guía. La primera es si existe señal hemodinámica útil en la combinación de ECG y PPG cuando no se dispone de ninguna referencia del paciente. La segunda es qué cambia cuando se cuenta con una toma inicial con manguito que sirva de calibración. La tercera es si el sistema resultante es lo bastante seguro para avanzar hacia una evaluación clínica. Las contribuciones principales son la identificación y corrección de un retardo instrumental en PulseDB que invalidaba el tiempo de llegada del pulso absoluto, una evaluación libre de fuga que compara nueve familias de modelos en dos regímenes de uso, y un proceso de decisión regulatoria explícito que concluyó con un veredicto negativo justificado.
+
+El resto del documento se organiza así. La sección II resume el fundamento fisiológico y los criterios normativos. La sección III presenta el planteamiento del problema y los requisitos. La sección IV describe los datos, el preprocesamiento, los modelos y el protocolo de evaluación. La sección V reporta los resultados, la sección VI los discute, la sección VII presenta las limitaciones y la hoja de ruta, y la sección VIII cierra con las conclusiones.
+
+\section{Marco teórico}
+
+\subsection{Definiciones de presión}
+
+La presión arterial sistólica corresponde al pico de presión durante la eyección ventricular y la diastólica, PAD, al valor mínimo durante la relajación. La presión de pulso es la diferencia entre ambas,
+\begin{equation*}
+\mathrm{PP} = \mathrm{PAS} - \mathrm{PAD},
+\end{equation*}
+y la presión arterial media se aproxima como $\mathrm{PAM} \approx \mathrm{PAD} + \mathrm{PP}/3$. Todas las magnitudes se expresan en milímetros de mercurio, mmHg. En este trabajo la variable objetivo es la PAS de cada ventana de 10~s, y la hipertensión se define como PAS igual o superior a 140~mmHg.
+
+\subsection{Tiempo de llegada del pulso y rigidez arterial}
+
+El tiempo de llegada del pulso, PAT, se mide desde la onda R del ECG hasta el pie de la onda de PPG en la periferia. Se descompone en dos términos,
+\begin{equation*}
+\mathrm{PAT} = \mathrm{PEP} + \mathrm{PTT}, \qquad \mathrm{PTT} = \frac{L}{\mathrm{PWV}},
+\end{equation*}
+donde PEP es el periodo de pre-eyección cardiaca, PTT el tiempo de tránsito arterial, $L$ la longitud del trayecto y PWV la velocidad de la onda de pulso. La ecuación de Moens-Korteweg relaciona esta velocidad con las propiedades de la pared arterial,
+\begin{equation*}
+\mathrm{PWV} = \sqrt{\frac{E\,h}{2\,r\,\rho}}, \qquad E = E_0\, e^{\zeta P},
+\end{equation*}
+donde $E$ es el módulo elástico, $h$ el espesor de la pared, $r$ el radio del vaso, $\rho$ la densidad de la sangre, $E_0$ la rigidez basal y $\zeta$ un coeficiente propio de cada vaso. De aquí se desprende la cadena causal que motiva el uso del PAT. Si la PAS aumenta, la pared se vuelve más rígida, la onda viaja más rápido, el PTT se acorta y el PAT disminuye. Por lo tanto se espera una correlación negativa entre PAT y PAS \cite{mukkamala2015}. Estas relaciones provienen de la literatura general y no son cifras del repositorio.
+
+\subsection{Criterios de acuerdo clínico}
+
+La validación de tensiómetros se rige por la norma AAMI e ISO 81060-2, que exige que la media del error, ME, no supere 5~mmHg en valor absoluto y que la desviación estándar del error, SDE, no supere 8~mmHg \cite{iso81060}. El protocolo de la British Hypertension Society, BHS, asigna grados de A a D según el porcentaje de errores que caen dentro de 5, 10 y 15~mmHg \cite{obrien1993bhs}. El acuerdo entre métodos se representa con el análisis de Bland-Altman, cuyos límites de acuerdo son
+\begin{equation*}
+\mathrm{LoA} = \mathrm{ME} \pm 1{,}96\,\mathrm{SDE},
+\end{equation*}
+y que muestra el error de cada medición frente a su magnitud \cite{bland1986}.
+
+\section{Planteamiento del problema y requisitos}
+
+\subsection{Pregunta PICO y metas}
+
+La pregunta clínica se formuló con el esquema PICO que se muestra en la Tabla~\ref{tab:pico}. Las metas de la primera fase se fijaron con base en los criterios normativos y se resumen en la Tabla~\ref{tab:metas}.
+
+\begin{table}[!t]
+\caption{Pregunta clínica en formato PICO}
+\label{tab:pico}
+\centering
+\begin{tabular}{@{}cL{0.80\columnwidth}@{}}
+\toprule
+\textbf{Elemento} & \textbf{Definición} \\
+\midrule
+P & Adultos con ECG y presión arterial registrados de forma simultánea \\
+I & SaMD de aprendizaje automático sobre la morfología y la temporalidad de ECG y PPG \\
+C & Esfigmomanómetro validado o presión arterial invasiva de referencia \\
+O & MAE, RMSE y porcentaje de estimaciones dentro del rango clínico \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Metas cuantitativas de la fase 1}
+\label{tab:metas}
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Indicador} & \textbf{Umbral} \\
+\midrule
+MAE de PAS y PAD & $\le 5$ mmHg \\
+RMSE & $\le 8$ mmHg \\
+Correlación con el comparador & $\ge 0{,}85$ \\
+Latencia de extremo a extremo & $\le 5$ s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Requisitos, riesgos y supuestos}
+
+Antes de construir el sistema se definieron los requisitos funcionales, los no funcionales, los riesgos y los supuestos, que se listan en la Tabla~\ref{tab:req}. Entre ellos destaca el requisito RF4, según el cual el sistema debe advertir cuando la señal es de mala calidad y suspender la inferencia en lugar de entregar un número poco confiable. La Fig.~\ref{fig:stake} muestra el mapa de actores y su relación con los requisitos. Toda decisión de diseño posterior puede rastrearse hasta esta tabla.
+
+\begin{table}[!t]
+\caption{Requisitos, riesgos y supuestos del sistema}
+\label{tab:req}
+\centering
+\begin{tabular}{@{}lL{0.76\columnwidth}@{}}
+\toprule
+\textbf{Id} & \textbf{Descripción} \\
+\midrule
+RF1 & Procesar la señal y extraer características \\
+RF2 & Estimar la PAS, extensible a PAD y PAM \\
+RF3 & Comparar contra un dispositivo de referencia \\
+RF4 & Advertir señal de mala calidad y suspender la inferencia \\
+\midrule
+RNF1 & Confidencialidad y seudonimización \\
+RNF2 & Latencia de extremo a extremo de 5 s o menos \\
+RNF3 & Hardware accesible y de costo razonable \\
+RNF4 & Robustez ante cambios de impedancia y de electrodo \\
+\midrule
+R1 a R4 & Ruido, sesgo en subgrupos, variabilidad entre dispositivos y mala interpretación de la salida \\
+S1 a S4 & Registros confiables, volumen suficiente, sincronía entre señales y muestra representativa \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{stakeholders.jpeg}
+\caption{Mapa de actores y requisitos definido en la fase 1 del proyecto.}
+\label{fig:stake}
+\end{figure*}
+
+\section{Materiales y métodos}
+
+\subsection{Flujo general}
+
+La Fig.~\ref{fig:flujo} resume el flujo completo del proyecto. Los datos entran desde PulseDB, pasan por limpieza y control de calidad, se transforman en una tabla analítica base, ABT, y se evalúan por dos rutas. La ruta A corresponde al régimen sin calibrar o poblacional y la ruta B al modo calibrado con tres ventanas de referencia. Solo la ruta B llegó al conjunto de prueba congelado, porque la ruta A fue detenida por la compuerta de señal descrita más adelante. El cierre del flujo es una validación de extremo a extremo con pacientes sintéticos y una compuerta regulatoria que produce el veredicto final.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  node distance=3.2mm,
+  caja/.style={draw=blue!60!black, fill=blue!6, rounded corners=2pt, align=center, font=\scriptsize, text width=0.86\columnwidth, inner sep=3pt},
+  ruta/.style={draw=green!45!black, fill=green!6, rounded corners=2pt, align=center, font=\scriptsize, text width=0.40\columnwidth, inner sep=3pt},
+  freno/.style={draw=red!70!black, dashed, fill=red!5, rounded corners=2pt, align=center, font=\scriptsize, text width=0.40\columnwidth, inner sep=3pt},
+  flecha/.style={-{Stealth[length=2mm]}, thick, blue!60!black}]
+\node[caja] (a) {\textbf{1. Entrada}\\ PulseDB v2.0, 5.361 sujetos, 125 Hz, ventanas de 10 s\\ ECG y PPG como entrada, ABP solo como etiqueta\\ Seudonimización y partición por paciente 70, 15 y 15};
+\node[caja, below=of a] (b) {\textbf{2. Limpieza y calidad}\\ Censura hemodinámica del 3,09 \%\\ Butterworth causal de 0,5 a 8 Hz sin el primer segundo\\ Compuerta SQI con rechazo del 16,7 \%};
+\node[caja, below=of b] (c) {\textbf{3. Extracción y ABT}\\ PAT reparada entre 0,30 y 1,20 s, validez de 32,5 \% a 98,9 \%\\ Poda de 96 a 37 variables, ABT v1.3.0 con 490 pacientes};
+\node[freno, below left=4mm and -0.43\columnwidth of c] (ra) {\textbf{Ruta A sin calibrar}\\ Dummy, lineal, Ridge, SVR, Random Forest, LightGBM, MLP, LSTM y PaPaGei-S\\ Puerta D3 SIN\_SENAL};
+\node[ruta, below right=4mm and -0.43\columnwidth of c] (rb) {\textbf{Ruta B calibrada}\\ Ventanas 1 a 3 como referencia\\ LightGBM sobre $\Delta x$\\ MAE de validación 12,66 mmHg};
+\path (ra.south) ++(0,-6mm) coordinate (tmp);
+\node[caja, anchor=north] (e) at (c.center |- tmp) {\textbf{5. Validación y decisión}\\ Test congelado de 72 pacientes y 1.271 ventanas, MAE 12,88 mmHg\\ Prueba E2E con 40 sintéticos y compuerta regulatoria\\ \textbf{Veredicto NO\_GO}};
+\draw[flecha] (a) -- (b);
+\draw[flecha] (b) -- (c);
+\draw[flecha] (c.south) -- ++(0,-1.5mm) -| (ra.north);
+\draw[flecha] (c.south) -- ++(0,-1.5mm) -| (rb.north);
+\draw[flecha, green!45!black] (rb.south) -- (rb.south |- e.north);
+\draw[-{Stealth[length=2mm]}, thick, red!70!black, dashed] (ra.south) -- (ra.south |- e.north);
+\end{tikzpicture}
+\caption{Diagrama de flujo integral del proyecto. La línea verde indica la ruta evaluada en el conjunto de prueba congelado y la línea roja discontinua la ruta detenida por la compuerta de señal.}
+\label{fig:flujo}
+\end{figure}
+
+\subsection{Base de datos y embudo de selección}
+
+Se utilizó PulseDB v2.0, que contiene 5.361 sujetos y 5.245.454 segmentos de 10~s muestreados a 125~Hz, de los cuales 2.423 sujetos provienen de MIMIC-III, una cohorte de cuidado intensivo, y 2.938 de VitalDB, una cohorte quirúrgica \cite{wang2023pulsedb,johnson2016mimic,lee2022vitaldb}. Por capacidad de cómputo se trabajó con una muestra balanceada de 500 sujetos, 250 de cada fuente. La Tabla~\ref{tab:embudo} resume el embudo desde el catálogo completo hasta los conjuntos evaluables.
+
+\begin{table*}[!t]
+\caption{Embudo de datos desde PulseDB v2.0 hasta los conjuntos evaluables}
+\label{tab:embudo}
+\centering
+\begin{tabular}{@{}lccL{0.42\textwidth}@{}}
+\toprule
+\textbf{Etapa} & \textbf{Pacientes} & \textbf{Ventanas} & \textbf{Detalle} \\
+\midrule
+Catálogo PulseDB v2.0 & 5.361 & 5.245.454 & 125 Hz y ventanas de 10 s, MIMIC-III 2.423 y VitalDB 2.938 \\
+Muestra de ondas & 500 & 12.054 & 250 MIMIC y 250 VitalDB, partición 350, 76 y 74 \\
+ABT v1.3.0 & 490 & 10.037 & 343 de entrenamiento, 74 de validación y 73 de prueba, 37 variables \\
+Desarrollo, entrenamiento y validación & 417 & 8.549 & Escalera de modelos y validación cruzada agrupada por paciente \\
+Evaluables en modo calibrado con $k=3$ & 73 val y 72 test & 1.280 y 1.271 & Un paciente por partición con tres ventanas o menos queda sin ventanas tras calibrar \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+El conjunto de prueba de la ABT contiene 36 pacientes de MIMIC y 37 de VitalDB, 41 hombres y 32 mujeres, con 1.488 ventanas. En el modo calibrado las tres primeras ventanas de cada paciente se usan como referencia y no se evalúan, lo que reduce las ventanas evaluables de 1.488 a 1.271 y los pacientes de 73 a 72. La ABT se identifica con un resumen SHA-256 que empieza por 28bb33de y termina en 7ab1b, de modo que cualquier tercero puede verificar que trabaja con la misma tabla.
+
+\subsection{Arquitectura contra la fuga de información}
+
+Todos los pacientes se seudonimizaron con códigos del tipo SUBJ-xxxxx y la tabla de correspondencia se mantuvo fuera del control de versiones. La partición se hizo por paciente en proporciones de 70, 15 y 15~\%, con intersección vacía entre conjuntos. Los filtros son causales, la selección de modelos se hizo solo en validación, el ajuste de hiperparámetros y la validación cruzada solo en entrenamiento, y el conjunto de prueba se congeló con la semilla 20260920 para una única evaluación.
+
+Para demostrar empíricamente la necesidad de esta arquitectura se entrenó un Random Forest bajo tres esquemas, cuyos resultados aparecen en la Tabla~\ref{tab:fuga}. Al partir por ventana el MAE es de 10,68~mmHg, mientras que al partir por paciente sube a 18,43~mmHg, muy cerca de los 19,39~mmHg obtenidos con etiquetas barajadas. La diferencia de 7,75~mmHg es una ilusión. Cuando el mismo paciente está en entrenamiento y en prueba, el modelo memoriza su identidad y no su fisiología. Repetir el procedimiento con la misma semilla produjo una diferencia absoluta de MAE igual a cero, lo que confirma la reproducibilidad del flujo.
+
+\begin{table}[!t]
+\caption{Prueba empírica de memorización con Random Forest}
+\label{tab:fuga}
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Esquema de partición} & \textbf{MAE mmHg} \\
+\midrule
+Aleatorio por ventana & 10,68 \\
+Estricto por paciente & 18,43 \\
+Etiquetas barajadas & 19,39 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Censura clínica y compuerta de calidad}
+
+Primero se censuraron las etiquetas fisiológicamente inverosímiles del catálogo. Como muestra la Tabla~\ref{tab:censura}, se descartaron las lecturas con PAD menor de 40~mmHg, presión de pulso menor de 20~mmHg o PAS menor de 70~mmHg, que en conjunto suman el 3,09~\% de 162.337 lecturas.
+
+\begin{table}[!t]
+\caption{Censura de etiquetas en el catálogo}
+\label{tab:censura}
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Criterio} & \textbf{Porcentaje} \\
+\midrule
+PAD $< 40$ mmHg & 2,40 \\
+Presión de pulso $< 20$ mmHg & 0,69 \\
+PAS $< 70$ mmHg & 0,24 \\
+Total sobre 162.337 lecturas & 3,09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La PPG se filtró con un Butterworth causal pasabanda de 0,5 a 8~Hz y se descartó el primer segundo de cada ventana para eliminar el transitorio del filtro. La presión invasiva nunca entra al modelo y se usa solo como etiqueta. A continuación se aplicó la compuerta de calidad que implementa el requisito RF4. Una ventana se acepta cuando cumple de forma simultánea
+\begin{equation*}
+\mathrm{bSQI} \ge 0{,}70, \quad \mathrm{kSQI} \ge 4{,}0, \quad \mathrm{pSQI} \ge 0{,}50,
+\end{equation*}
+donde bSQI mide la concordancia entre dos detectores de latidos \cite{li2012sqi}, kSQI se basa en la curtosis de la señal y pSQI en la proporción de potencia espectral en la banda fisiológica \cite{elgendi2016sqi}.
+
+La Tabla~\ref{tab:sqi} resume el efecto de la compuerta. El rechazo global fue de 16,7~\%, con 18,6~\% en MIMIC y 14,7~\% en VitalDB, y la pérdida neta sumando censura y compuerta fue de 20,7~\%, lo que dejó 10.037 ventanas aceptadas. La auditoría por subgrupos de la Fig.~\ref{fig:rechazo} reveló una alerta de equidad. En los mayores de 65 años se rechazó el 23,4~\% de las ventanas frente al 10,8~\% en los menores, un cociente de 2,17. Esto implica que el sistema podría quedar sin salida con mayor frecuencia en la población que más lo necesita.
+
+\begin{table}[!t]
+\caption{Resultado de la compuerta de calidad en la muestra de 500 sujetos}
+\label{tab:sqi}
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Indicador} & \textbf{Valor} \\
+\midrule
+Rechazo SQI global & 16,7 \% \\
+Rechazo en MIMIC y en VitalDB & 18,6 \% y 14,7 \% \\
+Pérdida neta por censura y SQI & 20,7 \% \\
+Ventanas aceptadas & 10.037 \\
+Rechazo en 65 años o más frente a menores & 23,4 \% y 10,8 \% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{rechazo_por_subgrupo_pulsedb.png}
+\caption{Porcentaje de ventanas rechazadas por la compuerta RF4 en cada subgrupo de la muestra de PulseDB. La línea punteada marca el umbral de alerta de auditoría del 30 \%.}
+\label{fig:rechazo}
+\end{figure}
+
+\subsection{Hallazgo instrumental y corrección del PAT}
+
+Al medir el retardo entre la onda R y el pie de la PPG se encontró que el pulso llegaba a la periferia con una mediana de 576~ms en MIMIC y de 720~ms en VitalDB, cuando el valor fisiológico esperado está entre 200 y 300~ms. La Fig.~\ref{fig:pat} muestra estas distribuciones sobre 49.585 latidos de MIMIC y 39.307 de VitalDB. La desviación estándar entre pacientes fue de 82,2~ms, mientras que dentro de cada paciente fue de solo 14,8~ms. Este patrón indica que el exceso no es fisiológico sino un retardo propio de cada monitor, casi constante para un mismo registro. La consecuencia es central para todo el proyecto. El PAT absoluto no sirve para comparar pacientes entre sí, pero su variación dentro de un mismo paciente sí refleja cambios hemodinámicos.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{diagnostico_pat_MIMIC.png}\\[1mm]
+\includegraphics[width=\columnwidth]{diagnostico_pat_VitalDB.png}
+\caption{Distribución del retardo entre la onda R y el pie de la PPG en MIMIC, arriba, y en VitalDB, abajo. La franja verde marca el rango fisiológico de 200 a 300 ms, la zona rayada la ventana de búsqueda original de 100 a 600 ms y la línea discontinua la mediana.}
+\label{fig:pat}
+\end{figure}
+
+El algoritmo original buscaba el pie de la PPG entre 0,10 y 0,60~s después de la onda R. Con el retardo del monitor esa ventana amputaba los pulsos reales y emparejaba latidos equivocados. La corrección implementada localiza el pie de la PPG como el punto de máxima pendiente en los 0,4~s previos a cada pico, considera retardos entre 0,30 y 1,20~s, estima la moda del retardo de cada registro en intervalos de 8~ms, empareja cada onda R con un único pie dentro de $\pm 60$~ms de esa moda y acepta la ventana solo si contiene al menos cuatro latidos válidos con desviación estándar de 30~ms o menos.
+
+\subsection{Ingeniería y poda de variables}
+
+La primera versión de la ABT contenía 96 variables extraídas de la morfología del ECG y de la PPG, de la variabilidad de la frecuencia cardiaca, HRV, y del PAT. En la versión 1.2.0 se eliminaron 60 variables. Unas tenían correlación absoluta con la PAS inferior a 0,09, como las basadas en wavelets y en matrices de coocurrencia GLCM, otras eran constantes en 10~s, como la potencia de muy baja frecuencia de la HRV, y otras estaban duplicadas. El PAT antiguo se sustituyó por cuatro variables nuevas basadas en la detección corregida. La versión final 1.3.0 agrega edad y sexo y queda con 37 variables.
+
+\subsection{Modelos evaluados}
+
+Los modelos se organizaron en una escalera que va de lo simple a lo complejo, de modo que cada escalón debía superar al anterior con evidencia estadística. Cada modelo respondía a una hipótesis concreta, como se resume en la Tabla~\ref{tab:porque}.
+
+El modelo Dummy predice siempre la media de la cohorte y es la línea base obligatoria. El modelo lineal con solo PAT prueba la hipótesis física clásica derivada de Moens-Korteweg. La regresión Ridge con penalización L2 aporta parsimonia, estabilidad frente a la colinealidad y facilidad de auditoría \cite{hoerl1970ridge}, con $\alpha=10$ en el régimen sin calibrar y $\alpha=100$ en el calibrado. La regresión por vectores de soporte, SVR, explora fronteras no lineales suaves mediante un kernel. El Random Forest captura interacciones no lineales por agregación de árboles \cite{breiman2001rf}. LightGBM es un método de boosting por gradiente \cite{ke2017lightgbm} que se regularizó con tasa de aprendizaje de 0,03, siete hojas, profundidad máxima de tres y parada temprana a las 50 iteraciones sin mejora. El perceptrón multicapa, MLP, implementado en PyTorch, prueba el aprendizaje profundo sobre variables tabulares. La red híbrida LSTM en paralelo con convolución 1D modela la secuencia de latidos y su morfología \cite{hochreiter1997lstm}. Por último, PaPaGei-S es un modelo fundacional de PPG preentrenado de forma autosupervisada, que se usó para probar si el aprendizaje por transferencia supera a la ingeniería manual de características \cite{pillai2025papagei}.
+
+\begin{table*}[!t]
+\caption{Hipótesis, resultado y veredicto de cada modelo, con errores en mmHg}
+\label{tab:porque}
+\centering
+\begin{tabular}{@{}L{0.14\textwidth}L{0.33\textwidth}L{0.27\textwidth}L{0.17\textwidth}@{}}
+\toprule
+\textbf{Modelo} & \textbf{Hipótesis que probaba} & \textbf{Resultado} & \textbf{Veredicto} \\
+\midrule
+Dummy & Línea base, saber si el algoritmo aprende algo más que el promedio de la cohorte & 19,58 en CV5 y 20,96 en val & Referencia mínima \\
+Lineal solo PAT & PAS sube cuando el PAT baja según Moens-Korteweg & 19,46 con AUC 0,537 & Falla por el retardo del monitor \\
+Ridge L2 & Parsimonia, estabilidad ante colinealidad y auditabilidad & 18,98 con núcleo de 7 variables y 13,58 calibrado & Referencia lineal \\
+SVR & Frontera no lineal suave mediante kernel & 20,00 con r de 0,225 en val & Sin mejora y poco interpretable \\
+Random Forest & Interacciones no lineales por bagging & 18,25 con r de 0,302 OOF & Referencia con mayor varianza \\
+LightGBM regularizado & Boosting con complejidad controlada & 18,63 sin calibrar, 12,66 en val y 12,88 en test calibrado & Elegido en modo calibrado \\
+MLP PyTorch & Aprendizaje profundo sobre variables tabulares & Val de 19,66 a 21,81 con train 6,21 & Descartado por sobreajuste desde la época 3 \\
+LSTM y Conv1D & Dinámica temporal y morfología de la secuencia de latidos & 18,99 en val frente a 19,89 del Dummy & Descartado porque memoriza \\
+PaPaGei-S & Transferencia desde un modelo fundacional de PPG & Mejora de 0,40 sin calibrar y 0,05 calibrado & Descartado por aporte marginal \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Formulación del modo calibrado}
+
+En el modo calibrado las tres primeras ventanas de cada paciente actúan como una toma inicial con manguito. Con ellas se calcula el nivel basal de presión y de variables,
+\begin{equation*}
+\mathrm{PAS}_{\mathrm{base}} = \frac{1}{3}\sum_{i=1}^{3}\mathrm{PAS}_i, \qquad x_{\mathrm{base}} = \frac{1}{3}\sum_{i=1}^{3} x_i ,
+\end{equation*}
+y para cada ventana posterior $t \ge 4$ se construye el vector de cambios $\Delta x_t = x_t - x_{\mathrm{base}}$. El modelo LightGBM recibe $\Delta x_t$ y entrega una estimación $\hat{y}_t$ del cambio de presión, de modo que
+\begin{equation*}
+\widehat{\mathrm{PAS}}_t = \mathrm{PAS}_{\mathrm{base}} + \hat{y}_t .
+\end{equation*}
+Las ventanas de calibración nunca se evalúan. Este esquema reproduce el uso real de los dispositivos comerciales sin manguito, que piden una toma inicial y después hacen seguimiento continuo.
+
+La razón por la que este esquema funciona puede verse de forma algebraica. Si $\tau$ es el retardo del monitor,
+\begin{equation*}
+\mathrm{PAT}_t - \mathrm{PAT}_{\mathrm{base}} = \Delta\mathrm{PEP} + \Delta\mathrm{PTT} + \tau_t - \tau_{\mathrm{base}},
+\end{equation*}
+y como $\tau$ es casi constante dentro de un paciente, con desviación estándar de 14,8~ms, el último término es aproximadamente cero. Restar la línea base fija el nivel propio del paciente, cancela el retardo instrumental y reduce la huella del hospital, porque cada paciente se compara consigo mismo.
+
+\subsection{Métricas y protocolo de evaluación}
+
+El error absoluto medio se define como
+\begin{equation*}
+\mathrm{MAE} = \frac{1}{N}\sum_{j=1}^{N}\left|\widehat{\mathrm{PAS}}_j - \mathrm{PAS}_j\right| ,
+\end{equation*}
+y en la escalera se calculó primero por paciente y luego se promedió, para que los pacientes con muchas ventanas no dominaran el resultado. El error escalado MASE es el cociente entre el MAE del modelo y el del Dummy, de modo que valores menores que uno indican mejora. Se reportan además la correlación de Pearson $r$, el sesgo ME, la desviación del error SDE, los límites de acuerdo y, para el tamizaje de hipertensión, el AUC de la curva ROC, la sensibilidad, el valor predictivo positivo y la puntuación F1. Para el acuerdo en tres categorías se usó el coeficiente kappa.
+
+En el régimen sin calibrar la escalera se evaluó con validación cruzada de cinco pliegues agrupada por paciente sobre 417 pacientes de desarrollo, con intervalos de confianza del 95~\% para la mejora frente al Dummy. Un modelo se consideraba aprobado si mejoraba al Dummy con significancia y alcanzaba un AUC de al menos 0,65 para PAS de 140~mmHg o más. Además se definió la Puerta D3, que compara el MAE real con el obtenido al entrenar con etiquetas barajadas para decidir si existe señal aprovechable. En el régimen calibrado la selección se hizo en validación y el modelo elegido se congeló para una única evaluación en prueba.
+
+\subsection{Ética, privacidad y validación de extremo a extremo}
+
+La auditoría ética verificó que no hubiera identificadores originales expuestos ni celdas de resultados con menos de cinco pacientes, y midió la disparidad del MAE entre subgrupos, con límite de 1,25, y la diferencia de igualdad de oportunidad, con límite de 0,10. Para la integración de software se generaron 40 pacientes sintéticos, SINT-001 a SINT-040, cada uno con 12 ventanas de 10~s de ECG y PPG a 125~Hz. El PAT sintético se construyó con la relación $\mathrm{PTT} = \frac{230 - \mathrm{PAS}}{0{,}4}$~ms más un retardo de monitor entre 560 y 600~ms. Estos archivos se cargaron en la interfaz \texttt{interfas\_proyecto.py} para comprobar el flujo completo.
+
+\section{Resultados}
+
+\subsection{Reparación del tiempo de llegada del pulso}
+
+La Tabla~\ref{tab:patimp} compara los indicadores del PAT antes y después de la corrección. La proporción de ventanas de desarrollo con PAT válido pasó de 32,5~\% a 98,9~\%. La correlación entre PAT y PAS pasó de $+0{,}14$, con signo contrario al esperado, a una mediana intra-paciente de $-0{,}362$, y el 80,3~\% de los pacientes presentó correlación negativa. La auditoría inicial había encontrado que solo el 35,1~\% de los latidos tenía un retardo fisiológicamente plausible.
+
+\begin{table}[!t]
+\caption{Impacto de la reparación del PAT en desarrollo}
+\label{tab:patimp}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Indicador} & \textbf{Antes} & \textbf{Ahora} \\
+\midrule
+Ventanas con PAT válido & 32,5 \% & 98,9 \% \\
+$\rho$ entre PAT y PAS & $+0{,}14$ & $-0{,}362$ \\
+Pacientes con $\rho < 0$ & & 80,3 \% \\
+Latidos fisiológicos en la auditoría & 35,1 \% & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:patfuente} separa los resultados por fuente. Ambas bases muestran PAT válido en casi todas las ventanas, retardos medianos muy distintos pero estables dentro de cada paciente y correlaciones intra-paciente negativas, más intensas en VitalDB. Dentro de cada paciente el PAT se comporta como predice la fisiología, y se cumplieron los cuatro criterios de aceptación definidos para la corrección.
+
+\begin{table}[!t]
+\caption{Indicadores del PAT corregido por fuente}
+\label{tab:patfuente}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Indicador} & \textbf{MIMIC} & \textbf{VitalDB} \\
+\midrule
+Pacientes & 205 & 212 \\
+PAT válido & 99,9 \% & 97,8 \% \\
+Retardo mediano & 576 ms & 720 ms \\
+DE intra-paciente & 13,5 ms & 16,5 ms \\
+$\rho$ intra-paciente mediana & $-0{,}265$ & $-0{,}490$ \\
+Pacientes con $\rho < 0$ & 78,7 \% & 81,9 \% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La importancia de variables por permutación, en la Fig.~\ref{fig:imp}, muestra que en el régimen sin calibrar la familia PPG aporta mucho más que el ECG, y que el PAT tiene una contribución cercana a cero. Entre las variables individuales más influyentes aparecen la curtosis de la PPG, los cruces por cero del ECG y la edad.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{importancia_familia.png}
+\caption{Aumento del MAE por paciente al permutar cada familia de variables en el régimen sin calibrar.}
+\label{fig:imp}
+\end{figure}
+
+\subsection{Modelos sin calibración}
+
+La Tabla~\ref{tab:base} presenta los modelos base. El Dummy obtuvo un MAE de 20,96~mmHg en validación. Ridge y SVR quedaron en 19,81 y 20,00~mmHg, y los modelos de árboles evaluados fuera de pliegue alcanzaron 18,76 y 18,25~mmHg con correlaciones menores de 0,31. El MLP empeoró hasta 22,52~mmHg y mostró sobreajuste desde la tercera época, cuando el error de validación pasó de 19,66 a 21,81~mmHg mientras el de entrenamiento seguía bajando. La Fig.~\ref{fig:maemod} resume estos resultados. Ningún modelo se separa de manera clara de la media.
+
+\begin{table}[!t]
+\caption{Familias base sin calibración}
+\label{tab:base}
+\centering
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Modelo} & \textbf{Evaluación} & \textbf{MAE} & \textbf{r} \\
+\midrule
+Dummy & val & 20,96 & 0 \\
+SVR & val & 20,00 & 0,225 \\
+Ridge & val & 19,81 & 0,253 \\
+LightGBM & OOF train & 18,76 & 0,278 \\
+Random Forest & OOF train & 18,25 & 0,302 \\
+MLP PyTorch & OOF train & 22,52 & 0,160 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{mae_por_modelo.png}
+\caption{MAE por modelo con validación cruzada agrupada por sujeto en el régimen sin calibrar.}
+\label{fig:maemod}
+\end{figure}
+
+El estudio de ablación de la Tabla~\ref{tab:abl} confirma que la PPG es la fuente principal de información. Al retirarla el MAE sube de 18,51 a 19,43~mmHg y la correlación cae a 0,099, mientras que retirar la morfología del ECG, el PAT o la HRV casi no cambia el error. Las curvas de aprendizaje de la Fig.~\ref{fig:curva} muestran que LightGBM tiene un error de 8,88~mmHg en entrenamiento frente a 18,71~mmHg en validación, una brecha que indica varianza alta. Además, al aumentar el número de pacientes de entrenamiento hasta 343 el error de validación desciende de 20,42 a 18,67~mmHg sin aplanarse, lo que indica que el desempeño está limitado por la cantidad de datos.
+
+\begin{table}[!t]
+\caption{Ablación por familia de variables}
+\label{tab:abl}
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Variante} & \textbf{MAE mmHg} \\
+\midrule
+Todas las familias & 18,51 \\
+Sin PPG & 19,43 con r de 0,099 \\
+Sin morfología ECG & 18,64 \\
+Sin PAT & 18,61 \\
+Sin HRV & 18,57 \\
+Sin ECG básicas & 18,47 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{curva_tamano_muestra.png}
+\caption{Curva de aprendizaje según el número de pacientes de entrenamiento para LightGBM y Ridge. La línea punteada corresponde a predecir la media en validación.}
+\label{fig:curva}
+\end{figure}
+
+La Tabla~\ref{tab:escalera} presenta la escalera formal sobre 417 pacientes con cinco pliegues. Ridge con un núcleo fisiológico de siete variables y LightGBM regularizado mejoran al Dummy en 0,59 y 0,94~mmHg, con intervalos que no incluyen el cero. Sin embargo, ninguno alcanza el AUC mínimo de 0,65 y por lo tanto ninguno se aprueba. La Puerta D3 comparó el MAE real de 18,57~mmHg con 19,46~mmHg obtenido con etiquetas barajadas. La mejora del 4,57~\% tiene un intervalo de $-0{,}41$ a 2,26~mmHg que incluye el cero, de modo que el resultado fue SIN\_SENAL\_REVISAR\_DATOS.
+
+\begin{table*}[!t]
+\caption{Escalera de modelos sin calibrar con cinco pliegues sobre 417 pacientes}
+\label{tab:escalera}
+\centering
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Escalón} & \textbf{Variables} & \textbf{MAE por paciente} & \textbf{MASE} & \textbf{Mejora frente al Dummy} & \textbf{IC 95 \%} & \textbf{AUC} & \textbf{Aprobado} \\
+\midrule
+Dummy media & 35 & 19,58 & 1,000 & & & 0,500 & No \\
+Ridge núcleo fisiológico & 7 & 18,98 & 0,970 & 0,59 & 0,22 a 0,97 & 0,616 & No por AUC \\
+LightGBM regularizado & 35 & 18,63 & 0,952 & 0,94 & 0,47 a 1,44 & 0,628 & No por AUC \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Redes profundas y modelo fundacional}
+
+La red híbrida LSTM con Conv1D tenía 2.762 parámetros, unos 10,2 por paciente, y se entrenó con una partición de 65, 20 y 15~\% que corresponde a 271, 84 y 62 pacientes. Su mejor época fue la 40, con MAE de validación de 18,99~mmHg frente a 19,89~mmHg del Dummy y AUC de 0,659, sin superar a LightGBM. El análisis de normas L2 de pesos y gradientes por capa, en la Fig.~\ref{fig:pesos}, mostró que la cabeza de latido de la LSTM y la cuarta capa de fusión crecían mientras el gradiente se apagaba, una firma de memorización.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{pesos_por_capa_hibrida.png}
+\caption{Norma L2 de pesos, izquierda, y de gradientes, derecha, por capa de la red híbrida a lo largo de las épocas.}
+\label{fig:pesos}
+\end{figure}
+
+PaPaGei-S se evaluó en ambos regímenes, como resume la Tabla~\ref{tab:papagei}. Sin calibrar redujo el MAE de 18,64 a 18,23~mmHg, con intervalo de 0,23 a 0,58~mmHg, y elevó el AUC de validación cruzada de diez pliegues de 0,651 a 0,671, como se ve en la Fig.~\ref{fig:papagei}. En el modo calibrado su aporte fue de 0,05~mmHg con un intervalo que incluye el cero. Como no alcanzó el umbral de AUC de 0,70 y fue preentrenado con ondas de VitalDB y MIMIC-III, por lo que pudo haber visto señales de estos mismos pacientes aunque nunca su presión, no se adoptó. Las variables fisiológicas explícitas ofrecen casi el mismo desempeño con mayor transparencia regulatoria.
+
+\begin{table}[!t]
+\caption{Efecto de PaPaGei-S en ambos regímenes}
+\label{tab:papagei}
+\centering
+\begin{tabular}{@{}lL{0.30\columnwidth}L{0.30\columnwidth}@{}}
+\toprule
+\textbf{Régimen} & \textbf{Efecto en MAE} & \textbf{Otros} \\
+\midrule
+Sin calibrar & 18,64 a 18,23, IC 0,23 a 0,58 & AUC CV10 de 0,651 a 0,671 \\
+Calibrado & 0,05, IC $-0{,}17$ a 0,30 & Aporte nulo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\columnwidth]{roc_lightgbm_con_sin_papagei.png}
+\caption{Curvas ROC de LightGBM para PAS de 140 mmHg o más con y sin embeddings de PaPaGei-S en validación cruzada de diez pliegues por paciente.}
+\label{fig:papagei}
+\end{figure}
+
+\subsection{Regresión a la media y huella de dominio}
+
+El modelo sin calibrar comprime sus predicciones hacia la media de la cohorte. La pendiente entre lo predicho y lo real fue de 0,61 y el rango predicho se limitó a valores entre 115 y 137~mmHg. Como muestra la Fig.~\ref{fig:errpas}, el error se vuelve cada vez más negativo a medida que aumenta la PAS real. En pacientes con PAS de 140~mmHg o más el MAE fue de 25,69~mmHg con un sesgo de $-24{,}58$~mmHg, y con PAS de 160~mmHg o más el error medio llegó a $-36{,}29$~mmHg. El acuerdo en tres categorías tuvo un kappa de 0,15. En términos clínicos, el modelo tendería a tranquilizar justamente en los pacientes más graves.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\columnwidth]{error_vs_pas_dev.png}
+\caption{Error de predicción frente a la PAS real en desarrollo para el modelo sin calibrar. La curva roja es la media por intervalos de 10 mmHg.}
+\label{fig:errpas}
+\end{figure}
+
+Un clasificador adversarial entrenado para distinguir la fuente alcanzó un AUC de 1,00, lo que demuestra que las variables delatan si la ventana proviene de cuidado intensivo o de quirófano. El efecto sobre el error es pequeño. Las brechas al evaluar fuera de la fuente de entrenamiento fueron de 1,13 y 0,67~mmHg, según la Fig.~\ref{fig:dominio}, y el conjunto de prueba está balanceado. Aun así se registró como riesgo abierto con una puntuación de probabilidad por severidad de 9, con la mitigación MIT-04 de no usar el sistema fuera de cuidado intensivo o quirófano y de vigilar la deriva con el índice PSI.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.75\columnwidth]{dominio_fuente.png}
+\caption{MAE por paciente dentro de la fuente y fuera de la fuente al transferir entre MIMIC y VitalDB.}
+\label{fig:dominio}
+\end{figure}
+
+\subsection{Modo calibrado en validación}
+
+La Tabla~\ref{tab:val} compara cinco variantes en validación con 73 pacientes y 1.280 ventanas. La referencia del régimen es solo calibración, que repite la PAS basal y obtiene 14,61~mmHg. Las regresiones Ridge quedan alrededor de 13,5~mmHg y LightGBM con PAT alcanza 12,66~mmHg, el menor error, la menor dispersión y el mayor AUC. El cambio del PAT aporta 0,71~mmHg en LightGBM y solo 0,07~mmHg en Ridge, lo que sugiere una relación no lineal. Ninguna variante cumple el criterio AAMI. LightGBM con PAT se congeló para la evaluación única en prueba.
+
+\begin{table}[!t]
+\caption{Resultados del modo calibrado en validación con 73 pacientes y 1.280 ventanas}
+\label{tab:val}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Modelo} & \textbf{MAE} & \textbf{ME $\pm$ DE} & \textbf{AAMI} & \textbf{AUC v} & \textbf{AUC p} \\
+\midrule
+Solo calibración & 14,61 & $-1{,}97 \pm 21{,}40$ & No & 0,800 & 0,825 \\
+Ridge con PAT & 13,58 & $-1{,}27 \pm 19{,}18$ & No & 0,832 & 0,863 \\
+Ridge sin PAT & 13,51 & $-1{,}16 \pm 19{,}09$ & No & 0,840 & 0,872 \\
+LightGBM sin PAT & 13,37 & $-0{,}63 \pm 19{,}09$ & No & 0,848 & 0,883 \\
+LightGBM con PAT & 12,66 & $-1{,}01 \pm 17{,}72$ & No & 0,858 & 0,886 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluación en el conjunto de prueba congelado}
+
+La Tabla~\ref{tab:test} presenta la evaluación única en 72 pacientes y 1.271 ventanas nunca vistas. El MAE fue de 12,88~mmHg frente a 15,01~mmHg de solo calibración, una mejora de 2,13~mmHg. El sesgo fue de $-1{,}23$~mmHg, la SDE de 16,56~mmHg, la correlación de 0,777 y el AUC por paciente de 0,890. Los valores replican lo observado en validación, lo que indica que no hubo ajuste involuntario al conjunto de prueba. La Fig.~\ref{fig:disp} muestra la dispersión entre la PAS predicha y la de referencia.
+
+\begin{table}[!t]
+\caption{LightGBM calibrado en validación y en prueba congelada}
+\label{tab:test}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Métrica} & \textbf{Val} & \textbf{Test} \\
+\midrule
+MAE del modelo & 12,66 & 12,88 \\
+MAE solo calibración & 14,61 & 15,01 \\
+Sesgo ME & $-1{,}01$ & $-1{,}23$ \\
+DE del error SDE & 17,72 & 16,56 \\
+Correlación r & 0,743 & 0,777 \\
+AUC por paciente & 0,886 & 0,890 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\columnwidth]{test_dispersion_pas_calibrado.png}
+\caption{PAS predicha por el modo calibrado frente a la PAS de referencia ABP en el conjunto de prueba, con r de 0,777 y MAE de 12,88 mmHg.}
+\label{fig:disp}
+\end{figure}
+
+\subsection{Acuerdo clínico}
+
+La Fig.~\ref{fig:ba} presenta el análisis de Bland-Altman en prueba y la Tabla~\ref{tab:aami} lo contrasta con la norma. El sesgo de 1,23~mmHg en valor absoluto cumple el límite de 5~mmHg, pero la SDE de 16,56~mmHg es 2,07 veces el límite de 8~mmHg. Los límites de acuerdo van de $-33{,}69$ a $+31{,}23$~mmHg, un intervalo demasiado amplio para uso clínico, ya que una persona con 120~mmHg podría aparecer con valores cercanos a 90 o a 150~mmHg. En el protocolo BHS el modelo sin calibrar obtuvo grado D en desarrollo, y el repositorio no calcula el grado del modo calibrado.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\columnwidth]{test_bland_altman_calibrado.png}
+\caption{Diagrama de Bland-Altman del modo calibrado en el conjunto de prueba con 1.271 ventanas.}
+\label{fig:ba}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Comparación con la norma AAMI e ISO 81060-2 en prueba}
+\label{tab:aami}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Criterio} & \textbf{Norma} & \textbf{Test} & \textbf{Estado} \\
+\midrule
+$|\mathrm{ME}|$ & $\le 5$ & 1,23 & Cumple \\
+SDE & $\le 8$ & 16,56 & Falla por 2,07 veces \\
+LoA & & $+31{,}23$ y $-33{,}69$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tamizaje de hipertensión}
+
+Como tarea binaria de detección de PAS de 140~mmHg o más, el modelo calibrado obtuvo los resultados de la Tabla~\ref{tab:hta}. El AUC fue de 0,890 por paciente y 0,893 por ventana, frente a 0,869 de solo calibración. La sensibilidad por paciente fue de 0,750, es decir, se detectan tres de cada cuatro hipertensos, el valor predictivo positivo de 0,625 y el F1 de 0,682. La matriz de confusión por paciente, en la Fig.~\ref{fig:cm}, contiene 43 verdaderos negativos, 9 falsos positivos, 5 falsos negativos y 15 verdaderos positivos. La Fig.~\ref{fig:roc} muestra las curvas ROC correspondientes. Cabe aclarar que el AUC mide discriminación entre grupos y no precisión continua en mmHg.
+
+\begin{table}[!t]
+\caption{Tamizaje de hipertensión con PAS de 140 mmHg o más en prueba}
+\label{tab:hta}
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Métrica} & \textbf{Valor} \\
+\midrule
+AUC por paciente & 0,890 \\
+AUC por ventana & 0,893 \\
+AUC solo calibración por paciente & 0,869 \\
+Sensibilidad por paciente & 0,750 \\
+VPP por paciente & 0,625 \\
+F1 por paciente & 0,682 \\
+VN, FP, FN y VP & 43, 9, 5 y 15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{test_matriz_confusion_calibrado.png}
+\caption{Matrices de confusión del modo calibrado en prueba por ventana, izquierda, y por paciente, derecha.}
+\label{fig:cm}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\columnwidth]{test_roc_curva_calibrado.png}
+\caption{Curvas ROC para la detección de hipertensión en el modo calibrado en prueba, por paciente, por ventana y para solo calibración.}
+\label{fig:roc}
+\end{figure}
+
+\subsection{Decaimiento temporal}
+
+La Fig.~\ref{fig:decay} muestra el MAE en función de la distancia a la calibración. En prueba el error crece de cerca de 9~mmHg en la primera ventana posterior a la calibración a cerca de 16~mmHg en la ventana 18, unos tres minutos después. Desde la segunda ventana el modelo se mantiene por debajo de solo calibración, lo que confirma que aporta información, pero la calibración caduca y se necesita un protocolo de recalibración periódica con manguito a intervalos fijos y ante cambios bruscos detectados.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\columnwidth]{test_decaimiento_error_calibrado.png}
+\caption{MAE en función del número de ventanas transcurridas desde la calibración en el conjunto de prueba, para el modelo LightGBM y para solo calibración. La línea verde marca el estándar AAMI de 8 mmHg.}
+\label{fig:decay}
+\end{figure}
+
+\subsection{Comparación entre regímenes}
+
+La Tabla~\ref{tab:comp} contrasta los dos regímenes en todas las dimensiones evaluadas. La calibración convierte un problema sin señal en uno con señal, porque fija el nivel basal y cancela el retardo del monitor. Aun así, la dispersión del error duplica el límite normativo. Debe tenerse en cuenta que las cifras sin calibrar provienen de validación cruzada de desarrollo y las calibradas de validación y prueba, de modo que la comparación es orientativa y no pareada.
+
+\begin{table*}[!t]
+\caption{Comparación directa entre el modelo sin calibrar y el modelo calibrado}
+\label{tab:comp}
+\centering
+\begin{tabular}{@{}L{0.18\textwidth}L{0.36\textwidth}L{0.38\textwidth}@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Sin calibrar, LightGBM regularizado} & \textbf{Calibrado con $k=3$, LightGBM con $\Delta$PAT} \\
+\midrule
+Pregunta clínica & Paciente nuevo sin ninguna referencia de manguito & Toma inicial con manguito y seguimiento continuo \\
+Entrada del modelo & 35 variables de una ventana aislada & $\Delta x_t$ y PAS$_{\mathrm{base}}$ de las ventanas 1 a 3 \\
+Conjunto evaluado & CV de 5 pliegues con 417 pacientes de desarrollo & Val con 73 pacientes y 1.280 ventanas, test congelado con 72 pacientes y 1.271 ventanas \\
+MAE mmHg & 18,63, Dummy 19,58 y MASE 0,952 & 12,66 en val y 12,88 en test \\
+Mejora sobre su referencia & 0,94, IC 0,47 a 1,44, frente al Dummy & 2,13 frente a solo calibración, 15,01 en test \\
+AUC tamizaje PAS $\ge 140$ & 0,628 & 0,890 por paciente en test \\
+Existencia de señal & Puerta D3 SIN\_SENAL, 18,57 frente a 19,46 barajado & Sí, r de 0,777 en test \\
+Acuerdo clínico & BHS grado D, pendiente 0,61 y MAE 25,69 en PAS $\ge 140$ & ME de $-1{,}23$ cumple, SDE de 16,56 falla por 2,07 veces \\
+Aporte de PaPaGei-S & 0,40 mmHg sin alcanzar AUC de 0,70 & 0,05 mmHg, nulo \\
+Limitación principal & Regresión a la media en hipertensión grave & El error crece de cerca de 9 a cerca de 16 mmHg en 18 ventanas \\
+Veredicto & Ningún modelo aprobado, tres rojos bloqueantes & Mejor resultado del proyecto, pero no cumple AAMI, NO\_GO \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Privacidad y equidad}
+
+La Tabla~\ref{tab:equidad} presenta los controles de la auditoría ética. No hubo identificadores originales expuestos ni celdas con menos de cinco pacientes. La disparidad del MAE entre subgrupos fue de 1,17, por debajo del límite de 1,25, de modo que el error es parecido entre grupos. En cambio, la diferencia de igualdad de oportunidad fue de 0,18, por encima del límite de 0,10, lo que indica que la detección de hipertensión es mejor en unos grupos que en otros. La Fig.~\ref{fig:equidad} desagrega el MAE por subgrupo. Persisten además sesgos muestrales. Solo el 0,65~\% de los datos tiene PAD de 100~mmHg o más, frente al 5~\% que pide la ISO 81060-2, la validación tiene 49 hombres y 25 mujeres, y PulseDB no registra etnia.
+
+\begin{table}[!t]
+\caption{Controles de privacidad y equidad}
+\label{tab:equidad}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Control} & \textbf{Resultado} & \textbf{Estado} \\
+\midrule
+IDs originales expuestos & 0 & Verde \\
+Celdas con menos de 5 pacientes & 0 & Verde \\
+Disparidad del MAE, límite 1,25 & 1,17 & Verde \\
+Igualdad de oportunidad, límite 0,10 & 0,18 & Amarillo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{equidad_dev.png}
+\caption{MAE por paciente en cada subgrupo de desarrollo. Las barras grises corresponden a subgrupos con menos de 20 pacientes.}
+\label{fig:equidad}
+\end{figure}
+
+\subsection{Validación con pacientes sintéticos}
+
+Los 40 archivos sintéticos se cargaron en la interfaz sin errores y las 480 ventanas superaron la compuerta de calidad. La Tabla~\ref{tab:sint} resume la evaluación en la cuarta ventana de 31 pacientes, 21 del grupo pendiente y 10 nuevos. El modo calibrado obtuvo un MAE de 3,12~mmHg frente a 19,53~mmHg del poblacional, y clasificó correctamente la categoría de presión en los 31 casos frente a 16 del poblacional. Estas pruebas validan la integración del software y no constituyen evidencia clínica, porque la relación entre PAT y PAS es sintética y limpia, y el error calibrado corresponde casi por completo al error simulado del manguito.
+
+\begin{table}[!t]
+\caption{Resultados en pacientes sintéticos en la ventana 4}
+\label{tab:sint}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Grupo} & \textbf{n} & \textbf{MAE cal.} & \textbf{MAE pobl.} \\
+\midrule
+Pendientes 001 a 030 & 21 & 3,09 & 21,43 \\
+Nuevos 031 a 040 & 10 & 3,17 & 15,53 \\
+Total & 31 & 3,12 & 19,53 \\
+Categoría correcta & 31 & 31 de 31 & 16 de 31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El caso SINT-036 de la Fig.~\ref{fig:sint} simula un evento agudo. La PAS real sube de 122,1 a 163,0~mmHg, un aumento de 40,9~mmHg entre las ventanas 4 y 12, y el PAT medido cae de 786 a 671~ms de forma coherente. El modelo sigue la dirección del cambio con una correlación de 0,99 en este paciente, pero solo sube 18,0~mmHg, cerca del 44~\% de la magnitud real, y termina 28,8~mmHg por debajo. Se trata de una regresión a la media dentro del mismo paciente, que indica la necesidad de recalibrar ante eventos agudos.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{sint036.png}
+\caption{Caso agudo SINT-036. PAS real, PAS predicha por el modo calibrado y PAT medido en el eje derecho a lo largo de 12 ventanas de 10 s. La zona sombreada corresponde a la calibración.}
+\label{fig:sint}
+\end{figure}
+
+\subsection{Matriz de decisión}
+
+La Tabla~\ref{tab:decision} reúne los criterios de la compuerta regulatoria de la fase 5. Tres criterios bloqueantes quedaron en rojo, todos asociados al régimen sin calibrar: la escalera no aprobó ningún modelo, el MASE fue de 0,952 y el AUC por paciente para hipertensión fue de 0,596. Los criterios de privacidad, reproducibilidad y coherencia de parámetros quedaron en verde. El balance fue de cuatro verdes, un amarillo, tres rojos bloqueantes y cinco pendientes, y la decisión propuesta fue NO\_GO, con hash de evidencia que comienza en 72dc389c y en estado de propuesta sin firma.
+
+\begin{table}[!t]
+\caption{Matriz de decisión de la fase 5}
+\label{tab:decision}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Criterio} & \textbf{Bloquea} & \textbf{Estado} & \textbf{Valor} \\
+\midrule
+Escalera aprobó modelo & Sí & Rojo & Ninguno \\
+MAE paciente frente a Dummy & Sí & Rojo & 0,952 \\
+AUC HTA 140 por paciente & Sí & Rojo & 0,596 \\
+Privacidad de IDs & Sí & Verde & 0 \\
+Reproducibilidad & Sí & Verde & Sí \\
+Discrepancia de parámetros & Sí & Verde & No \\
+Disparidad del MAE & No & Verde & 1,172 \\
+Igualdad de oportunidad & No & Amarillo & 0,176 \\
+Cobertura del intervalo 90 & No & Pendiente & \\
+Test evaluado & Sí & Pendiente & \\
+Tasa de cruce grave en test & Sí & Pendiente & \\
+Kappa de 3 clases en test & No & Pendiente & \\
+Estratos problema en test & No & Pendiente & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El plan de mitigación contiene quince acciones abiertas, de MIT-01 a MIT-15. Antes de cualquier ensayo en un entorno controlado se requiere una declaración regulatoria, un punto de corte con sensibilidad de al menos 0,90 y el resumen SHA-256 de todos los artefactos. Durante la operación deben mantenerse la compuerta de calidad y la vigilancia de deriva por lote con el índice PSI. Antes de reentrenar se debe validar en cohortes más diversas.
+
+\section{Discusión}
+
+Los resultados responden de manera directa a las tres preguntas guía. Sobre la primera, en ventanas aisladas de pacientes nuevos la combinación de ECG y PPG no contiene señal suficiente para estimar la PAS con utilidad clínica. El mejor modelo apenas mejoró al Dummy en menos de un milímetro de mercurio y la prueba con etiquetas barajadas no permitió descartar que esa mejora fuera casual. La explicación es que una ventana aislada no observa tres barreras que dominan la varianza entre sujetos. La primera es el nivel basal de presión de cada persona. La segunda es la anatomía individual, que incluye la longitud arterial, la rigidez basal y el periodo de pre-eyección. La tercera es el retardo del monitor, que varía 82,2~ms entre pacientes. Sin una referencia, el modelo colapsa hacia la media, lo que explica la pendiente de 0,61 y los errores de más de 25~mmHg en hipertensión.
+
+Sobre la segunda pregunta, la calibración con tres ventanas cambia el problema por completo. Al restar la línea base se anclan el nivel propio del paciente y el retardo instrumental, y queda la señal hemodinámica intra-sujeto, que es justamente la que predice la fisiología. El error bajó de 18,63 a 12,88~mmHg, la correlación llegó a 0,777 y el AUC para hipertensión a 0,890, y estos valores se replicaron en un conjunto de prueba congelado. Este comportamiento coincide con lo reportado en la literatura sobre PulseDB, donde el protocolo de partición distingue entre escenarios con sujetos compartidos y escenarios libres de calibración \cite{wang2023pulsedb}, y donde el mejor modelo profundo de un estudio comparativo baja de 13,9 a 9,0~mmHg de MAE de PAS al pasar a calibración \cite{moulaeifard2025}.
+
+El fracaso de las redes profundas también es coherente con la literatura. Con 271 a 343 pacientes y una varianza entre sujetos tan alta, una red con miles de parámetros aprende perfiles basales individuales y no física vascular. Cuando el número de sujetos es menor de 500 y los datos son tabulares, un modelo de árboles regularizado ofrece mejor compromiso entre sesgo y varianza y además es auditable, lo cual pesa en un contexto regulatorio. Por la misma razón se prefirieron las variables fisiológicas explícitas sobre los embeddings de PaPaGei-S.
+
+Sobre la tercera pregunta, el sistema no es seguro para avanzar a la práctica clínica, y el veredicto NO\_GO se sostiene en cuatro dimensiones. La primera es la dispersión fuera de norma, porque aunque el sesgo cumple, la SDE es 2,07 veces el límite y los límites de acuerdo superan los 30~mmHg en cada dirección. La segunda es el comportamiento en hipertensión grave y en eventos agudos, donde el modelo sin calibrar subestima entre 25 y 36~mmHg y el calibrado sigue solo el 44~\% de una subida de 40,9~mmHg, además de perder precisión con el paso del tiempo. La tercera tiene que ver con el dominio, la muestra y la equidad, ya que las variables delatan el hospital de origen, la PAD alta está subrepresentada, no hay registro étnico, la igualdad de oportunidad supera su límite y la compuerta rechaza el doble de ventanas en mayores de 65 años. La cuarta es la gobernanza, con tres rojos bloqueantes, cinco criterios pendientes y la aprobación sin firmar.
+
+Este veredicto negativo no anula el valor científico del trabajo. Se verificó empíricamente la ausencia de fuga, con 10,68 frente a 18,43~mmHg. Se identificó y reparó un defecto instrumental de PulseDB que llevó la validez del PAT de 32,5 a 98,9~\% con la correlación esperada de $-0{,}362$. El modo calibrado se replicó en un conjunto de prueba congelado, pasando de 15,01 a 12,88~mmHg con AUC de 0,890. Y las compuertas de calidad, de señal y regulatoria cumplieron su función al frenar el sistema a tiempo. En un proyecto de dispositivos médicos, un NO\_GO bien documentado es un resultado tan valioso como una aprobación.
+
+\section{Limitaciones y trabajo futuro}
+
+El estudio tiene limitaciones técnicas que deben reconocerse. La interfaz \texttt{interfas\_proyecto.py} todavía no usa el artefacto firmado de LightGBM, sino que reentrena un Ridge con $\alpha=100$ al iniciar y no le pasa la edad ni el sexo al modelo. Existe una prueba automática fallida, \texttt{test\_fase4\_serving.py}, debida a un nombre heredado de la columna de PAT. La muestra de 500 sujetos es pequeña frente al catálogo completo, proviene solo de cuidado intensivo y quirófano, y tiene baja representación de hipertensión diastólica y ninguna información étnica. Las cifras sin calibrar y calibradas provienen de conjuntos distintos, por lo que su comparación no es pareada, y el grado BHS del modo calibrado no se calculó.
+
+La hoja de ruta propuesta tiene cinco líneas. La primera es alinear la interfaz con el artefacto firmado de LightGBM. La segunda es corregir la prueba fallida. La tercera es diseñar disparadores automáticos de recalibración ante caídas bruscas del PAT o tras un tiempo máximo desde la última toma. La cuarta es ampliar la cohorte con más pacientes con PAD de 100~mmHg o más, más hipertensos y registro étnico, y validar fuera de cuidado intensivo y quirófano. La quinta es firmar formalmente la decisión y consolidar el trabajo de las fases 3 a 5 en el repositorio. Juan Manuel Buitrago liderará la recalibración y la validación clínica, Luis Carlos Rocha la interfaz, los artefactos y las pruebas, y German Alberto Hidalgo la cohorte, la equidad y la firma de la decisión.
+
+\section{Conclusiones}
+
+AASIM mostró que, en PulseDB v2.0 y con partición estricta por paciente, el ECG y la PPG no permiten estimar la presión arterial sistólica de un paciente nuevo sin referencia previa, y que la aparente precisión de muchos enfoques desaparece cuando se elimina la fuga de información. Se identificó un retardo instrumental de 576 a 720~ms que invalida el PAT absoluto entre pacientes, y se demostró que su variación dentro de cada paciente sí conserva la relación fisiológica esperada. Con una calibración inicial de tres ventanas, un LightGBM sobre cambios de variables alcanzó un MAE de 12,88~mmHg y un AUC de 0,890 en un conjunto de prueba congelado, el mejor resultado del proyecto. Sin embargo, la dispersión del error duplica el límite de la norma AAMI e ISO 81060-2, el error crece con el tiempo y las subidas agudas se subestiman, por lo que la decisión es NO\_GO para uso clínico. Sí hay información hemodinámica en estas señales cuando se calibra, pero la estimación todavía no es lo bastante precisa para un paciente real, y los próximos pasos deben centrarse en la recalibración automática, en cohortes más diversas y en la validación fuera de los entornos hospitalarios de origen.
+
+\begin{thebibliography}{99}
+
+\bibitem{mukkamala2015}
+R. Mukkamala, J.-O. Hahn, O. T. Inan, L. K. Mestha, C.-S. Kim, H. Töreyin y S. Kyal, Toward ubiquitous blood pressure monitoring via pulse transit time: theory and practice, \emph{IEEE Trans. Biomed. Eng.}, vol. 62, no. 8, pp. 1879--1901, 2015.
+
+\bibitem{wang2023pulsedb}
+W. Wang, P. Mohseni, K. L. Kilgore y L. Najafizadeh, PulseDB: A large, cleaned dataset based on MIMIC-III and VitalDB for benchmarking cuff-less blood pressure estimation methods, \emph{Front. Digit. Health}, vol. 4, art. 1090854, 2023.
+
+\bibitem{johnson2016mimic}
+A. E. W. Johnson \emph{et al.}, MIMIC-III, a freely accessible critical care database, \emph{Sci. Data}, vol. 3, art. 160035, 2016.
+
+\bibitem{lee2022vitaldb}
+H.-C. Lee \emph{et al.}, VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients, \emph{Sci. Data}, vol. 9, art. 279, 2022.
+
+\bibitem{moulaeifard2025}
+M. Moulaeifard, P. H. Charlton y N. Strodthoff, Generalizable deep learning for photoplethysmography-based blood pressure estimation, a benchmarking study, arXiv preprint, 2025.
+
+\bibitem{iso81060}
+ISO 81060-2:2018, Non-invasive sphygmomanometers, part 2, clinical investigation of intermittent automated measurement type, International Organization for Standardization, Ginebra, 2018.
+
+\bibitem{obrien1993bhs}
+E. O'Brien \emph{et al.}, The British Hypertension Society protocol for the evaluation of blood pressure measuring devices, \emph{J. Hypertens.}, vol. 11, supl. 2, pp. S43--S62, 1993.
+
+\bibitem{bland1986}
+J. M. Bland y D. G. Altman, Statistical methods for assessing agreement between two methods of clinical measurement, \emph{Lancet}, vol. 327, no. 8476, pp. 307--310, 1986.
+
+\bibitem{li2012sqi}
+Q. Li y G. D. Clifford, Dynamic time warping and machine learning for signal quality assessment of pulsatile signals, \emph{Physiol. Meas.}, vol. 33, no. 9, pp. 1491--1501, 2012.
+
+\bibitem{elgendi2016sqi}
+M. Elgendi, Optimal signal quality index for photoplethysmogram signals, \emph{Bioengineering}, vol. 3, no. 4, art. 21, 2016.
+
+\bibitem{hoerl1970ridge}
+A. E. Hoerl y R. W. Kennard, Ridge regression: biased estimation for nonorthogonal problems, \emph{Technometrics}, vol. 12, no. 1, pp. 55--67, 1970.
+
+\bibitem{breiman2001rf}
+L. Breiman, Random forests, \emph{Mach. Learn.}, vol. 45, no. 1, pp. 5--32, 2001.
+
+\bibitem{ke2017lightgbm}
+G. Ke \emph{et al.}, LightGBM: A highly efficient gradient boosting decision tree, en \emph{Advances in Neural Information Processing Systems 30}, 2017, pp. 3146--3154.
+
+\bibitem{hochreiter1997lstm}
+S. Hochreiter y J. Schmidhuber, Long short-term memory, \emph{Neural Comput.}, vol. 9, no. 8, pp. 1735--1780, 1997.
+
+\bibitem{pillai2025papagei}
+A. Pillai, D. Spathis, F. Kawsar y M. Malekzadeh, PaPaGei: Open foundation models for optical physiological signals, en \emph{Proc. Int. Conf. Learning Representations}, 2025.
+
+\end{thebibliography}
+
+\end{document}

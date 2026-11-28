@@ -1,0 +1,34 @@
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+AVISO (R4): evaluando el TEST congelado. Debe hacerse una sola vez, al cierre.
+[*] Cargando tabla analítica desde /home/luisrocha/Escritorio/AASIM_PROYECTO/data/processed/pulsedb_abt...
+
+====================================================================================
+      EVALUACIÓN AASIM: MODO CALIBRADO (Delta-PAS)
+====================================================================================
+Conjunto: TEST · 72 pacientes · 1271 ventanas · calibración k=3 · modelo LightGBM
+------------------------------------------------------------------------------------
+Métrica                   | Por Ventana  | Por Paciente | Solo calib. (pac.)
+------------------------------------------------------------------------------------
+AUC (Área bajo ROC)       | 0.8932       | 0.8904       | 0.8692            
+F1-Score                  | 0.7007       | 0.6818       | 0.6829            
+Precisión (VPP)           | 0.7054       | 0.6250       | 0.6667            
+Recall (Sensibilidad)     | 0.6960       | 0.7500       | 0.7000            
+Exactitud                 | 0.8245       | 0.8056       | 0.8194            
+Exactitud Balanceada      | 0.7872       | 0.7885       | 0.7827            
+------------------------------------------------------------------------------------
+MAE PAS modelo = 12.88 mmHg · solo calibración = 15.01 mmHg · r = 0.777
+Meta de AUC >= 0.80 superada: True (AUC Paciente = 0.8904)
+Aporte del LightGBM sobre solo calibración (AUC paciente): +0.0212
+====================================================================================
+
+[+] Métricas guardadas en: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/metricas_hta_calibrado_test.json
+[+] tabla_metricas_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras_test/tabla_metricas_calibrado.png
+[+] roc_curva_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras_test/roc_curva_calibrado.png
+[+] pr_curva_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras_test/pr_curva_calibrado.png
+[+] bland_altman_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras_test/bland_altman_calibrado.png
+[+] dispersion_pas_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras_test/dispersion_pas_calibrado.png
+[+] matriz_confusion_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras_test/matriz_confusion_calibrado.png
+[+] decaimiento_error_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras_test/decaimiento_error_calibrado.png
+
+[✔] Figuras generadas en: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras_test

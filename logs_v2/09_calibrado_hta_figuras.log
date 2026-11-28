@@ -1,0 +1,33 @@
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.579899345087975e-63.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+[*] Cargando tabla analítica desde /home/luisrocha/Escritorio/AASIM_PROYECTO/data/processed/pulsedb_abt...
+
+====================================================================================
+      EVALUACIÓN AASIM: MODO CALIBRADO (Delta-PAS)
+====================================================================================
+Conjunto: VAL · 73 pacientes · 1280 ventanas · calibración k=3 · Ridge alpha=100.0
+------------------------------------------------------------------------------------
+Métrica                   | Por Ventana  | Por Paciente | Solo calib. (pac.)
+------------------------------------------------------------------------------------
+AUC (Área bajo ROC)       | 0.8213       | 0.8502       | 0.8249            
+F1-Score                  | 0.6141       | 0.7273       | 0.7143            
+Precisión (VPP)           | 0.6834       | 0.8889       | 0.9375            
+Recall (Sensibilidad)     | 0.5575       | 0.6154       | 0.5769            
+Exactitud                 | 0.7859       | 0.8356       | 0.8356            
+Exactitud Balanceada      | 0.7220       | 0.7864       | 0.7778            
+------------------------------------------------------------------------------------
+MAE PAS modelo = 13.93 mmHg · solo calibración = 14.61 mmHg · r = 0.688
+Meta de AUC >= 0.80 superada: True (AUC Paciente = 0.8502)
+Aporte del Ridge sobre solo calibración (AUC paciente): +0.0254
+====================================================================================
+
+[+] Métricas guardadas en: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/metricas_hta_calibrado_val.json
+[+] tabla_metricas_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/tabla_metricas_calibrado.png
+[+] roc_curva_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/roc_curva_calibrado.png
+[+] pr_curva_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/pr_curva_calibrado.png
+[+] bland_altman_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/bland_altman_calibrado.png
+[+] dispersion_pas_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/dispersion_pas_calibrado.png
+[+] matriz_confusion_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/matriz_confusion_calibrado.png
+[+] decaimiento_error_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/decaimiento_error_calibrado.png
+
+[✔] Figuras generadas en: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras

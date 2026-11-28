@@ -1,13 +1,3 @@
-# =====================================================================
-# FASE 3 | Transversal: Trazabilidad de experimentos (AASIM)
-# ---------------------------------------------------------------------
-# Log append-only de corridas con: id, fecha, versión de la ABT, semilla,
-# tarea, hiperparámetros, métricas y hash del código. Cada resultado
-# guardado por los bloques 1-8 termina registrado aquí para auditoría y
-# reproducibilidad.
-# Responsable: Rocha (ingeniería TI); custodia de registros: Hidalgo.
-# =====================================================================
-
 from __future__ import annotations
 
 import argparse
@@ -26,19 +16,6 @@ from src.modeling.config import ConfigFase3
 
 @dataclass
 class RegistroExperimento:
-    """Una corrida de modelado registrada.
-
-    Attributes:
-        id: Identificador único de la corrida.
-        fecha: Marca temporal ISO-8601.
-        version_abt: Versión de la ABT usada (``AbtVersion.version``).
-        semilla: Semilla de la corrida.
-        tarea: ``regresion`` o ``clasificacion``.
-        params: Hiperparámetros y decisiones de preproceso.
-        metricas: Métricas obtenidas.
-        hash_codigo: Huella del código (hash de fuentes de ``src``).
-    """
-
     id: str
     fecha: str
     version_abt: str
@@ -47,6 +24,11 @@ class RegistroExperimento:
     params: dict[str, Any] = field(default_factory=dict)
     metricas: dict[str, float] = field(default_factory=dict)
     hash_codigo: str = ""
+    fase: int = 3
+    paso: str = ""
+    hash_datos: str = ""
+    entorno: dict[str, str] = field(default_factory=dict)
+    artefactos: dict[str, str] = field(default_factory=dict)
 
 
 def nuevo_registro(
@@ -56,11 +38,13 @@ def nuevo_registro(
     params: dict[str, Any],
     metricas: dict[str, float],
     hash_codigo: str = "",
+    *,
+    fase: int = 3,
+    paso: str = "",
+    hash_datos: str = "",
+    entorno: dict[str, str] | None = None,
+    artefactos: dict[str, str] | None = None,
 ) -> RegistroExperimento:
-    """Crea un registro con id y fecha generados automáticamente.
-
-    El id es ``exp-<fecha_compacta>-<hash_corto>`` (útil para auditoría).
-    """
     ahora = datetime.now(UTC)
     fecha = ahora.isoformat()
     digest = hashlib.sha256(
@@ -75,20 +59,19 @@ def nuevo_registro(
         params=params,
         metricas=metricas,
         hash_codigo=hash_codigo,
+        fase=fase,
+        paso=paso,
+        hash_datos=hash_datos,
+        entorno=dict(entorno or {}),
+        artefactos=dict(artefactos or {}),
     )
 
 
 def _to_dict(registro: RegistroExperimento) -> dict[str, Any]:
-    """Serializa un registro a diccionario plano (JSON-safe)."""
     return asdict(registro)
 
 
 def guardar_registro(registro: RegistroExperimento, dir_log: Path) -> Path:
-    """Añade el registro (JSONL) al log append-only y devuelve su ruta.
-
-    La escritura es atómica por línea: cada URL termina en ``\\n`` y el
-    archivo solo se abre en modo append.
-    """
     dir_log = Path(dir_log)
     dir_log.mkdir(parents=True, exist_ok=True)
     ruta = dir_log / "experimentos.jsonl"
@@ -100,11 +83,6 @@ def guardar_registro(registro: RegistroExperimento, dir_log: Path) -> Path:
 
 
 def leer_registros(dir_log: Path) -> pd.DataFrame:
-    """Lee todos los registros del log como tabla (una fila por corrida).
-
-    Returns:
-        DataFrame vacío si el log no existe o no tiene líneas válidas.
-    """
     ruta = Path(dir_log) / "experimentos.jsonl"
     if not ruta.exists():
         return pd.DataFrame()
@@ -119,7 +97,6 @@ def leer_registros(dir_log: Path) -> pd.DataFrame:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI: vuelca el resumen del log (número de registros y tabla)."""
     p = argparse.ArgumentParser(description="FASE 3 - trazabilidad de experimentos")
     p.add_argument("--dir-log", type=Path, default=None)
     args = p.parse_args(argv)

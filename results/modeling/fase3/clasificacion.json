@@ -2,167 +2,167 @@
   "balance_por_particion": [
     {
       "clase": "normotenso",
-      "n": 55,
-      "proporcion": 0.3179,
+      "n": 624,
+      "proporcion": 0.4194,
       "split": "test"
     },
     {
       "clase": "elevada",
-      "n": 58,
-      "proporcion": 0.3353,
+      "n": 426,
+      "proporcion": 0.2863,
       "split": "test"
     },
     {
       "clase": "hipertensa",
-      "n": 60,
-      "proporcion": 0.3468,
-      "split": "test"
-    },
-    {
-      "clase": "normotenso",
       "n": 438,
-      "proporcion": 0.6339,
+      "proporcion": 0.2944,
+      "split": "test"
+    },
+    {
+      "clase": "normotenso",
+      "n": 3189,
+      "proporcion": 0.4524,
       "split": "train"
     },
     {
       "clase": "elevada",
-      "n": 175,
-      "proporcion": 0.2533,
+      "n": 2000,
+      "proporcion": 0.2837,
       "split": "train"
     },
     {
       "clase": "hipertensa",
-      "n": 78,
-      "proporcion": 0.1129,
+      "n": 1860,
+      "proporcion": 0.2639,
       "split": "train"
     },
     {
       "clase": "normotenso",
-      "n": 212,
-      "proporcion": 0.8618,
+      "n": 660,
+      "proporcion": 0.44,
       "split": "val"
     },
     {
       "clase": "elevada",
-      "n": 30,
-      "proporcion": 0.122,
+      "n": 392,
+      "proporcion": 0.2613,
       "split": "val"
     },
     {
       "clase": "hipertensa",
-      "n": 4,
-      "proporcion": 0.0163,
+      "n": 448,
+      "proporcion": 0.2987,
       "split": "val"
     }
   ],
   "clases_por_fold": {
     "test": {
-      "elevada": 58,
-      "hipertensa": 60,
-      "normotenso": 55
+      "elevada": 426,
+      "hipertensa": 438,
+      "normotenso": 624
     },
     "train": {
-      "elevada": 175,
-      "hipertensa": 78,
-      "normotenso": 438
+      "elevada": 2000,
+      "hipertensa": 1860,
+      "normotenso": 3189
     },
     "val": {
-      "elevada": 30,
-      "hipertensa": 4,
-      "normotenso": 212
+      "elevada": 392,
+      "hipertensa": 448,
+      "normotenso": 660
     }
   },
   "matrices": {
     "LogReg": [
       [
-        233,
-        178,
-        27
+        2396,
+        357,
+        436
       ],
       [
-        118,
-        50,
-        7
+        1287,
+        262,
+        451
       ],
       [
-        36,
-        40,
-        2
+        999,
+        305,
+        556
       ]
     ],
     "NaiveBayes": [
       [
-        149,
-        149,
-        140
+        1807,
+        831,
+        551
       ],
       [
-        109,
-        39,
-        27
+        1020,
+        539,
+        441
       ],
       [
-        59,
-        15,
-        4
+        782,
+        660,
+        418
       ]
     ],
     "SVM": [
       [
-        339,
-        97,
-        2
+        2262,
+        406,
+        521
       ],
       [
-        149,
-        26,
-        0
+        1239,
+        308,
+        453
       ],
       [
-        66,
-        12,
-        0
+        970,
+        364,
+        526
       ]
     ]
   },
   "n_filas_raw": 15,
-  "plan_b": "Plan B: alguna clase es minoritaria (<5%) o ausente en una partición; fusionar a 2 clases (hipenso/normo-tenso vs hipertenso) y anotar el motivo en el informe.",
+  "plan_b": "Sin necesidad de Plan B: las 3 clases están presentes.",
   "plan_b_detallado": {
     "balance_2clases": [
       {
         "clase": "no_normotenso",
-        "n": 118,
-        "proporcion": 0.6821,
+        "n": 864,
+        "proporcion": 0.5806,
         "split": "test"
       },
       {
         "clase": "normotenso",
-        "n": 55,
-        "proporcion": 0.3179,
+        "n": 624,
+        "proporcion": 0.4194,
         "split": "test"
       },
       {
         "clase": "no_normotenso",
-        "n": 253,
-        "proporcion": 0.3661,
+        "n": 3860,
+        "proporcion": 0.5476,
         "split": "train"
       },
       {
         "clase": "normotenso",
-        "n": 438,
-        "proporcion": 0.6339,
+        "n": 3189,
+        "proporcion": 0.4524,
         "split": "train"
       },
       {
         "clase": "no_normotenso",
-        "n": 34,
-        "proporcion": 0.1382,
+        "n": 840,
+        "proporcion": 0.56,
         "split": "val"
       },
       {
         "clase": "normotenso",
-        "n": 212,
-        "proporcion": 0.8618,
+        "n": 660,
+        "proporcion": 0.44,
         "split": "val"
       }
     ],
@@ -170,67 +170,67 @@
     "matrices": {
       "LogReg": [
         [
-          232,
-          206
+          1542,
+          1647
         ],
         [
-          149,
-          104
+          1203,
+          2657
         ]
       ],
       "NaiveBayes": [
         [
-          171,
-          267
+          1813,
+          1376
         ],
         [
-          174,
-          79
+          1733,
+          2127
         ]
       ],
       "SVM": [
         [
-          310,
-          128
+          1495,
+          1694
         ],
         [
-          200,
-          53
+          1203,
+          2657
         ]
       ]
     },
     "tabla_modelos": [
       {
-        "balanced_accuracy": 0.4217,
-        "macro_f1": 0.3917,
+        "balanced_accuracy": 0.5866,
+        "macro_f1": 0.5841,
         "modelo": "LogReg"
       },
       {
-        "balanced_accuracy": 0.4103,
-        "macro_f1": 0.3301,
+        "balanced_accuracy": 0.5614,
+        "macro_f1": 0.5564,
         "modelo": "NaiveBayes"
       },
       {
-        "balanced_accuracy": 0.4738,
-        "macro_f1": 0.4211,
+        "balanced_accuracy": 0.5804,
+        "macro_f1": 0.5759,
         "modelo": "SVM"
       }
     ]
   },
   "tabla_modelos": [
     {
-      "balanced_accuracy": 0.2866,
-      "macro_f1": 0.2405,
+      "balanced_accuracy": 0.3937,
+      "macro_f1": 0.3727,
       "modelo": "LogReg"
     },
     {
-      "balanced_accuracy": 0.2434,
-      "macro_f1": 0.2017,
+      "balanced_accuracy": 0.3552,
+      "macro_f1": 0.3486,
       "modelo": "NaiveBayes"
     },
     {
-      "balanced_accuracy": 0.3414,
-      "macro_f1": 0.2708,
+      "balanced_accuracy": 0.3804,
+      "macro_f1": 0.3633,
       "modelo": "SVM"
     }
   ]

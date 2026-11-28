@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Semáforo de la Fase 4 (entrada del go/no-go de la Fase 5)}
+\label{tab:semaforo}
+\begin{tabular}{lcccp{5.5cm}}
+\toprule
+Criterio & Valor & Base & Semáforo & Regla \\
+\midrule
+MAE paciente vs dummy & 0.95 & dev\_oof & \textcolor{red}{\textbf{rojo}} & verde $\leq$ 0.85x; amarillo $\leq$ 0.95x; rojo > 0.95x \\
+AUC HTA $\geq$ 140 (paciente) & 0.60 & dev & \textcolor{red}{\textbf{rojo}} & verde $\geq$ 0.70 y IC inf $\geq$ 0.60; amarillo $\geq$ 0.65; rojo < 0.65 \\
+Cobertura del intervalo del 90\% & \textit{pendiente} & test & \textit{pendiente} & verde 0.85-0.95; amarillo 0.80-0.97; rojo fuera \\
+Disparidad del MAE & 1.17 & dev & \textcolor{green!50!black}{\textbf{verde}} & verde $\leq$ 1.25; amarillo $\leq$ 1.5; rojo > 1.5 \\
+Igualdad de oportunidad & 0.18 & dev & \textcolor{orange}{\textbf{amarillo}} & verde $\leq$ 0.10; amarillo $\leq$ 0.20; rojo > 0.20 \\
+Privacidad (IDs encontrados) & 0 & -- & \textcolor{green!50!black}{\textbf{verde}} & verde 0; rojo > 0 \\
+Reproducibilidad & sí & -- & \textcolor{green!50!black}{\textbf{verde}} & verde sí; rojo no \\
+Escalera aprobó un modelo & \textit{pendiente} & -- & \textcolor{red}{\textbf{rojo}} & verde si la escalera eligió un escalón; rojo si ninguno cumplió \\
+\bottomrule
+\end{tabular}
+\end{table}

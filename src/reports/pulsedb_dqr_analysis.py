@@ -1,18 +1,3 @@
-"""Análisis del Data Quality Report sobre el corpus PulseDB v2.0 (Fase 2, AASIM).
-
-Combina dos fuentes producidas por ``src/ingestion``:
-
-* el catálogo completo (5 361 sujetos y 5 245 454 etiquetas de presión arterial), y
-* la muestra de formas de onda procesada con el pipeline de la Fase 2
-  (filtrado causal, compuerta de calidad RF4, características y latencia).
-
-Genera las figuras del corpus real en ``figures/pulsedb/`` y un resumen numérico
-(``resumen_pulsedb.json`` y ``tablas_pulsedb.md``) del que se toman las cifras del informe.
-
-Responsables: Rocha (cómputo y figuras), Buitrago (lectura clínica de etiquetas y
-sincronización) e Hidalgo (rechazo por subgrupos y representatividad).
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -52,14 +37,11 @@ MS_POR_MUESTRA = 1e3 / FS
 FloatArray = NDArray[np.float64]
 GRUPOS_EDAD = [17, 39, 64, 200]
 ETIQUETAS_EDAD = ["18-39", "40-64", "65 o más"]
-# En la muestra de ondas el estrato 18-39 tiene menos de 5 sujetos: por la regla de
-# supresión de celdas pequeñas (RNF1) se agrupa con 40-64.
 GRUPOS_EDAD_MUESTRA = [17, 64, 200]
 ETIQUETAS_EDAD_MUESTRA = ["18-64", "65 o más"]
 
 
 def cargar_muestra(directorio: Path) -> pd.DataFrame:
-    """Lee los CSV de la muestra descartando líneas truncadas por interrupciones."""
     filas: list[list[str]] = []
     cabecera: list[str] = []
     descartadas = 0
@@ -82,12 +64,28 @@ def cargar_muestra(directorio: Path) -> pd.DataFrame:
     return df
 
 
+def filtrar_para_psd(
+    ventanas: FloatArray, fs: float = FS, descarte_s: float = 1.0
+) -> FloatArray:
+    from src.preprocessing.filters import FilterConfig, apply_filter_chain
+
+    cfg = FilterConfig(fs)
+    ini = round(descarte_s * fs)
+    filas = [
+        apply_filter_chain(np.asarray(v, dtype=np.float64), cfg).signal[ini:]
+        for v in np.atleast_2d(ventanas)
+        if np.all(np.isfinite(v))
+    ]
+    if not filas:
+        return np.empty((0, max(0, np.atleast_2d(ventanas).shape[1] - ini)))
+    return np.vstack(filas)
+
+
 def _fila_md(valores: list[Any]) -> str:
     return "| " + " | ".join(str(v) for v in valores) + " |"
 
 
 def tabla_md(df: pd.DataFrame, indice: str) -> str:
-    """Convierte un ``DataFrame`` en tabla Markdown (sin depender de ``tabulate``)."""
     cab = [indice, *[str(c) for c in df.columns]]
     lineas = [_fila_md(cab), _fila_md(["---"] * len(cab))]
     for idx, fila in df.iterrows():
@@ -95,11 +93,7 @@ def tabla_md(df: pd.DataFrame, indice: str) -> str:
     return "\n".join(lineas)
 
 
-# ---------------------------------------------------------------------------
-# Catálogo completo
-# ---------------------------------------------------------------------------
 def resumen_catalogo(dir_cat: Path, out_fig: Path) -> tuple[dict[str, Any], str]:
-    """Estadísticas de sujetos y etiquetas del corpus completo y figura de histogramas."""
     suj = pd.read_csv(dir_cat / "sujetos.csv")
     lab = pd.read_csv(dir_cat / "etiquetas_segmentos.csv.gz")
     lab = lab.merge(suj[["subject_id", "source", "Subj_Age"]], on="subject_id")
@@ -220,13 +214,9 @@ def resumen_catalogo(dir_cat: Path, out_fig: Path) -> tuple[dict[str, Any], str]
     return res, "\n".join(md)
 
 
-# ---------------------------------------------------------------------------
-# Muestra de formas de onda
-# ---------------------------------------------------------------------------
 def resumen_muestra(
     d: pd.DataFrame, dir_muestra: Path, out_fig: Path
 ) -> tuple[dict[str, Any], str]:
-    """Resumen de señal, calidad, sincronización, características y latencia."""
     res: dict[str, Any] = {}
     md: list[str] = []
     d = d.copy()
@@ -260,7 +250,6 @@ def resumen_muestra(
         d.groupby("source")["ppg_abp_corr"].describe().round(3).to_dict("index")
     )
 
-    # Sincronización ABP - ECG (S3)
     lag = (
         d.groupby("source")["lag_ms"]
         .describe(percentiles=[0.05, 0.25, 0.5, 0.75, 0.95])
@@ -276,7 +265,6 @@ def resumen_muestra(
     res["cambio_signo_lag_dentro_sujeto"] = float(cambios.mean())
     md += ["### Retardo ABP (ms) por fuente", tabla_md(lag, "fuente"), ""]
 
-    # Señal cruda
     res["senal_cruda"] = (
         d.groupby("source")[["raw_std_mv", "raw_ptp_mv"]]
         .median()
@@ -293,7 +281,6 @@ def resumen_muestra(
         for k, v in det["mains_hz"].round(0).value_counts().sort_index().items()
     }
 
-    # Calidad
     q = d.groupby("source")[["bsqi", "ksqi", "psqi", "ssqi"]].median().round(2)
     res["sqi_medianas"] = q.to_dict("index")
     md += ["### Medianas de los SQI por fuente", tabla_md(q, "fuente"), ""]
@@ -375,7 +362,6 @@ def resumen_muestra(
         for f, g in d.groupby("source")
     }
 
-    # Características
     a = d[d["quality_flag"] == 0]
     res["aceptadas"] = len(a)
     res["fc_aceptadas"] = (
@@ -433,7 +419,6 @@ def resumen_muestra(
         "",
     ]
 
-    # Latencia
     lat = d["latency_ms"].dropna()
     res["latencia_ms"] = {
         "media": float(lat.mean()),
@@ -443,7 +428,6 @@ def resumen_muestra(
         "max": float(lat.max()),
     }
 
-    # Figuras
     figs: list[str] = []
     dir_npy = dir_muestra / "ventanas_npy"
     acept = [np.load(p) for p in sorted(dir_npy.glob("*_aceptadas.npy"))]
@@ -452,8 +436,8 @@ def resumen_muestra(
         figs += [
             str(p)
             for p in plot_psd_comparison(
-                np.concatenate(acept),
-                np.concatenate(rech),
+                filtrar_para_psd(np.concatenate(acept)),
+                filtrar_para_psd(np.concatenate(rech)),
                 FS,
                 out_fig,
                 mains_hz=60.0,
@@ -548,9 +532,6 @@ def _plot_rechazo(sub: pd.DataFrame, out_fig: Path) -> list[Path]:
     return _save(fig, out_fig, "rechazo_por_subgrupo_pulsedb", False)
 
 
-# --------------------------------------------------------------------------
-# Figuras del resumen exploratorio (migradas del cuaderno)
-# --------------------------------------------------------------------------
 def plot_bp_joint_and_retention(
     sbp: FloatArray,
     dbp: FloatArray,
@@ -561,35 +542,12 @@ def plot_bp_joint_and_retention(
     *,
     stem: str = "resumen_exploratorio_pulsedb",
 ) -> list[Path]:
-    """Panel de tres vistas del resumen exploratorio de etiquetas por ventana.
-
-    Migra las visualizaciones de las celdas 6-7 del cuaderno
-    (``src/Pruebas_jupyter/Mi_cuaderno.ipynb``) a un módulo reproducible:
-
-    1. densidad conjunta PAS vs PAD (KDE) de las ventanas válidas;
-    2. histograma de la presión de pulso (PAS - PAD) con su media;
-    3. porcentaje de ventanas retenidas por sujeto.
-
-    Advertencia: ``include_flag`` es la bandera propia de PulseDB y **no** la
-    compuerta SQI/RF4 del proyecto (que rechaza ~45.7 % de la muestra); la
-    retención de este panel no debe confundirse con la del DQR.
-
-    Args:
-        sbp: PAS de referencia (mmHg).
-        dbp: PAD de referencia (mmHg).
-        pulse_pressure: Presión de pulso (mmHg).
-        subject_ids: Identificador de sujeto por ventana.
-        include_flag: Bandera de inclusión por ventana.
-        out_fig: Directorio de salida.
-        stem: Nombre base del archivo sin extensión.
-    """
     raise NotImplementedError(
         "Pendiente: KDE conjunta, histograma de PP y retención por sujeto"
     )
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Punto de entrada."""
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--catalogo", type=Path, default=Path("data/processed/pulsedb_catalogo")
@@ -611,7 +569,6 @@ def main(argv: list[str] | None = None) -> int:
     )
     (args.out / "tablas_pulsedb.md").write_text(md_cat + "\n\n" + md_mue)
 
-    # Impresión compacta de los resultados para verificación en consola.
     c, m = res_cat, res_mue
     print(f"Resumen escrito en {args.out}")
     print("\n== Resumen Fase 2 (datos reales) ==")

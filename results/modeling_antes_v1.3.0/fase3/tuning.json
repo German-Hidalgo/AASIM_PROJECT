@@ -1,0 +1,9 @@
+{
+  "mejor_valor": 18.504180107704393,
+  "mejores_params": {
+    "alpha": 16.792216953784937
+  },
+  "n_trials": 8,
+  "semilla": 20260920,
+  "tarea": "regresion"
+}

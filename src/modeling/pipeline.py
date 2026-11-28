@@ -1,16 +1,3 @@
-# =====================================================================
-# FASE 3 | Bloque 3: Pipeline de preproceso, QC y filtraje (AASIM)
-# ---------------------------------------------------------------------
-# Encapsula, de forma serializable y sin fuga, la transformación de la
-# ABT para el modelado:
-#   * imputación con mediana del tren (por característica);
-#   * escalado robusto (mediana/IQR) ajustado SOLO con entrenamiento;
-#   * codificación one-hot de covariables discretas (categorías cerradas).
-# Cualquier estadístico se aprende exclusivamente con ``train`` y se
-# aplica sin modificación a val/test.
-# Responsable: Rocha (ingeniería TI); reglas anti-fuga: Hidalgo.
-# =====================================================================
-
 from __future__ import annotations
 
 import argparse
@@ -26,27 +13,12 @@ import pandas as pd
 
 from src.modeling.config import SEMILLA_DEFAULT, ConfigFase3
 
-#: Categorías cerradas de covariables discretas (alineadas con el esquema).
 SEX_OBSERVABLE: tuple[str, ...] = ("M", "F")
 SOURCE_OBSERVABLE: tuple[str, ...] = ("MIMIC", "VitalDB")
 
 
 @dataclass(frozen=True)
 class PipelineModelado:
-    """Pipeline de preproceso serializable.
-
-    Attributes:
-        pasos: Nombres ordenados de los pasos (``imputacion_mediana``,
-            ``escalado_robusto``, ``codificacion_onehot``).
-        columnas_numericas: Columnas ``feat_*`` a transformar.
-        columnas_categoricas: Columnas discretas a codificar one-hot.
-        parametros: Estadísticos congelados del tren (JSON-serializable).
-        recorte_iqr: Winsorización opcional del escalado robusto: los valores
-            escalados se recortan a ``[-recorte, +recorte]`` (en unidades de
-            IQR), controla colas pesadas de HRV/espectrales que
-            desestabilizan los modelos lineales. ``None`` = sin recorte.
-    """
-
     pasos: tuple[str, ...]
     columnas_numericas: tuple[str, ...]
     columnas_categoricas: tuple[str, ...]
@@ -66,18 +38,6 @@ def construir_pipeline(
     escalar: bool = True,
     recorte_iqr: float | None = 5.0,
 ) -> PipelineModelado:
-    """Define un pipeline declarativo (sin ajustar).
-
-    Args:
-        columnas: Columnas numéricas (``feat_*``) a transformar.
-        categoricas: Columnas discretas a codificar one-hot.
-        imputar: Si se imputa la mediana del tren.
-        escalar: Si se aplica escalado robusto mediana/IQR del tren.
-        recorte_iqr: Winsorización del escalado (``None`` = sin recorte).
-
-    Returns:
-        Pipeline no ajustado; ``parametros`` queda vacío hasta ``ajustar``.
-    """
     pasos: list[str] = []
     if imputar:
         pasos.append("imputacion_mediana")
@@ -101,9 +61,6 @@ def _particionar_numericas_categoricas(
     falta_cat = [c for c in pipeline.columnas_categoricas if c not in datos.columns]
     if falta_num or falta_cat:
         raise ValueError(f"Faltan columnas en los datos: {falta_num + falta_cat}")
-    # Coerción defensiva a numérico: las ABT pueden arrastrar celdas corruptas
-    # (p. ej. strings de columnas contiguas). Lo no convertible se vuelve NaN
-    # y lo gestiona la imputación (mediana del tren).
     numericas = pd.DataFrame(
         {
             col: pd.to_numeric(datos[col].astype(object), errors="coerce")
@@ -116,16 +73,6 @@ def _particionar_numericas_categoricas(
 
 
 def ajustar(pipeline: PipelineModelado, train: pd.DataFrame) -> PipelineModelado:
-    """Ajusta los estadísticos del pipeline SOLO con el tren (train).
-
-    Args:
-        pipeline: Pipeline declarativo.
-        train: Filas de entrenamiento (con columnas ``feat_*`` y las
-            categóricas declaradas).
-
-    Returns:
-        Pipeline ajustado con ``parametros`` congelados.
-    """
     numericas, _ = _particionar_numericas_categoricas(train, pipeline)
 
     params: dict[str, Any] = {}
@@ -149,12 +96,6 @@ def ajustar(pipeline: PipelineModelado, train: pd.DataFrame) -> PipelineModelado
 
 
 def transformar(pipeline: PipelineModelado, datos: pd.DataFrame) -> pd.DataFrame:
-    """Aplica el pipeline ajustado (estadísticos congelados) a ``datos``.
-
-    Returns:
-        DataFrame con las features numéricas transformadas y, si procede,
-        las columnas one-hot de covariables discretas.
-    """
     numericas, categoricas = _particionar_numericas_categoricas(datos, pipeline)
     pasos = set(pipeline.pasos)
 
@@ -185,7 +126,6 @@ def transformar(pipeline: PipelineModelado, datos: pd.DataFrame) -> pd.DataFrame
 
 
 def guardar_pipeline(pipeline: PipelineModelado, ruta: Path) -> Path:
-    """Serializa el pipeline (estadísticos del tren) a JSON."""
     ruta = Path(ruta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -203,7 +143,6 @@ def guardar_pipeline(pipeline: PipelineModelado, ruta: Path) -> Path:
 
 
 def cargar_pipeline(ruta: Path) -> PipelineModelado:
-    """Reconstruye un pipeline previamente ajustado y guardado."""
     payload = json.loads(Path(ruta).read_text(encoding="utf-8"))
     return PipelineModelado(
         pasos=tuple(payload["pasos"]),
@@ -214,25 +153,9 @@ def cargar_pipeline(ruta: Path) -> PipelineModelado:
     )
 
 
-# --------------------------------------------------------------------------
-# QC de la ABT (Blocque 3): describe el target y las features antes de modelar
-# --------------------------------------------------------------------------
 def informe_qc(abt: pd.DataFrame, target: str) -> dict[str, Any]:
-    """Reporte de calidad de la ABT: target, features, missing e inf.
-
-    Args:
-        abt: ABT cargada (una fila por ventana).
-        target: Columna objetivo (p. ej. ``sbp_mmhg``).
-
-    Returns:
-        Diccionario anidado con: shape, describe del target, conteo de
-        sujetos por partición, missing/infinitos por feature y vector de
-        features.
-    """
     features = _columnas_feat(abt)
     describe = abt[target].describe().to_dict()
-    # Coerción defensiva a numérico (las ABT pueden arrastrar celdas corruptas
-    # por defectos de la cadena de Fase 2: strings de columnas contiguas).
     numericas = pd.DataFrame(
         {
             col: pd.to_numeric(abt[col].astype(object), errors="coerce")
@@ -272,7 +195,6 @@ def informe_qc(abt: pd.DataFrame, target: str) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI: construye el pipeline con train y vuelca informe QC + pipeline."""
     p = argparse.ArgumentParser(
         description="FASE 3 - Bloque 3: preproceso y QC de la ABT"
     )
@@ -305,7 +227,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def info_resumen_qc(qc: dict[str, Any]) -> dict[str, Any]:
-    """Versión corta del QC para imprimir en consola."""
     t = qc["describe_target"]
     return {
         "target": t,

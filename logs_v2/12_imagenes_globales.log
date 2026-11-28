@@ -1,0 +1,14 @@
+[imagenes_globales] 101 imágenes en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/imagenes_globales
+  fase1_diseno       1
+  fase2_datos        22
+  fase3_modelado     32
+  fase4_evaluacion   28
+  fase5_decision     18
+  AVISO: 6 imagen(es) no se regeneraron en esta corrida:
+    - figures/pulsedb/auditoria_compuerta/barrido_umbral_psqi.png
+    - figures/pulsedb/auditoria_compuerta/psd_compuerta_nueva.png
+    - figures/pulsedb/auditoria_compuerta/psd_compuerta_nueva.svg
+    - figures/pulsedb/auditoria_compuerta/rechazo_por_estrato_compuerta.png
+    - figures/pulsedb/auditoria_compuerta/revision_pas160.png
+    - figures/pulsedb/auditoria_compuerta/ventanas_auditadas.csv
+[imagenes_globales] índice: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/imagenes_globales/INDICE.md

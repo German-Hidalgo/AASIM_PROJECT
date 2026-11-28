@@ -1,0 +1,637 @@
+{
+  "declaracion_regulatoria": "Prueba de concepto académica. No apto para diagnóstico clínico.",
+  "escalon": "4_lightgbm_regularizado",
+  "origen_seleccion": "por_defecto_ninguno_cumplio",
+  "parametros_congelados": {
+    "q_90": 37.33185337965409,
+    "sigma_residuos": 23.282702406108132,
+    "cortes": {
+      "140": {
+        "youden": 125.56513566510834,
+        "sens_090": 119.37429629415381,
+        "costo_min": 118.65478722138207
+      },
+      "130": {
+        "youden": 125.34036280345765,
+        "sens_090": 119.44340449494534,
+        "costo_min": 114.7576721081618
+      }
+    },
+    "criterio_operativo": "sens_090",
+    "fuente": "fase4 (validez_tecnica.json + validez_clinica.json)",
+    "version_artefacto": null,
+    "discrepancia_parametros": false
+  },
+  "conjuntos": {
+    "dev": {
+      "binaria": {
+        "140": {
+          "youden": {
+            "corte_mmhg": 125.56513566510834,
+            "paciente": {
+              "matriz": {
+                "vp": 59,
+                "fp": 122,
+                "fn": 42,
+                "vn": 194
+              },
+              "sensibilidad": 0.5841584158415841,
+              "especificidad": 0.6139240506329114,
+              "vpp": 0.3259668508287293,
+              "vpn": 0.8220338983050848
+            },
+            "ventana": {
+              "matriz": {
+                "vp": 1296,
+                "fp": 2384,
+                "fn": 1012,
+                "vn": 3857
+              },
+              "sensibilidad": 0.561525129982669,
+              "especificidad": 0.6180099343053997,
+              "vpp": 0.3521739130434783,
+              "vpn": 0.7921544464982543
+            }
+          },
+          "sens_090": {
+            "corte_mmhg": 119.37429629415381,
+            "paciente": {
+              "matriz": {
+                "vp": 92,
+                "fp": 274,
+                "fn": 9,
+                "vn": 42
+              },
+              "sensibilidad": 0.9108910891089109,
+              "especificidad": 0.13291139240506328,
+              "vpp": 0.25136612021857924,
+              "vpn": 0.8235294117647058
+            },
+            "ventana": {
+              "matriz": {
+                "vp": 2019,
+                "fp": 5045,
+                "fn": 289,
+                "vn": 1196
+              },
+              "sensibilidad": 0.8747833622183708,
+              "especificidad": 0.1916359557763179,
+              "vpp": 0.2858154020385051,
+              "vpn": 0.8053872053872054
+            }
+          },
+          "costo_min": {
+            "corte_mmhg": 118.65478722138207,
+            "paciente": {
+              "matriz": {
+                "vp": 96,
+                "fp": 281,
+                "fn": 5,
+                "vn": 35
+              },
+              "sensibilidad": 0.9504950495049505,
+              "especificidad": 0.11075949367088607,
+              "vpp": 0.2546419098143236,
+              "vpn": 0.875
+            },
+            "ventana": {
+              "matriz": {
+                "vp": 2068,
+                "fp": 5219,
+                "fn": 240,
+                "vn": 1022
+              },
+              "sensibilidad": 0.8960138648180243,
+              "especificidad": 0.16375580836404421,
+              "vpp": 0.28379305612735006,
+              "vpn": 0.8098256735340729
+            }
+          }
+        },
+        "130": {
+          "youden": {
+            "corte_mmhg": 125.34036280345765,
+            "paciente": {
+              "matriz": {
+                "vp": 100,
+                "fp": 89,
+                "fn": 73,
+                "vn": 155
+              },
+              "sensibilidad": 0.5780346820809249,
+              "especificidad": 0.6352459016393442,
+              "vpp": 0.5291005291005291,
+              "vpn": 0.6798245614035088
+            },
+            "ventana": {
+              "matriz": {
+                "vp": 1901,
+                "fp": 1904,
+                "fn": 1573,
+                "vn": 3171
+              },
+              "sensibilidad": 0.5472078295912493,
+              "especificidad": 0.6248275862068966,
+              "vpp": 0.4996057818659658,
+              "vpn": 0.6684232715008431
+            }
+          },
+          "sens_090": {
+            "corte_mmhg": 119.44340449494534,
+            "paciente": {
+              "matriz": {
+                "vp": 156,
+                "fp": 206,
+                "fn": 17,
+                "vn": 38
+              },
+              "sensibilidad": 0.9017341040462428,
+              "especificidad": 0.1557377049180328,
+              "vpp": 0.430939226519337,
+              "vpn": 0.6909090909090909
+            },
+            "ventana": {
+              "matriz": {
+                "vp": 3038,
+                "fp": 4000,
+                "fn": 436,
+                "vn": 1075
+              },
+              "sensibilidad": 0.874496257915947,
+              "especificidad": 0.21182266009852216,
+              "vpp": 0.4316567206592782,
+              "vpn": 0.7114493712772998
+            }
+          },
+          "costo_min": {
+            "corte_mmhg": 114.7576721081618,
+            "paciente": {
+              "matriz": {
+                "vp": 172,
+                "fp": 237,
+                "fn": 1,
+                "vn": 7
+              },
+              "sensibilidad": 0.9942196531791907,
+              "especificidad": 0.028688524590163935,
+              "vpp": 0.42053789731051344,
+              "vpn": 0.875
+            },
+            "ventana": {
+              "matriz": {
+                "vp": 3375,
+                "fp": 4772,
+                "fn": 99,
+                "vn": 303
+              },
+              "sensibilidad": 0.9715025906735751,
+              "especificidad": 0.05970443349753694,
+              "vpp": 0.4142629188658402,
+              "vpn": 0.753731343283582
+            }
+          }
+        }
+      },
+      "tres_clases": {
+        "bordes": "clínicos fijos (CLASES_SBP_BORDES)",
+        "etiquetas": [
+          "normotenso",
+          "elevada",
+          "hipertensa"
+        ],
+        "matriz": [
+          [
+            38,
+            146,
+            0
+          ],
+          [
+            14,
+            118,
+            0
+          ],
+          [
+            17,
+            83,
+            1
+          ]
+        ],
+        "matriz_normalizada_fila": [
+          [
+            0.20652173913043478,
+            0.7934782608695652,
+            0.0
+          ],
+          [
+            0.10606060606060606,
+            0.8939393939393939,
+            0.0
+          ],
+          [
+            0.16831683168316833,
+            0.8217821782178217,
+            0.009900990099009901
+          ]
+        ],
+        "n_pacientes": 417,
+        "kappa_cuadratico": 0.05162818928386004,
+        "kappa_motivo": null,
+        "tasa_cruce_grave": 0.0407673860911271,
+        "n_cruces_graves": 17
+      },
+      "roc_pr_estratos": {
+        "sexo": {
+          "F": {
+            "auc": {
+              "est": 0.5814285714285714,
+              "li": 0.47960055323832695,
+              "ls": 0.6753769007348435
+            },
+            "ap": {
+              "est": 0.3141312562441688,
+              "li": 0.22221957962572894,
+              "ls": 0.4461555931922082
+            }
+          },
+          "M": {
+            "auc": {
+              "est": 0.596387987012987,
+              "li": 0.5049266964754453,
+              "ls": 0.6809281412424718
+            },
+            "ap": {
+              "est": 0.36864218250816105,
+              "li": 0.2703541696477255,
+              "ls": 0.4930895781361918
+            }
+          }
+        },
+        "edad": {
+          "40-60": {
+            "auc": {
+              "est": 0.5846538782318599,
+              "li": 0.46566297635929566,
+              "ls": 0.6930698262297619
+            },
+            "ap": {
+              "est": 0.2985434284283366,
+              "li": 0.20489369695895954,
+              "ls": 0.4479365479540231
+            }
+          },
+          "60-75": {
+            "auc": {
+              "est": 0.57484243697479,
+              "li": 0.4522313221584735,
+              "ls": 0.6851660607179607
+            },
+            "ap": {
+              "est": 0.38063353216066864,
+              "li": 0.23902194351205958,
+              "ls": 0.5206406598225239
+            }
+          },
+          ">=75": {
+            "auc": {
+              "est": 0.5532467532467532,
+              "li": 0.4075608368347339,
+              "ls": 0.6762573194534809
+            },
+            "ap": {
+              "est": 0.40287600543394386,
+              "li": 0.2605543194494585,
+              "ls": 0.5769326091009961
+            }
+          }
+        },
+        "fuente": {
+          "MIMIC (UCI)": {
+            "auc": {
+              "est": 0.582168260976208,
+              "li": 0.49386036005143913,
+              "ls": 0.6708915444161748
+            },
+            "ap": {
+              "est": 0.37297437156112956,
+              "li": 0.2697840210945987,
+              "ls": 0.4953710789931965
+            }
+          },
+          "VitalDB (quirófano)": {
+            "auc": {
+              "est": 0.5935525467440361,
+              "li": 0.505684236884938,
+              "ls": 0.6806602414491078
+            },
+            "ap": {
+              "est": 0.28949607507321934,
+              "li": 0.21223283404602314,
+              "ls": 0.4186400584403878
+            }
+          }
+        },
+        "frecuencia_cardiaca": {
+          "60-100": {
+            "auc": {
+              "est": 0.5992189406883086,
+              "li": 0.5301884121963909,
+              "ls": 0.6687929436402705
+            },
+            "ap": {
+              "est": 0.3688325412622071,
+              "li": 0.28627965351296997,
+              "ls": 0.4701805164422724
+            }
+          }
+        },
+        "ppg_completo": {
+          "<1": {
+            "auc": {
+              "est": 0.44688644688644696,
+              "li": 0.23507133217659537,
+              "ls": 0.6393073593073594
+            },
+            "ap": {
+              "est": 0.3922831609456239,
+              "li": 0.2262162452796143,
+              "ls": 0.648092244635506
+            }
+          },
+          "=1": {
+            "auc": {
+              "est": 0.5939137134052388,
+              "li": 0.5202982925828853,
+              "ls": 0.6667250968950564
+            },
+            "ap": {
+              "est": 0.3319241940615321,
+              "li": 0.24940141732219195,
+              "ls": 0.4306575009242483
+            }
+          }
+        }
+      },
+      "eventos_raros": {
+        "pas_mayor_160": {
+          "umbral": 160.0,
+          "sentido": "mayor",
+          "prevalencia": 0.03117505995203837,
+          "n_positivos": 13,
+          "estado": "ok",
+          "auc": 0.5976770753998477,
+          "ap": 0.23227451481845754,
+          "lift_10": {
+            "est": 3.8186813186813184,
+            "li": 1.1664449112978523,
+            "ls": 6.619047619047619
+          },
+          "gain_10": {
+            "est": 0.38461538461538464,
+            "li": 0.11748366013071897,
+            "ls": 0.6666666666666666
+          },
+          "gain_20": {
+            "est": 0.38461538461538464,
+            "li": 0.14285714285714285,
+            "ls": 0.6671874999999995
+          },
+          "tabla": [
+            {
+              "decil": 1,
+              "n": 42,
+              "positivos": 5,
+              "tasa": 0.11904761904761904,
+              "lift": 3.8186813186813184,
+              "gain_acum": 0.38461538461538464,
+              "frac_poblacion_acum": 0.10071942446043165
+            },
+            {
+              "decil": 2,
+              "n": 42,
+              "positivos": 0,
+              "tasa": 0.0,
+              "lift": 0.0,
+              "gain_acum": 0.38461538461538464,
+              "frac_poblacion_acum": 0.2014388489208633
+            },
+            {
+              "decil": 3,
+              "n": 42,
+              "positivos": 1,
+              "tasa": 0.023809523809523808,
+              "lift": 0.7637362637362637,
+              "gain_acum": 0.46153846153846156,
+              "frac_poblacion_acum": 0.302158273381295
+            },
+            {
+              "decil": 4,
+              "n": 42,
+              "positivos": 2,
+              "tasa": 0.047619047619047616,
+              "lift": 1.5274725274725274,
+              "gain_acum": 0.6153846153846154,
+              "frac_poblacion_acum": 0.4028776978417266
+            },
+            {
+              "decil": 5,
+              "n": 42,
+              "positivos": 0,
+              "tasa": 0.0,
+              "lift": 0.0,
+              "gain_acum": 0.6153846153846154,
+              "frac_poblacion_acum": 0.5035971223021583
+            },
+            {
+              "decil": 6,
+              "n": 42,
+              "positivos": 0,
+              "tasa": 0.0,
+              "lift": 0.0,
+              "gain_acum": 0.6153846153846154,
+              "frac_poblacion_acum": 0.60431654676259
+            },
+            {
+              "decil": 7,
+              "n": 42,
+              "positivos": 0,
+              "tasa": 0.0,
+              "lift": 0.0,
+              "gain_acum": 0.6153846153846154,
+              "frac_poblacion_acum": 0.7050359712230215
+            },
+            {
+              "decil": 8,
+              "n": 41,
+              "positivos": 0,
+              "tasa": 0.0,
+              "lift": 0.0,
+              "gain_acum": 0.6153846153846154,
+              "frac_poblacion_acum": 0.8033573141486811
+            },
+            {
+              "decil": 9,
+              "n": 41,
+              "positivos": 4,
+              "tasa": 0.0975609756097561,
+              "lift": 3.1294559099437147,
+              "gain_acum": 0.9230769230769231,
+              "frac_poblacion_acum": 0.9016786570743405
+            },
+            {
+              "decil": 10,
+              "n": 41,
+              "positivos": 1,
+              "tasa": 0.024390243902439025,
+              "lift": 0.7823639774859287,
+              "gain_acum": 1.0,
+              "frac_poblacion_acum": 1.0
+            }
+          ]
+        },
+        "pas_mayor_180": {
+          "umbral": 180.0,
+          "sentido": "mayor",
+          "prevalencia": 0.002398081534772182,
+          "n_positivos": 1,
+          "estado": "insuficiente"
+        },
+        "pas_menor_90": {
+          "umbral": 90.0,
+          "sentido": "menor",
+          "prevalencia": 0.03357314148681055,
+          "n_positivos": 14,
+          "estado": "ok",
+          "auc": 0.43725629209500166,
+          "ap": 0.053129816250180185,
+          "lift_10": {
+            "est": 0.7091836734693877,
+            "li": 0.0,
+            "ls": 2.291208791208791
+          },
+          "gain_10": {
+            "est": 0.07142857142857142,
+            "li": 0.0,
+            "ls": 0.23076923076923078
+          },
+          "gain_20": {
+            "est": 0.14285714285714285,
+            "li": 0.0,
+            "ls": 0.35714285714285715
+          },
+          "tabla": [
+            {
+              "decil": 1,
+              "n": 42,
+              "positivos": 1,
+              "tasa": 0.023809523809523808,
+              "lift": 0.7091836734693877,
+              "gain_acum": 0.07142857142857142,
+              "frac_poblacion_acum": 0.10071942446043165
+            },
+            {
+              "decil": 2,
+              "n": 42,
+              "positivos": 1,
+              "tasa": 0.023809523809523808,
+              "lift": 0.7091836734693877,
+              "gain_acum": 0.14285714285714285,
+              "frac_poblacion_acum": 0.2014388489208633
+            },
+            {
+              "decil": 3,
+              "n": 42,
+              "positivos": 1,
+              "tasa": 0.023809523809523808,
+              "lift": 0.7091836734693877,
+              "gain_acum": 0.21428571428571427,
+              "frac_poblacion_acum": 0.302158273381295
+            },
+            {
+              "decil": 4,
+              "n": 42,
+              "positivos": 3,
+              "tasa": 0.07142857142857142,
+              "lift": 2.127551020408163,
+              "gain_acum": 0.42857142857142855,
+              "frac_poblacion_acum": 0.4028776978417266
+            },
+            {
+              "decil": 5,
+              "n": 42,
+              "positivos": 1,
+              "tasa": 0.023809523809523808,
+              "lift": 0.7091836734693877,
+              "gain_acum": 0.5,
+              "frac_poblacion_acum": 0.5035971223021583
+            },
+            {
+              "decil": 6,
+              "n": 42,
+              "positivos": 0,
+              "tasa": 0.0,
+              "lift": 0.0,
+              "gain_acum": 0.5,
+              "frac_poblacion_acum": 0.60431654676259
+            },
+            {
+              "decil": 7,
+              "n": 42,
+              "positivos": 1,
+              "tasa": 0.023809523809523808,
+              "lift": 0.7091836734693877,
+              "gain_acum": 0.5714285714285714,
+              "frac_poblacion_acum": 0.7050359712230215
+            },
+            {
+              "decil": 8,
+              "n": 41,
+              "positivos": 1,
+              "tasa": 0.024390243902439025,
+              "lift": 0.7264808362369338,
+              "gain_acum": 0.6428571428571429,
+              "frac_poblacion_acum": 0.8033573141486811
+            },
+            {
+              "decil": 9,
+              "n": 41,
+              "positivos": 3,
+              "tasa": 0.07317073170731707,
+              "lift": 2.1794425087108014,
+              "gain_acum": 0.8571428571428571,
+              "frac_poblacion_acum": 0.9016786570743405
+            },
+            {
+              "decil": 10,
+              "n": 41,
+              "positivos": 2,
+              "tasa": 0.04878048780487805,
+              "lift": 1.4529616724738676,
+              "gain_acum": 1.0,
+              "frac_poblacion_acum": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "test": "pendiente: corra --fase 3 --pasos cierre"
+  },
+  "figuras": [
+    "matriz_binaria_140_dev.png",
+    "matriz_binaria_130_dev.png",
+    "matriz_3clases_dev.png",
+    "roc_estratos_sexo_dev.png",
+    "pr_estratos_sexo_dev.png",
+    "roc_estratos_edad_dev.png",
+    "pr_estratos_edad_dev.png",
+    "roc_estratos_fuente_dev.png",
+    "pr_estratos_fuente_dev.png",
+    "roc_estratos_frecuencia_cardiaca_dev.png",
+    "pr_estratos_frecuencia_cardiaca_dev.png",
+    "roc_estratos_ppg_completo_dev.png",
+    "pr_estratos_ppg_completo_dev.png",
+    "gain_pas_mayor_160_dev.png",
+    "lift_pas_mayor_160_dev.png",
+    "gain_pas_menor_90_dev.png",
+    "lift_pas_menor_90_dev.png"
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "balance_por_particion": [
+    {
+      "clase": "normotenso",
+      "n": 624,
+      "proporcion": 0.4194,
+      "split": "test"
+    },
+    {
+      "clase": "elevada",
+      "n": 426,
+      "proporcion": 0.2863,
+      "split": "test"
+    },
+    {
+      "clase": "hipertensa",
+      "n": 438,
+      "proporcion": 0.2944,
+      "split": "test"
+    },
+    {
+      "clase": "normotenso",
+      "n": 3189,
+      "proporcion": 0.4524,
+      "split": "train"
+    },
+    {
+      "clase": "elevada",
+      "n": 2000,
+      "proporcion": 0.2837,
+      "split": "train"
+    },
+    {
+      "clase": "hipertensa",
+      "n": 1860,
+      "proporcion": 0.2639,
+      "split": "train"
+    },
+    {
+      "clase": "normotenso",
+      "n": 660,
+      "proporcion": 0.44,
+      "split": "val"
+    },
+    {
+      "clase": "elevada",
+      "n": 392,
+      "proporcion": 0.2613,
+      "split": "val"
+    },
+    {
+      "clase": "hipertensa",
+      "n": 448,
+      "proporcion": 0.2987,
+      "split": "val"
+    }
+  ],
+  "clases_por_fold": {
+    "test": {
+      "elevada": 426,
+      "hipertensa": 438,
+      "normotenso": 624
+    },
+    "train": {
+      "elevada": 2000,
+      "hipertensa": 1860,
+      "normotenso": 3189
+    },
+    "val": {
+      "elevada": 392,
+      "hipertensa": 448,
+      "normotenso": 660
+    }
+  },
+  "matrices": {
+    "LogReg": [
+      [
+        2396,
+        357,
+        436
+      ],
+      [
+        1287,
+        262,
+        451
+      ],
+      [
+        999,
+        305,
+        556
+      ]
+    ],
+    "NaiveBayes": [
+      [
+        1807,
+        831,
+        551
+      ],
+      [
+        1020,
+        539,
+        441
+      ],
+      [
+        782,
+        660,
+        418
+      ]
+    ],
+    "SVM": [
+      [
+        2262,
+        406,
+        521
+      ],
+      [
+        1239,
+        308,
+        453
+      ],
+      [
+        970,
+        364,
+        526
+      ]
+    ]
+  },
+  "n_filas_raw": 15,
+  "plan_b": "Sin necesidad de Plan B: las 3 clases están presentes.",
+  "plan_b_detallado": {
+    "balance_2clases": [
+      {
+        "clase": "no_normotenso",
+        "n": 864,
+        "proporcion": 0.5806,
+        "split": "test"
+      },
+      {
+        "clase": "normotenso",
+        "n": 624,
+        "proporcion": 0.4194,
+        "split": "test"
+      },
+      {
+        "clase": "no_normotenso",
+        "n": 3860,
+        "proporcion": 0.5476,
+        "split": "train"
+      },
+      {
+        "clase": "normotenso",
+        "n": 3189,
+        "proporcion": 0.4524,
+        "split": "train"
+      },
+      {
+        "clase": "no_normotenso",
+        "n": 840,
+        "proporcion": 0.56,
+        "split": "val"
+      },
+      {
+        "clase": "normotenso",
+        "n": 660,
+        "proporcion": 0.44,
+        "split": "val"
+      }
+    ],
+    "definicion": "normotenso (PAS < 120 mmHg) vs no_normotenso (PAS >= 120 mmHg); colapsa elevada+hipertensa del esquema de 3 clases",
+    "matrices": {
+      "LogReg": [
+        [
+          1542,
+          1647
+        ],
+        [
+          1203,
+          2657
+        ]
+      ],
+      "NaiveBayes": [
+        [
+          1813,
+          1376
+        ],
+        [
+          1733,
+          2127
+        ]
+      ],
+      "SVM": [
+        [
+          1495,
+          1694
+        ],
+        [
+          1203,
+          2657
+        ]
+      ]
+    },
+    "tabla_modelos": [
+      {
+        "balanced_accuracy": 0.5866,
+        "macro_f1": 0.5841,
+        "modelo": "LogReg"
+      },
+      {
+        "balanced_accuracy": 0.5614,
+        "macro_f1": 0.5564,
+        "modelo": "NaiveBayes"
+      },
+      {
+        "balanced_accuracy": 0.5804,
+        "macro_f1": 0.5759,
+        "modelo": "SVM"
+      }
+    ]
+  },
+  "tabla_modelos": [
+    {
+      "balanced_accuracy": 0.3937,
+      "macro_f1": 0.3727,
+      "modelo": "LogReg"
+    },
+    {
+      "balanced_accuracy": 0.3552,
+      "macro_f1": 0.3486,
+      "modelo": "NaiveBayes"
+    },
+    {
+      "balanced_accuracy": 0.3804,
+      "macro_f1": 0.3633,
+      "modelo": "SVM"
+    }
+  ]
+}

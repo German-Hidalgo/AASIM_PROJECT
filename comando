@@ -1,0 +1,6 @@
+cd ~/Escritorio/AASIM_PROYECTO
+uv sync --locked
+source .venv/bin/activate
+FORZAR=1 bash scripts/fase2/regenerar_todo.sh
+uv run python -m src.modeling.run_fase3
+bash scripts/fase3/construir_informes_fase3.sh

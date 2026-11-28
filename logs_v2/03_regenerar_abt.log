@@ -1,0 +1,45 @@
+[regenerar_abt] origen abt_v1.1.0.csv.gz: 10037 ventanas, 490 pacientes
+[regenerar_abt] 50/490 pacientes
+[regenerar_abt] 100/490 pacientes
+[regenerar_abt] 150/490 pacientes
+[regenerar_abt] 200/490 pacientes
+[regenerar_abt] 250/490 pacientes
+[regenerar_abt] 300/490 pacientes
+[regenerar_abt] 350/490 pacientes
+[regenerar_abt] 400/490 pacientes
+[regenerar_abt] 450/490 pacientes
+{
+  "version": "1.2.0",
+  "archivo": "abt_v1.2.0.csv.gz",
+  "n_filas": 10037,
+  "n_features": 35,
+  "pat": {
+    "fraccion_dev_con_pat_antes": 0.3245993683471751,
+    "fraccion_dev_pat_valida_despues": 0.9886536437010177,
+    "ventanas_sin_senal_npz": 0
+  },
+  "verificacion_vs_origen": {
+    "mismas_filas": true,
+    "n_filas": 10037,
+    "n_pacientes": 490,
+    "pacientes_por_split": {
+      "test": 73,
+      "train": 343,
+      "val": 74
+    },
+    "columnas_contexto_identicas": [
+      "subject_id",
+      "split",
+      "source",
+      "biological_sex",
+      "age",
+      "win_index",
+      "sbp_mmhg",
+      "dbp_mmhg",
+      "label_reason_code",
+      "quality_flag"
+    ]
+  },
+  "pares_redundantes_dev_rho_ge_0_95": []
+}
+[regenerar_abt] 60 columnas eliminadas; manifiesto actualizado en /home/luisrocha/Escritorio/AASIM_PROYECTO/data/processed/pulsedb_abt/abt_manifest.json

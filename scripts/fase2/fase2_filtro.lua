@@ -1,7 +1,3 @@
--- Filtro de Pandoc del Proyecto AASIM (Fase 2).
--- 1) Código en línea: permite cortes de línea tras separadores de ruta e identificadores.
--- 2) Tablas: asigna anchos de columna proporcionales al contenido para evitar desbordes.
-
 local function latex_escape(s)
   s = s:gsub("\\", "\\textbackslash{}")
   s = s:gsub("([%%&#{}])", "\\%1")
@@ -61,11 +57,9 @@ function Table(tbl)
   local tm = 0
   for i = 1, ncol do
     prop[i] = prop[i] / tp
-    -- Ancho mínimo: la palabra más larga (en letras) debe caber sin solaparse.
     minf[i] = (lw[i] * (ncol >= 8 and 0.0082 or 0.0118)) + 0.02
     tm = tm + minf[i]
   end
-  -- Reparto: cada columna recibe su mínimo y el resto se distribuye por contenido.
   local libre = math.max(1 - tm, 0)
   for i = 1, ncol do
     if tm >= 1 then
@@ -81,8 +75,6 @@ function HorizontalRule()
   return pandoc.RawBlock("latex", "\\medskip\\hrule\\medskip")
 end
 
--- Matrices anchas (8 o más columnas): página apaisada, incluyendo el encabezado previo
--- para que el título no quede huérfano en la página anterior.
 function Pandoc(doc)
   local out = {}
   for _, blk in ipairs(doc.blocks) do

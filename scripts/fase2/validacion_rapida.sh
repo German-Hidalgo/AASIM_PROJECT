@@ -1,17 +1,4 @@
 #!/usr/bin/env bash
-# Validación rápida de la cadena Fase 1/2 + ABT (Fase 3) con 5-10 pacientes,
-# leyendo los .mat desde un espejo local (sin depender del montaje de red).
-#
-# Uso:
-#   bash scripts/fase2/validacion_rapida.sh
-#
-# Variables opcionales:
-#   N_POR_FUENTE   sujetos por fuente (5 -> 10 sujetos en total)
-#   K_VENTANAS     ventanas por sujeto (5)
-#   PULSEDB_LOCAL  espejo local de la raíz de PulseDB (~/AASIM_mini/PulseDB_v2_0)
-#   SEMILLA        semilla de la muestra y particiones (20260920)
-#
-# Todo el proceso escribe en /tmp/opencode/validacion_* (no toca los datos reales).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 

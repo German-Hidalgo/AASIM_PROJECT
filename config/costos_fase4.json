@@ -1,0 +1,8 @@
+{
+  "caso_uso": "tamizaje de HTA en monitoreo continuo; positivo -> confirmación con manguito",
+  "costo_falso_negativo": 5.0,
+  "costo_falso_positivo": 1.0,
+  "costo_confirmacion_manguito_usd": 2.0,
+  "costo_evento_no_detectado_usd": 50.0,
+  "nota": "valores ilustrativos; ajustar con el equipo clínico (Hidalgo)"
+}

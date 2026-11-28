@@ -1,0 +1,83 @@
+{
+  "declaracion_regulatoria": "Prueba de concepto académica. No apto para diagnóstico clínico.",
+  "cadena": [
+    {
+      "eslabon": "catalogo",
+      "existe": true,
+      "ruta": "/home/luisrocha/Escritorio/AASIM_PROYECTO/data/processed/pulsedb_catalogo",
+      "sha256": "11e21c72b8300ad8f45feddc7876639ac607c13e3b1bb7a9d130a398de4d5a36",
+      "sha256_padre": null,
+      "eslabon_padre": null,
+      "fecha_mtime": 1794105038.0
+    },
+    {
+      "eslabon": "manifiesto_patient_wise",
+      "existe": true,
+      "ruta": "/home/luisrocha/Escritorio/AASIM_PROYECTO/data/processed/pulsedb_particion/manifiesto_patient_wise.json",
+      "sha256": "7f593461d10891cb64b3112c8e45f5c9ede52a4c0233e2fe743281e54087b128",
+      "sha256_padre": "11e21c72b8300ad8f45feddc7876639ac607c13e3b1bb7a9d130a398de4d5a36",
+      "eslabon_padre": "catalogo",
+      "fecha_mtime": 1795053383.6430895
+    },
+    {
+      "eslabon": "plan_muestreo",
+      "existe": true,
+      "ruta": "/home/luisrocha/Escritorio/AASIM_PROYECTO/data/processed/pulsedb_muestra/plan_muestreo_resumen.json",
+      "sha256": "4f6ffdc6499f5b450f6e170568bc937e2f245fad211c3bce7389256b92900327",
+      "sha256_padre": "7f593461d10891cb64b3112c8e45f5c9ede52a4c0233e2fe743281e54087b128",
+      "eslabon_padre": "manifiesto_patient_wise",
+      "fecha_mtime": 1794771393.0309994
+    },
+    {
+      "eslabon": "muestra",
+      "existe": true,
+      "ruta": "/home/luisrocha/Escritorio/AASIM_PROYECTO/data/processed/pulsedb_muestra",
+      "sha256": "be6e0f2358bb95472c6972599124c57d1dc1c74b372e260f15d73bc2f6c8043c",
+      "sha256_padre": "4f6ffdc6499f5b450f6e170568bc937e2f245fad211c3bce7389256b92900327",
+      "eslabon_padre": "plan_muestreo",
+      "fecha_mtime": 1794803023.6378276
+    },
+    {
+      "eslabon": "abt",
+      "existe": true,
+      "ruta": "/home/luisrocha/Escritorio/AASIM_PROYECTO/data/processed/pulsedb_abt/abt_manifest.json",
+      "sha256": "a14f7cc95b28f82b37963af60b3da19c784e876baf8405edc6d7d617a26a119f",
+      "sha256_padre": "be6e0f2358bb95472c6972599124c57d1dc1c74b372e260f15d73bc2f6c8043c",
+      "eslabon_padre": "muestra",
+      "fecha_mtime": 1795652785.7231517
+    },
+    {
+      "eslabon": "predicciones_oof",
+      "existe": true,
+      "ruta": "/home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3_v2/predicciones_oof.csv",
+      "sha256": "1002d816eca02a9f340f33b0f139b76ed75bb96ca93b6ede7010c5c9c1cbf6fb",
+      "sha256_padre": "a14f7cc95b28f82b37963af60b3da19c784e876baf8405edc6d7d617a26a119f",
+      "eslabon_padre": "abt",
+      "fecha_mtime": 1795654592.531091
+    },
+    {
+      "eslabon": "test_final",
+      "existe": false
+    },
+    {
+      "eslabon": "artefacto",
+      "existe": false
+    },
+    {
+      "eslabon": "decision",
+      "existe": true,
+      "ruta": "/home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/decision_go_no_go.json",
+      "sha256": "6bc2e5c0d718f1f3b752c644bb01a4d5c41eb553d953651815a442c09855dee0",
+      "sha256_padre": "1002d816eca02a9f340f33b0f139b76ed75bb96ca93b6ede7010c5c9c1cbf6fb",
+      "eslabon_padre": "predicciones_oof",
+      "fecha_mtime": 1795655495.5116966
+    }
+  ],
+  "problemas": [
+    {
+      "eslabon": "plan_muestreo",
+      "problema": "más antiguo que su padre (manifiesto_patient_wise): regenerar lo que sigue"
+    }
+  ],
+  "integro": false
+}

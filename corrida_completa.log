@@ -1,0 +1,3577 @@
+
+##################################################################
+### Fases 1, 2 y 3
+##################################################################
+
+== [1/26] Fase 1 · informe: Informe de la Fase 1 (LaTeX) ==
+  $ latexmk -pdf -xelatex -interaction=nonstopmode -halt-on-error -outdir=build/reports reports/informe.tex
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: Nothing to do for 'reports/informe.tex'.
+Latexmk: All targets (build/reports/informe.xdv build/reports/informe.pdf) are up-to-date
+
+
+== [2/26] Fase 1 · presentacion: Presentación de la Fase 1 (Beamer) ==
+  $ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/presentacion slides/presentacion.tex
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: Nothing to do for 'slides/presentacion.tex'.
+Latexmk: All targets (build/presentacion/presentacion.pdf) are up-to-date
+
+
+== [3/26] Fase 2 · verificacion: ruff + pytest ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m ruff check .
+All checks passed!
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m pytest -q
+........................................................................ [ 28%]
+........................................................................ [ 57%]
+........................................................................ [ 86%]
+..................................                                       [100%]
+=============================== warnings summary ===============================
+tests/test_etapa5_cv_hibrida.py::test_metricas_clf_perfectas_y_auc_indefinido
+tests/test_paso4_correcciones.py::test_baselines_clasificacion_sin_error_float
+tests/test_paso4_correcciones.py::test_baselines_clasificacion_sin_error_float
+  /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+    warnings.warn("y_pred contains classes not in y_true")
+
+tests/test_fase4_explicabilidad.py::test_contribuciones_lightgbm_suman_la_prediccion
+tests/test_pasos7_8.py::test_evaluar_escalera_ejecucion
+tests/test_pasos7_8.py::test_evaluar_escalera_ejecucion
+tests/test_pasos7_8.py::test_evaluar_escalera_ejecucion
+tests/test_pasos7_8.py::test_escalera_devuelve_oof_completas
+tests/test_pasos7_8.py::test_escalera_devuelve_oof_completas
+tests/test_pasos7_8.py::test_escalera_devuelve_oof_completas
+  /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+    eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+
+tests/test_paso4_correcciones.py::test_baselines_clasificacion_sin_error_float
+  /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+250 passed, 11 warnings in 40.28s
+
+== [4/26] Fase 2 · catalogo: Catálogo de metadatos y etiquetas ==
+  AVISO: no está /home/luisrocha/Escritorio/AASIM_PROYECTO/data/raw/datos_drive/PulseDB_v2_0/Info_Files/PulseDB_Info.mat; se reutiliza el catálogo existente.
+
+== [5/26] Fase 2 · particiones: Partición patient-wise y certificado ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.partitioning.partition_pulsedb --semilla 20260920
+{
+  "patient_wise": {
+    "sujetos": {
+      "train": 3732,
+      "val": 800,
+      "test": 800
+    },
+    "por_fuente": {
+      "test": {
+        "MIMIC": 363,
+        "VitalDB": 437
+      },
+      "train": {
+        "MIMIC": 1695,
+        "VitalDB": 2037
+      },
+      "val": {
+        "MIMIC": 363,
+        "VitalDB": 437
+      }
+    },
+    "edad_media": {
+      "test": 61.1,
+      "train": 61.2,
+      "val": 61.0
+    },
+    "pas_mediana_media": {
+      "test": 117.4,
+      "train": 117.4,
+      "val": 117.6
+    },
+    "mujeres_pct": {
+      "test": 43.8,
+      "train": 43.8,
+      "val": 43.8
+    }
+  },
+  "certificado_patient_wise": {
+    "counts": {
+      "test": 800,
+      "train": 3732,
+      "val": 800
+    },
+    "manifest_sha256": "cbaf2aaf9202c73871e13bfc0785d26333d8be788b79456ed988badf7d390b4e",
+    "pairwise_hash_intersections": {
+      "train&test": 0,
+      "train&val": 0,
+      "val&test": 0
+    },
+    "pairwise_subject_intersections": {
+      "train&test": 0,
+      "train&val": 0,
+      "val&test": 0
+    },
+    "scheme": "patient_wise"
+  },
+  "estratos": 60,
+  "adultos": 5332,
+  "leave_one_site_out": {
+    "SITE-001": {
+      "sujetos": {
+        "train": 2397,
+        "val": 514,
+        "test": 2421
+      },
+      "sha256": "263fc55350f57ead6e5dc2e3a3be95846e5428ae5c84fb590cbbc01638a67942"
+    },
+    "SITE-002": {
+      "sujetos": {
+        "train": 1994,
+        "val": 427,
+        "test": 2911
+      },
+      "sha256": "9317032e853b46b2b20f8e46a04c23b8d8a2682e4257834bff78f20f1465ab7e"
+    }
+  }
+}
+
+== [6/26] Fase 2 · muestra: Muestra ECG + PPG por partición y estrato de PAS ==
+  AVISO: no hay formas de onda en /home/luisrocha/Escritorio/AASIM_PROYECTO/data/raw/datos_drive/PulseDB_v2_0/Segment_Files (¿Drive sin montar?); se reutiliza la muestra existente en data/processed/pulsedb_muestra.
+
+== [7/26] Fase 2 · carpetas: Carpetas train/val/test por paciente ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.partitioning.organizar_splits
+  train  350 pacientes ·   8443 ventanas (7049 aceptadas) · 350 con señales ECG/PPG
+  val     76 pacientes ·   1771 ventanas (1500 aceptadas) · 76 con señales ECG/PPG
+  test    74 pacientes ·   1840 ventanas (1488 aceptadas) · 74 con señales ECG/PPG
+[splits] carpetas en data/splits · aislamiento verificado
+
+== [8/26] Fase 2 · dqr: Estadísticas y figuras del DQR ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.reports.pulsedb_dqr_analysis
+/home/luisrocha/Escritorio/AASIM_PROYECTO/src/reports/generate_visualizations.py:445: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  table[i, 0] = stats.spearmanr(features[c][ok], np.asarray(sbp)[ok]).statistic
+/home/luisrocha/Escritorio/AASIM_PROYECTO/src/reports/generate_visualizations.py:446: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  table[i, 1] = stats.spearmanr(features[c][ok], np.asarray(dbp)[ok]).statistic
+Resumen escrito en figures/pulsedb
+
+== Resumen Fase 2 (datos reales) ==
+[catálogo] 5361 sujetos | 5245454 segmentos | adultos >=18: 5332
+[catálogo] por fuente: MIMIC: 2423 sujetos; VitalDB: 2938 sujetos
+[muestra] 12054 ventanas | 500 sujetos | 0 líneas irregulares (interrupción)
+[muestra] rechazo por calidad (quality_flag): 16.7%
+[muestra] por fuente: MIMIC: 6184 ventanas / 250 sujetos; VitalDB: 5870 ventanas / 250 sujetos
+[muestra] etiquetas censuradas (por código): {"0": 11435, "3": 482, "5": 88, "2": 49}
+[muestra] retardo ABP fuera de ±150 ms: 97.3%
+== fin resumen ==
+
+== [9/26] Fase 2 · auditoria_compuerta: Figuras de la auditoría de la compuerta de calidad ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.sqi.auditar_compuerta
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/luisrocha/Escritorio/AASIM_PROYECTO/src/sqi/auditar_compuerta.py", line 717, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/luisrocha/Escritorio/AASIM_PROYECTO/src/sqi/auditar_compuerta.py", line 712, in main
+    _imprimir(auditar(args.muestra, args.out), args.out)
+              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/luisrocha/Escritorio/AASIM_PROYECTO/src/sqi/auditar_compuerta.py", line 522, in auditar
+    raise RuntimeError(
+        "No se pudo emparejar ninguna ventana de ventanas_npy con el CSV."
+    )
+RuntimeError: No se pudo emparejar ninguna ventana de ventanas_npy con el CSV.
+  AVISO: la auditoría de la compuerta falló; sus figuras quedan sin regenerar.
+
+== [10/26] Fase 2 · figuras_sinteticas: Figuras de verificación sintética ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.reports.generate_visualizations --synthetic-demo
+figures/verificacion_sintetica/histograma_pas_pad.png
+figures/verificacion_sintetica/histograma_pas_pad.svg
+figures/verificacion_sintetica/bland_altman_referencia.png
+figures/verificacion_sintetica/bland_altman_referencia.svg
+figures/verificacion_sintetica/psd_aceptadas_vs_rechazadas.png
+figures/verificacion_sintetica/psd_aceptadas_vs_rechazadas.svg
+
+== [11/26] Fase 2 · verificar_pat: Paso 3: verificación del PAT y compensación de filtros ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m pytest -q tests/test_paso3_pat.py
+.....                                                                    [100%]
+5 passed in 0.78s
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.features.verificacion_pat --min-fraccion 0.90 --out data/splits/auditoria_pat.json
+{
+  "n_ventanas": 8189,
+  "n_latidos_total": 21736,
+  "n_latidos_fisiologicos": 7619,
+  "fraccion_fisiologica": 0.3505244755244755,
+  "pat_pico_media_ms": 241.10415899889585,
+  "pat_pico_mediana_ms": 160.0,
+  "pat_pico_sd_ms": 171.5275384385532,
+  "pat_pend_media_ms": 165.8962090541038,
+  "retardo_compensado_ms": 0.0,
+  "concordancia_picos_f1": NaN,
+  "cumple_criterio": false,
+  "min_fraccion_exigida": 0.9
+}
+ERROR PAT: solo 35.1% de los PAT cae en 150-400 ms (mínimo 90%).
+
+== [12/26] Fase 2 · informes: PDFs de los informes de la Fase 2 ==
+  AVISO: faltan pandoc; se conservan los PDFs previos.
+
+== [13/26] Fase 2 · presentacion: Presentación de la Fase 2 ==
+  $ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/presentacion slides/presentacion_fase2.tex
+Latexmk: File-database 'build/presentacion/presentacion_fase2.fdb_latexmk' is of incompatible version, 3 v. current version 4
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  build/presentacion/presentacion_fase2.aux
+  slides/presentacion_fase2.tex
+Category 'changed_user':
+  slides/presentacion_fase2.tex
+Category 'never_run':
+  pdflatex
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build/presentacion"  "slides/presentacion_fase2.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./slides/presentacion_fase2.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamer.cls
+Document Class: beamer 2024/01/06 v3.71 A class for typesetting presentations
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasemodes.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasedecode.sty))
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex)) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/xxcolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+
+Package hyperref Message: Stopped early.
+
+) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaserequires.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasecompatibility.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasefont.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetranslator.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasemisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetwoscreens.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseoverlay.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetitle.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasesection.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframe.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseverbatim.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframesize.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframecomponents.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasecolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenotes.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetoc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetemplates.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseauxtemplates.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseboxes.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaselocalstructure.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/enumerate.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenavigation.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenavigationsymbols.tex
+)) (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetheorems.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasethemes.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerthemedefault.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerfontthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamercolorthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerinnerthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerouterthemedefault.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerthemeMadrid.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamercolorthemewhale.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamercolorthemeorchid.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerinnerthemerounded.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerouterthemeinfolines.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-spanish/spanish.ldf))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/es/babel-spanish.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarypositioning.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(build/presentacion/presentacion_fase2.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-basic-dictionary
+-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-bibliography-dic
+tionary-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-environment-dict
+ionary-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-months-dictionar
+y-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-numbers-dictiona
+ry-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-theorem-dictiona
+ry-English.dict)
+No file presentacion_fase2.nav.
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+Overfull \vbox (2.47812pt too high) detected at line 65
+[2] (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd) [3] [4]
+Overfull \hbox (4.82431pt too wide) in paragraph at lines 159--159
+[][]  
+[5 <./figures/pulsedb/histograma_pas_pad_pulsedb.png>]
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd) [6 <./figures/pulsedb/
+retardo_abp_pulsedb.png>] [7] [8 <./figures/pulsedb/rechazo_por_subgrupo_pulsed
+b.png>] [9] [10] [11] [12] (build/presentacion/presentacion_fase2.aux)
+kpathsea: Running mktexpk --mfmode / --bdpi 600 --mag 1+0/600 --dpi 600 ecsi0900
+mktexpk: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1+0/600; nonstopmode; input ecsi0900
+This is METAFONT, Version 2.71828182 (TeX Live 2023/Debian) (preloaded base=mf)
+
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ecsi0900.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbase.mf)
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ecsi.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exroman.mf
+ Ok (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccess.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expseudo.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exruwest.mf
+ Ok [192] [193] [194] [195] [196] [197] [198] [199] [200] [201] [202] [203]
+[204] [205] [206] [207] [208] [209] [210] [211] [212] [213] [214] [215]
+[216] [217] [218] [219] [220] [221] [222] [223])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlwest.mf
+ Ok [224] [225] [226] [227] [228] [229] [230] [231] [232] [233] [234] [235]
+[236] [237] [238] [239] [240] [241] [242] [243] [244] [245] [246] [247]
+[248] [249] [250] [251] [252] [253] [254] [255])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrueast.mf
+ Ok [128] [129] [130] [131] [132] [133] [134] [135] [136] [137] [138] [139]
+[140] [141] [142] [143] [144] [145] [146] [147] [148] [149] [150] [151]
+[152] [153] [154] [155] [156] [157])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrleast.mf
+ Ok [158] [160] [161] [162] [163] [164] [165] [166] [167] [168] [169] [170]
+[171] [172] [173] [174] [175] [176] [177] [178] [179] [180] [181] [182]
+[183] [184] [185] [186] [187] [188])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbraces.mf
+ Ok [94] [126] [23] [40] [41] [60] [124] [62] [91] [93] [92] [123] [125]
+[95] [127] [32])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expunct.mf
+ Ok [14] [15] [19] [20] [13] [18] [33] [39] [42] [43] [44] [46] [47] [58]
+[59] [61] [96] [189] [17] [45] [16] [21] [22])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccent.mf
+ Ok [0] [1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exsign.mf
+ Ok [24] [34] [35] [36] [37] [64] [191] [159])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlig.mf
+ Ok [25] [26] [28] [27] [29] [30] [31])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exromp.mf
+ Ok [38] [63] [190])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrulett.mf
+ Ok [65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78]
+[79] [80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrllett.mf
+ Ok [97] [98] [99] [100] [101] [102] [103] [104] [105] [106] [107] [108]
+[109] [110] [111] [112] [113] [114] [115] [116] [117] [118] [119] [120]
+[121] [122])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrdigit.mf
+ Ok [48] [49] [50] [51] [52] [53] [54] [55] [56] [57])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrligtb.mf
+ Ok) ) ) )
+Font metrics written on ecsi0900.tfm.
+Output written on ecsi0900.600gf (256 characters, 42056 bytes).
+Transcript written on ecsi0900.log.
+mktexpk: /home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi0900.600pk: successfully generated.
+
+
+Package rerunfilecheck Warning: File `presentacion_fase2.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information) </home/luisrocha/.texlive2
+023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi0900.600pk> </home/luisrocha/.tex
+live2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi1000.600pk>
+kpathsea: Running mktexpk --mfmode / --bdpi 600 --mag 1+0/600 --dpi 600 ectt1000
+mktexpk: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1+0/600; nonstopmode; input ectt1000
+This is METAFONT, Version 2.71828182 (TeX Live 2023/Debian) (preloaded base=mf)
+
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ectt1000.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbase.mf)
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ectt.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exroman.mf
+ Ok (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccess.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expseudo.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exruwest.mf
+ Ok [192] [193] [194] [195] [196] [197] [198] [199] [200] [201] [202] [203]
+[204] [205] [206] [207] [208] [209] [210] [211] [212] [213] [214] [215]
+[216] [217] [218] [219] [220] [221] [222] [223])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlwest.mf
+ Ok [224] [225] [226] [227] [228] [229] [230] [231] [232] [233] [234] [235]
+[236] [237] [238] [239] [240] [241] [242] [243] [244] [245] [246] [247]
+[248] [249] [250] [251] [252] [253] [254] [255])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrueast.mf
+ Ok [128] [129] [130] [131] [132] [133] [134] [135] [136] [137] [138] [139]
+[140] [141] [142] [143] [144] [145] [146] [147] [148] [149] [150] [151]
+[152] [153] [154] [155] [156] [157])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrleast.mf
+ Ok [158] [160] [161] [162] [163] [164] [165] [166] [167] [168] [169] [170]
+[171] [172] [173] [174] [175] [176] [177] [178] [179] [180] [181] [182]
+[183] [184] [185] [186] [187] [188])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbraces.mf
+ Ok [94] [126] [23] [40] [41] [60] [124] [62] [91] [93] [92] [123] [125]
+[95] [127] [32])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expunct.mf
+ Ok [14] [15] [19] [20] [13] [18] [33] [39] [42] [43] [44] [46] [47] [58]
+[59] [61] [96] [189] [17] [45] [16] [21] [22])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccent.mf
+ Ok [0] [1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exsign.mf
+ Ok [24] [34] [35] [36] [37] [64] [191] [159])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlig.mf
+ Ok [25] [26] [28] [27] [29] [30] [31])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exromp.mf
+ Ok [38] [63] [190])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrulett.mf
+ Ok [65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78]
+[79] [80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrllett.mf
+ Ok [97] [98] [99] [100] [101] [102] [103] [104] [105] [106] [107] [108]
+[109] [110] [111] [112] [113] [114] [115] [116] [117] [118] [119] [120]
+[121] [122])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrdigit.mf
+ Ok [48] [49] [50] [51] [52] [53] [54] [55] [56] [57])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exmligtb.mf
+ Ok) ) ) )
+Font metrics written on ectt1000.tfm.
+Output written on ectt1000.600gf (256 characters, 43832 bytes).
+Transcript written on ectt1000.log.
+mktexpk: /home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk: successfully generated.
+ </home/luisrocha
+/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk>
+kpathsea: Running mktexpk --mfmode / --bdpi 600 --mag 1+0/600 --dpi 600 ecsx1000
+mktexpk: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1+0/600; nonstopmode; input ecsx1000
+This is METAFONT, Version 2.71828182 (TeX Live 2023/Debian) (preloaded base=mf)
+
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ecsx1000.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbase.mf)
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ecsx.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exroman.mf
+ Ok (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccess.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expseudo.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exruwest.mf
+ Ok [192] [193] [194] [195] [196] [197] [198] [199] [200] [201] [202] [203]
+[204] [205] [206] [207] [208] [209] [210] [211] [212] [213] [214] [215]
+[216] [217] [218] [219] [220] [221] [222] [223])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlwest.mf
+ Ok [224] [225] [226] [227] [228] [229] [230] [231] [232] [233] [234] [235]
+[236] [237] [238] [239] [240] [241] [242] [243] [244] [245] [246] [247]
+[248] [249] [250] [251] [252] [253] [254] [255])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrueast.mf
+ Ok [128] [129] [130] [131] [132] [133] [134] [135] [136] [137] [138] [139]
+[140] [141] [142] [143] [144] [145] [146] [147] [148] [149] [150] [151]
+[152] [153] [154] [155] [156] [157])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrleast.mf
+ Ok [158] [160] [161] [162] [163] [164] [165] [166] [167] [168] [169] [170]
+[171] [172] [173] [174] [175] [176] [177] [178] [179] [180] [181] [182]
+[183] [184] [185] [186] [187] [188])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbraces.mf
+ Ok [94] [126] [23] [40] [41] [60] [124] [62] [91] [93] [92] [123] [125]
+[95] [127] [32])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expunct.mf
+ Ok [14] [15] [19] [20] [13] [18] [33] [39] [42] [43] [44] [46] [47] [58]
+[59] [61] [96] [189] [17] [45] [16] [21] [22])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccent.mf
+ Ok [0] [1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exsign.mf
+ Ok [24] [34] [35] [36] [37] [64] [191] [159])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlig.mf
+ Ok [25] [26] [28] [27] [29] [30] [31])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exromp.mf
+ Ok [38] [63] [190])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrulett.mf
+ Ok [65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78]
+[79] [80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrllett.mf
+ Ok [97] [98] [99] [100] [101] [102] [103] [104] [105] [106] [107] [108]
+[109] [110] [111] [112] [113] [114] [115] [116] [117] [118] [119] [120]
+[121] [122])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrdigit.mf
+ Ok [48] [49] [50] [51] [52] [53] [54] [55] [56] [57])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrligtb.mf
+ Ok) ) ) )
+Font metrics written on ecsx1000.tfm.
+Output written on ecsx1000.600gf (256 characters, 46104 bytes).
+Transcript written on ecsx1000.log.
+mktexpk: /home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsx1000.600pk: successfully generated.
+ </home/luis
+rocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsx1000.600pk> </home
+/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss1000.600pk> <
+/home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi1095.600
+pk>
+kpathsea: Running mktexpk --mfmode / --bdpi 600 --mag 1+0/600 --dpi 600 ecss0900
+mktexpk: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1+0/600; nonstopmode; input ecss0900
+This is METAFONT, Version 2.71828182 (TeX Live 2023/Debian) (preloaded base=mf)
+
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ecss0900.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbase.mf)
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ecss.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exroman.mf
+ Ok (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccess.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expseudo.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exruwest.mf
+ Ok [192] [193] [194] [195] [196] [197] [198] [199] [200] [201] [202] [203]
+[204] [205] [206] [207] [208] [209] [210] [211] [212] [213] [214] [215]
+[216] [217] [218] [219] [220] [221] [222] [223])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlwest.mf
+ Ok [224] [225] [226] [227] [228] [229] [230] [231] [232] [233] [234] [235]
+[236] [237] [238] [239] [240] [241] [242] [243] [244] [245] [246] [247]
+[248] [249] [250] [251] [252] [253] [254] [255])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrueast.mf
+ Ok [128] [129] [130] [131] [132] [133] [134] [135] [136] [137] [138] [139]
+[140] [141] [142] [143] [144] [145] [146] [147] [148] [149] [150] [151]
+[152] [153] [154] [155] [156] [157])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrleast.mf
+ Ok [158] [160] [161] [162] [163] [164] [165] [166] [167] [168] [169] [170]
+[171] [172] [173] [174] [175] [176] [177] [178] [179] [180] [181] [182]
+[183] [184] [185] [186] [187] [188])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbraces.mf
+ Ok [94] [126] [23] [40] [41] [60] [124] [62] [91] [93] [92] [123] [125]
+[95] [127] [32])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expunct.mf
+ Ok [14] [15] [19] [20] [13] [18] [33] [39] [42] [43] [44] [46] [47] [58]
+[59] [61] [96] [189] [17] [45] [16] [21] [22])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccent.mf
+ Ok [0] [1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exsign.mf
+ Ok [24] [34] [35] [36] [37] [64] [191] [159])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlig.mf
+ Ok [25] [26] [28] [27] [29] [30] [31])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exromp.mf
+ Ok [38] [63] [190])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrulett.mf
+ Ok [65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78]
+[79] [80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrllett.mf
+ Ok [97] [98] [99] [100] [101] [102] [103] [104] [105] [106] [107] [108]
+[109] [110] [111] [112] [113] [114] [115] [116] [117] [118] [119] [120]
+[121] [122])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrdigit.mf
+ Ok [48] [49] [50] [51] [52] [53] [54] [55] [56] [57])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrligtb.mf
+ Ok) ) ) )
+Font metrics written on ecss0900.tfm.
+Output written on ecss0900.600gf (256 characters, 42068 bytes).
+Transcript written on ecss0900.log.
+mktexpk: /home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss0900.600pk: successfully generated.
+ </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss090
+0.600pk>
+kpathsea: Running mktexpk --mfmode / --bdpi 600 --mag 1+0/600 --dpi 600 ecss1200
+mktexpk: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1+0/600; nonstopmode; input ecss1200
+This is METAFONT, Version 2.71828182 (TeX Live 2023/Debian) (preloaded base=mf)
+
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ecss1200.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbase.mf)
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ecss.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exroman.mf
+ Ok (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccess.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expseudo.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exruwest.mf
+ Ok [192] [193] [194] [195] [196] [197] [198] [199] [200] [201] [202] [203]
+[204] [205] [206] [207] [208] [209] [210] [211] [212] [213] [214] [215]
+[216] [217] [218] [219] [220] [221] [222] [223])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlwest.mf
+ Ok [224] [225] [226] [227] [228] [229] [230] [231] [232] [233] [234] [235]
+[236] [237] [238] [239] [240] [241] [242] [243] [244] [245] [246] [247]
+[248] [249] [250] [251] [252] [253] [254] [255])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrueast.mf
+ Ok [128] [129] [130] [131] [132] [133] [134] [135] [136] [137] [138] [139]
+[140] [141] [142] [143] [144] [145] [146] [147] [148] [149] [150] [151]
+[152] [153] [154] [155] [156] [157])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrleast.mf
+ Ok [158] [160] [161] [162] [163] [164] [165] [166] [167] [168] [169] [170]
+[171] [172] [173] [174] [175] [176] [177] [178] [179] [180] [181] [182]
+[183] [184] [185] [186] [187] [188])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbraces.mf
+ Ok [94] [126] [23] [40] [41] [60] [124] [62] [91] [93] [92] [123] [125]
+[95] [127] [32])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expunct.mf
+ Ok [14] [15] [19] [20] [13] [18] [33] [39] [42] [43] [44] [46] [47] [58]
+[59] [61] [96] [189] [17] [45] [16] [21] [22])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccent.mf
+ Ok [0] [1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exsign.mf
+ Ok [24] [34] [35] [36] [37] [64] [191] [159])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlig.mf
+ Ok [25] [26] [28] [27] [29] [30] [31])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exromp.mf
+ Ok [38] [63] [190])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrulett.mf
+ Ok [65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78]
+[79] [80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrllett.mf
+ Ok [97] [98] [99] [100] [101] [102] [103] [104] [105] [106] [107] [108]
+[109] [110] [111] [112] [113] [114] [115] [116] [117] [118] [119] [120]
+[121] [122])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrdigit.mf
+ Ok [48] [49] [50] [51] [52] [53] [54] [55] [56] [57])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrligtb.mf
+ Ok) ) ) )
+Font metrics written on ecss1200.tfm.
+Output written on ecss1200.600gf (256 characters, 54172 bytes).
+Transcript written on ecss1200.log.
+mktexpk: /home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss1200.600pk: successfully generated.
+ </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ec
+ss1200.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/
+ec/ecsx1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jkna
+ppen/ec/ecss0600.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour
+/jknappen/ec/ecss1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/l
+jfour/jknappen/ec/ecss1440.600pk></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmss10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cms
+y10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb
+>
+Output written on build/presentacion/presentacion_fase2.pdf (12 pages, 419059 b
+ytes).
+Transcript written on build/presentacion/presentacion_fase2.log.
+Latexmk: Missing input file 'presentacion_fase2.nav' (or dependence on it) from following:
+  No file presentacion_fase2.nav.
+Latexmk: Getting log file 'build/presentacion/presentacion_fase2.log'
+Latexmk: Examining 'build/presentacion/presentacion_fase2.fls'
+Latexmk: Examining 'build/presentacion/presentacion_fase2.log'
+Latexmk: References changed.
+Latexmk: Log file says output to 'build/presentacion/presentacion_fase2.pdf'
+Latexmk: Log file says output to 'build/presentacion/presentacion_fase2.pdf'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  build/presentacion/presentacion_fase2.aux
+  build/presentacion/presentacion_fase2.nav
+  build/presentacion/presentacion_fase2.out
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build/presentacion"  "slides/presentacion_fase2.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./slides/presentacion_fase2.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamer.cls
+Document Class: beamer 2024/01/06 v3.71 A class for typesetting presentations
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasemodes.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasedecode.sty))
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex)) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/xxcolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+
+Package hyperref Message: Stopped early.
+
+) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaserequires.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasecompatibility.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasefont.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetranslator.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasemisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetwoscreens.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseoverlay.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetitle.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasesection.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframe.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseverbatim.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframesize.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframecomponents.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasecolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenotes.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetoc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetemplates.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseauxtemplates.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseboxes.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaselocalstructure.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/enumerate.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenavigation.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenavigationsymbols.tex
+)) (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetheorems.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasethemes.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerthemedefault.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerfontthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamercolorthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerinnerthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerouterthemedefault.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerthemeMadrid.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamercolorthemewhale.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamercolorthemeorchid.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerinnerthemerounded.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerouterthemeinfolines.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-spanish/spanish.ldf))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/es/babel-spanish.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarypositioning.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(build/presentacion/presentacion_fase2.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(build/presentacion/presentacion_fase2.out)
+(build/presentacion/presentacion_fase2.out)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-basic-dictionary
+-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-bibliography-dic
+tionary-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-environment-dict
+ionary-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-months-dictionar
+y-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-numbers-dictiona
+ry-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-theorem-dictiona
+ry-English.dict) (build/presentacion/presentacion_fase2.nav) [1{/var/lib/texmf/
+fonts/map/pdftex/updmap/pdftex.map}]
+Overfull \vbox (2.47812pt too high) detected at line 65
+[2] (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd) [3] [4]
+Overfull \hbox (4.82431pt too wide) in paragraph at lines 159--159
+[][]  
+[5 <./figures/pulsedb/histograma_pas_pad_pulsedb.png>]
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd) [6 <./figures/pulsedb/
+retardo_abp_pulsedb.png>] [7] [8 <./figures/pulsedb/rechazo_por_subgrupo_pulsed
+b.png>] [9] [10] [11] [12] (build/presentacion/presentacion_fase2.aux) )
+(see the transcript file for additional information) </home/luisrocha/.texlive2
+023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi0900.600pk> </home/luisrocha/.tex
+live2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi1000.600pk> </home/luisrocha
+/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </home/luis
+rocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsx1000.600pk> </home
+/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss1000.600pk> <
+/home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi1095.600
+pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss090
+0.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ec
+ss1200.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/
+ec/ecsx1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jkna
+ppen/ec/ecss0600.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour
+/jknappen/ec/ecss1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/l
+jfour/jknappen/ec/ecss1440.600pk></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmss10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cms
+y10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb
+>
+Output written on build/presentacion/presentacion_fase2.pdf (12 pages, 419214 b
+ytes).
+Transcript written on build/presentacion/presentacion_fase2.log.
+Latexmk: Getting log file 'build/presentacion/presentacion_fase2.log'
+Latexmk: Examining 'build/presentacion/presentacion_fase2.fls'
+Latexmk: Examining 'build/presentacion/presentacion_fase2.log'
+Latexmk: Log file says output to 'build/presentacion/presentacion_fase2.pdf'
+Latexmk: Log file says output to 'build/presentacion/presentacion_fase2.pdf'
+Latexmk: All targets (build/presentacion/presentacion_fase2.pdf) are up-to-date
+
+
+== [14/26] Fase 3 · verificar_carpetas: Re-verifica el aislamiento de las carpetas ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.partitioning.organizar_splits --solo-verificar
+{
+  "fecha": "2026-11-19T01:57:38.504001+00:00",
+  "n_pacientes": {
+    "train": 350,
+    "val": 76,
+    "test": 74
+  },
+  "intersecciones_pacientes": {
+    "train&val": 0,
+    "train&test": 0,
+    "val&test": 0
+  },
+  "contrastado_con_manifiesto": true,
+  "aislamiento_ok": true
+}
+
+== [15/26] Fase 3 · abt: Tabla analítica (ABT) desde las carpetas ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.abt
+[ABT] fuente: carpetas por paciente en data/splits
+/home/luisrocha/Escritorio/AASIM_PROYECTO/src/modeling/abt.py:125: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["split"] = particion
+[ABT] descartadas 2017 ventanas (rechazadas por calidad o sin objetivo)
+{
+  "version": "1.1.0",
+  "sha256": "bfae95f1132d141f38ddd06634829e110bc5ae53c384e94e06d44a05879a45cd",
+  "n_filas": 10037,
+  "n_columnas": 106,
+  "target": "sbp_mmhg",
+  "grupos": [
+    "subject_id"
+  ]
+}
+
+== [16/26] Fase 3 · modelado: Bloques 1-8: baselines, avanzados, tuning, clasificación ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.run_fase3 --semilla 20260920 --solo 1,2,3,4,5,6,7,8
+[bloque 1/9] configuración guardada en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/config_fase3.json (0.0s)
+[bloque 2/9] ABT (10037, 106) · 490 pacientes · 10037 ventanas (0.2s)
+[bloque 3/9] pipeline guardado, QC: SBP 124.6±24.0 (0.2s)
+[bloque 4/9] ABT v1.1.0 · sha256 bfae95f1132d141f… · splits {'test': 1488, 'train': 7049, 'val': 1500} (0.0s)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/src/modeling/classification.py:61: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  tabla = abt.assign(clase=clases).groupby(["split", "clase"]).size().rename("n")
+[bloque 5/9] intersecciones OK=True · resto advertencias=0 (0.1s)
+[bloque 6/9] baselines: MAE=Dummy 20.96 / Ridge 20.05 / SVR 20.36 · sujeto 18.73 vs aleatorio 11.80 vs shuffle 19.40 (23.3s)
+Training until validation scores don't improve for 10 rounds
+Early stopping, best iteration is:
+[10]	valid_0's l2: 523.382
+[bloque 7/9] early stopping: 10 árboles
+[bloque 7/9] tuning: alpha=16.8 MAE=18.67
+[bloque 7/9] avanzados + ablación (130.1s)
+[bloque 8/9] clasificación: [0.384, 0.346, 0.3641] (94.5s)
+[tracking] 2 registro(s) en el log
+[figuras] histogramas_por_fold.png
+[figuras] mae_por_modelo.png
+[figuras] ablation.png
+[figuras] matriz_confusion.png (LogReg)
+
+== FASE 3 lista (249.6s) ==
+Resultados en: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3
+
+== [17/26] Fase 3 · curvas: Bloque 9: curvas por época y aprendizaje vs validación ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.run_fase3 --semilla 20260920 --solo 9
+[curvas] train 7049 ventanas / 343 pacientes · val 1500 ventanas / 74 pacientes · 96 características · MAE de predecir la media: val 20.96 mmHg
+[curvas] MLP · 300 épocas (train vs val):
+    época    1/300 · MAE train  16.29 · MAE val  20.04 mmHg · pérdida train 0.8782 · val 1.1772
+    época   25/300 · MAE train   8.58 · MAE val  22.20 mmHg · pérdida train 0.2348 · val 1.5543
+    época   50/300 · MAE train   6.72 · MAE val  22.56 mmHg · pérdida train 0.1410 · val 1.6511
+    época   75/300 · MAE train   5.81 · MAE val  22.46 mmHg · pérdida train 0.1133 · val 1.5854
+    época  100/300 · MAE train   5.25 · MAE val  22.31 mmHg · pérdida train 0.0988 · val 1.5493
+    época  125/300 · MAE train   5.57 · MAE val  23.07 mmHg · pérdida train 0.0879 · val 1.6552
+    época  150/300 · MAE train   4.74 · MAE val  22.46 mmHg · pérdida train 0.0823 · val 1.5683
+    época  175/300 · MAE train   4.85 · MAE val  22.60 mmHg · pérdida train 0.0790 · val 1.6082
+    época  200/300 · MAE train   5.70 · MAE val  21.45 mmHg · pérdida train 0.0767 · val 1.4394
+    época  225/300 · MAE train   4.63 · MAE val  22.68 mmHg · pérdida train 0.0691 · val 1.5759
+    época  250/300 · MAE train   4.82 · MAE val  21.93 mmHg · pérdida train 0.0695 · val 1.4978
+    época  275/300 · MAE train   4.63 · MAE val  21.47 mmHg · pérdida train 0.0681 · val 1.4415
+    época  300/300 · MAE train   4.70 · MAE val  22.51 mmHg · pérdida train 0.0685 · val 1.5723
+[curvas] MLP → SOBREAJUSTE desde la época 4: la validación llega a 19.9 mmHg y luego empeora hasta 22.5 mientras el entrenamiento sigue bajando (4.7). Detener en la época 4 (parada temprana) o regularizar más.
+[curvas] LightGBM · 600 iteraciones (train vs val):
+    iteración    1 · MAE train  19.28 · MAE val  20.91 mmHg
+    iteración   50 · MAE train  16.21 · MAE val  19.95 mmHg
+    iteración  100 · MAE train  14.61 · MAE val  19.66 mmHg
+    iteración  200 · MAE train  12.71 · MAE val  19.39 mmHg
+    iteración  400 · MAE train  10.51 · MAE val  19.31 mmHg
+    iteración  600 · MAE train   8.99 · MAE val  19.32 mmHg
+[curvas] LightGBM → VARIANZA ALTA: validación 19.3 vs entrenamiento 9.0 mmHg. Generaliza algo, pero hay brecha grande: más pacientes o más regularización.
+[curvas] Tamaño de muestra (MAE mmHg):
+            mae_train         mae_val       
+modelo       LightGBM  Ridge LightGBM  Ridge
+n_pacientes                                 
+69               6.31  13.37    20.42  20.78
+137              9.13  15.68    20.27  20.78
+206             10.98  16.90    19.99  20.56
+274             12.16  17.26    20.03  20.37
+343             12.74  17.09    19.33  20.01
+[bloque 9/9] curvas de aprendizaje: {'mlp': 'sobreajuste_tardio', 'lightgbm': 'varianza_alta'} (83.7s)
+[tracking] 2 registro(s) en el log
+
+== FASE 3 lista (84.0s) ==
+Resultados en: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3
+
+== [18/26] Fase 3 · cv: Bloque 10: CV de 10 pliegues por paciente (AUC, F1, ROC) ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.validacion_cruzada --semilla 20260920 --pliegues 10
+[cv] 10 pliegues · 417 pacientes · 8549 ventanas · 96 características · 113 pacientes hipertensos (mediana)
+[cv] pliegue 1/10 listo
+[cv] pliegue 2/10 listo
+[cv] pliegue 3/10 listo
+[cv] pliegue 4/10 listo
+[cv] pliegue 5/10 listo
+[cv] pliegue 6/10 listo
+[cv] pliegue 7/10 listo
+[cv] pliegue 8/10 listo
+[cv] pliegue 9/10 listo
+[cv] pliegue 10/10 listo
+[
+  {
+    "tarea": "binaria",
+    "modelo": "Dummy-mayoritaria",
+    "n_pliegues": 10,
+    "auc_media": 0.5,
+    "auc_de": 0.0,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.0,
+    "precision_de": 0.0,
+    "recall_media": 0.0,
+    "recall_de": 0.0,
+    "f1_media": 0.0,
+    "f1_de": 0.0,
+    "exactitud_media": 0.7297,
+    "exactitud_de": 0.0232,
+    "exactitud_balanceada_media": 0.5,
+    "exactitud_balanceada_de": 0.0
+  },
+  {
+    "tarea": "binaria",
+    "modelo": "LightGBM-clf",
+    "n_pliegues": 10,
+    "auc_media": 0.6405,
+    "auc_de": 0.0614,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.3808,
+    "precision_de": 0.0586,
+    "recall_media": 0.5456,
+    "recall_de": 0.0929,
+    "f1_media": 0.4448,
+    "f1_de": 0.0578,
+    "exactitud_media": 0.6339,
+    "exactitud_de": 0.0513,
+    "exactitud_balanceada_media": 0.6056,
+    "exactitud_balanceada_de": 0.0441
+  },
+  {
+    "tarea": "binaria",
+    "modelo": "RegresionLogistica",
+    "n_pliegues": 10,
+    "auc_media": 0.651,
+    "auc_de": 0.0621,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.373,
+    "precision_de": 0.0548,
+    "recall_media": 0.58,
+    "recall_de": 0.064,
+    "f1_media": 0.4519,
+    "f1_de": 0.0513,
+    "exactitud_media": 0.6185,
+    "exactitud_de": 0.0569,
+    "exactitud_balanceada_media": 0.6059,
+    "exactitud_balanceada_de": 0.0464
+  },
+  {
+    "tarea": "binaria_130",
+    "modelo": "Dummy-mayoritaria",
+    "n_pliegues": 10,
+    "auc_media": 0.5,
+    "auc_de": 0.0,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.0,
+    "precision_de": 0.0,
+    "recall_media": 0.0,
+    "recall_de": 0.0,
+    "f1_media": 0.0,
+    "f1_de": 0.0,
+    "exactitud_media": 0.5936,
+    "exactitud_de": 0.0348,
+    "exactitud_balanceada_media": 0.5,
+    "exactitud_balanceada_de": 0.0
+  },
+  {
+    "tarea": "binaria_130",
+    "modelo": "LightGBM-clf",
+    "n_pliegues": 10,
+    "auc_media": 0.6443,
+    "auc_de": 0.0425,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.5174,
+    "precision_de": 0.0603,
+    "recall_media": 0.5891,
+    "recall_de": 0.0991,
+    "f1_media": 0.5467,
+    "f1_de": 0.063,
+    "exactitud_media": 0.609,
+    "exactitud_de": 0.0408,
+    "exactitud_balanceada_media": 0.6024,
+    "exactitud_balanceada_de": 0.0354
+  },
+  {
+    "tarea": "binaria_130",
+    "modelo": "RegresionLogistica",
+    "n_pliegues": 10,
+    "auc_media": 0.642,
+    "auc_de": 0.0459,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.5199,
+    "precision_de": 0.0552,
+    "recall_media": 0.579,
+    "recall_de": 0.0514,
+    "f1_media": 0.5458,
+    "f1_de": 0.0408,
+    "exactitud_media": 0.6087,
+    "exactitud_de": 0.0484,
+    "exactitud_balanceada_media": 0.6017,
+    "exactitud_balanceada_de": 0.0393
+  },
+  {
+    "tarea": "tres_clases",
+    "modelo": "Dummy-mayoritaria",
+    "n_pliegues": 10,
+    "auc_media": 0.5,
+    "auc_de": 0.0,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.15,
+    "precision_de": 0.0154,
+    "recall_media": 0.3333,
+    "recall_de": 0.0,
+    "f1_media": 0.2065,
+    "f1_de": 0.0146,
+    "exactitud_media": 0.45,
+    "exactitud_de": 0.0461,
+    "exactitud_balanceada_media": 0.3333,
+    "exactitud_balanceada_de": 0.0
+  },
+  {
+    "tarea": "tres_clases",
+    "modelo": "LightGBM-clf",
+    "n_pliegues": 10,
+    "auc_media": 0.6063,
+    "auc_de": 0.0336,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.4222,
+    "precision_de": 0.0338,
+    "recall_media": 0.4251,
+    "recall_de": 0.0329,
+    "f1_media": 0.4172,
+    "f1_de": 0.0317,
+    "exactitud_media": 0.4422,
+    "exactitud_de": 0.0422,
+    "exactitud_balanceada_media": 0.4251,
+    "exactitud_balanceada_de": 0.0329
+  },
+  {
+    "tarea": "tres_clases",
+    "modelo": "RegresionLogistica",
+    "n_pliegues": 10,
+    "auc_media": 0.592,
+    "auc_de": 0.0426,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.4075,
+    "precision_de": 0.0277,
+    "recall_media": 0.4118,
+    "recall_de": 0.0323,
+    "f1_media": 0.4044,
+    "f1_de": 0.0301,
+    "exactitud_media": 0.4249,
+    "exactitud_de": 0.0339,
+    "exactitud_balanceada_media": 0.4118,
+    "exactitud_balanceada_de": 0.0323
+  }
+]
+[cv] salidas en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/cv10 y /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/figuras
+
+== [19/26] Fase 3 · secuencias: Secuencias de latidos y señal para la red híbrida ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.features.secuencias_latidos
+{
+  "max_latidos": 30,
+  "caracteristicas": [
+    "rr_ms",
+    "pat_pico_ms",
+    "pat_pendiente_ms",
+    "tiempo_subida_ms",
+    "amp_rel_ppg"
+  ],
+  "particiones": {
+    "train": {
+      "n_ventanas": 7049,
+      "n_pacientes": 343,
+      "latidos_por_ventana_mediana": 13.0,
+      "pct_latidos_con_pat": 25.0
+    },
+    "val": {
+      "n_ventanas": 1500,
+      "n_pacientes": 74,
+      "latidos_por_ventana_mediana": 12.0,
+      "pct_latidos_con_pat": 16.7
+    },
+    "test": {
+      "n_ventanas": 1488,
+      "n_pacientes": 73,
+      "latidos_por_ventana_mediana": 13.0,
+      "pct_latidos_con_pat": 25.4
+    }
+  }
+}
+
+== [20/26] Fase 3 · hibrida: Bloque 11: red híbrida LSTM‖CNN (65/20/15, curvas) ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.red_hibrida --semilla 20260920
+[híbrida] tamaño ajustado a 271 pacientes: 28,402 -> 2,762 parámetros (LSTM 16u x1, conv (8, 16))
+[híbrida] pacientes: 271 entrenan / 84 validan / 62 prueban · ventanas 5553/1745/1251 · dummy val 19.89 mmHg
+    época    1/150 · MAE train  19.20 · val  19.55 · AUC val 0.527 · pliegue prueba  18.71 mmHg
+    época   10/150 · MAE train  18.33 · val  19.64 · AUC val 0.524 · pliegue prueba  18.47 mmHg
+    época   20/150 · MAE train  17.64 · val  19.60 · AUC val 0.561 · pliegue prueba  18.30 mmHg
+    época   30/150 · MAE train  16.06 · val  19.10 · AUC val 0.616 · pliegue prueba  17.96 mmHg
+    época   40/150 · MAE train  15.39 · val  18.65 · AUC val 0.659 · pliegue prueba  17.56 mmHg
+    época   50/150 · MAE train  15.12 · val  18.62 · AUC val 0.629 · pliegue prueba  17.89 mmHg
+    época   60/150 · MAE train  14.51 · val  18.49 · AUC val 0.645 · pliegue prueba  17.74 mmHg
+    parada temprana en la época 60 (mejor época de validación: 40)
+    [capas] 2,762 parámetros entrenables entre 271 pacientes de entrenamiento = 10 por paciente (capacidad razonable; referencia: 50). Capas que siguen creciendo DESPUÉS de la mejor época (memorizan): lstm.cabeza_latido, fusion.4. Encójalas o súbales dropout/weight decay.
+{
+  "config": {
+    "oculto_lstm": 16,
+    "capas_lstm": 1,
+    "canales_conv": [
+      8,
+      16
+    ],
+    "dim_fusion": 16,
+    "dropout": 0.25,
+    "peso_latidos": 0.3,
+    "epocas": 150,
+    "paciencia": 20,
+    "criterio_paciencia": "auc",
+    "umbral_hipertension": 140.0,
+    "registrar_capas": true,
+    "lote": 64,
+    "lr": 0.001,
+    "peso_decay": 0.001,
+    "semilla": 20260920
+  },
+  "fracciones": {
+    "entrena": 0.65,
+    "valida": 0.2,
+    "prueba": 0.15
+  },
+  "pacientes": {
+    "entrena": 271,
+    "valida": 84,
+    "prueba": 62
+  },
+  "mae_dummy_val": 19.889264828408393,
+  "criterio_paciencia": "auc",
+  "n_parametros": 2762,
+  "mejor_epoca": 40,
+  "epocas_corridas": 60,
+  "metricas_mejor_epoca": {
+    "perdida_lotes": 1.006,
+    "perdida_train": 0.658,
+    "mae_train": 15.391,
+    "mae_train_por_paciente": 15.221,
+    "auc_train": 0.804,
+    "perdida_val": 0.957,
+    "mae_val": 18.65,
+    "mae_val_por_paciente": 18.987,
+    "auc_val": 0.659,
+    "perdida_prueba": 0.811,
+    "mae_prueba": 17.559,
+    "mae_prueba_por_paciente": 17.46,
+    "auc_prueba": 0.663
+  },
+  "pliegue_prueba_final": {
+    "mae": 17.559,
+    "mae_por_paciente": 17.46,
+    "mae_dummy": 18.709
+  },
+  "diagnostico_capas": {
+    "capas": [
+      {
+        "capa": "lstm.cabeza_latido",
+        "n_parametros": 17,
+        "norma_inicial": 0.4962,
+        "norma_mejor_epoca": 0.7178,
+        "norma_final": 0.8914,
+        "crecimiento_tras_mejor_epoca_pct": 24.2,
+        "crecimiento_total_pct": 79.6,
+        "gradiente_medio": 0.164,
+        "gradiente_final": 0.0647,
+        "estado": "memoriza"
+      },
+      {
+        "capa": "fusion.4",
+        "n_parametros": 17,
+        "norma_inicial": 0.5833,
+        "norma_mejor_epoca": 0.8605,
+        "norma_final": 1.0213,
+        "crecimiento_tras_mejor_epoca_pct": 18.7,
+        "crecimiento_total_pct": 75.1,
+        "gradiente_medio": 0.597,
+        "gradiente_final": 0.223,
+        "estado": "memoriza"
+      },
+      {
+        "capa": "fusion.2",
+        "n_parametros": 528,
+        "norma_inicial": 2.3554,
+        "norma_mejor_epoca": 2.7449,
+        "norma_final": 2.9903,
+        "crecimiento_tras_mejor_epoca_pct": 8.9,
+        "crecimiento_total_pct": 27.0,
+        "gradiente_medio": 0.686,
+        "gradiente_final": 0.558,
+        "estado": "estable"
+      },
+      {
+        "capa": "lstm.lstm",
+        "n_parametros": 1536,
+        "norma_inicial": 5.3678,
+        "norma_mejor_epoca": 4.7353,
+        "norma_final": 5.0397,
+        "crecimiento_tras_mejor_epoca_pct": 6.4,
+        "crecimiento_total_pct": -6.1,
+        "gradiente_medio": 1.19,
+        "gradiente_final": 0.974,
+        "estado": "estable"
+      },
+      {
+        "capa": "conv.bloques.3",
+        "n_parametros": 400,
+        "norma_inicial": 2.3016,
+        "norma_mejor_epoca": 2.2152,
+        "norma_final": 2.3271,
+        "crecimiento_tras_mejor_epoca_pct": 5.1,
+        "crecimiento_total_pct": 1.1,
+        "gradiente_medio": 1.31,
+        "gradiente_final": 2.3,
+        "estado": "estable"
+      },
+      {
+        "capa": "conv.bloques.0",
+        "n_parametros": 120,
+        "norma_inicial": 1.5812,
+        "norma_mejor_epoca": 1.6134,
+        "norma_final": 1.6941,
+        "crecimiento_tras_mejor_epoca_pct": 5.0,
+        "crecimiento_total_pct": 7.1,
+        "gradiente_medio": 1.34,
+        "gradiente_final": 2.13,
+        "estado": "estable"
+      },
+      {
+        "capa": "conv.bloques.4",
+        "n_parametros": 32,
+        "norma_inicial": 3.6608,
+        "norma_mejor_epoca": 1.2265,
+        "norma_final": 1.2847,
+        "crecimiento_tras_mejor_epoca_pct": 4.7,
+        "crecimiento_total_pct": -64.9,
+        "gradiente_medio": 0.898,
+        "gradiente_final": 1.06,
+        "estado": "estable"
+      },
+      {
+        "capa": "conv.bloques.1",
+        "n_parametros": 16,
+        "norma_inicial": 2.8114,
+        "norma_mejor_epoca": 2.3485,
+        "norma_final": 2.3052,
+        "crecimiento_tras_mejor_epoca_pct": -1.8,
+        "crecimiento_total_pct": -18.0,
+        "gradiente_medio": 0.263,
+        "gradiente_final": 0.495,
+        "estado": "estable"
+      },
+      {
+        "capa": "fusion.0",
+        "n_parametros": 64,
+        "norma_inicial": 5.5687,
+        "norma_mejor_epoca": 4.5207,
+        "norma_final": 4.3104,
+        "crecimiento_tras_mejor_epoca_pct": -4.7,
+        "crecimiento_total_pct": -22.6,
+        "gradiente_medio": 0.167,
+        "gradiente_final": 0.14,
+        "estado": "estable"
+      },
+      {
+        "capa": "lstm.norma",
+        "n_parametros": 32,
+        "norma_inicial": 3.8241,
+        "norma_mejor_epoca": 2.0356,
+        "norma_final": 1.8187,
+        "crecimiento_tras_mejor_epoca_pct": -10.7,
+        "crecimiento_total_pct": -52.4,
+        "gradiente_medio": 0.0952,
+        "gradiente_final": 0.125,
+        "estado": "estable"
+      }
+    ],
+    "n_parametros": 2762,
+    "n_pacientes_train": 271,
+    "parametros_por_paciente": 10.2,
+    "capacidad": "razonable",
+    "capas_que_memorizan": [
+      "lstm.cabeza_latido",
+      "fusion.4"
+    ],
+    "capas_inactivas": [],
+    "mensaje": "2,762 parámetros entrenables entre 271 pacientes de entrenamiento = 10 por paciente (capacidad razonable; referencia: 50). Capas que siguen creciendo DESPUÉS de la mejor época (memorizan): lstm.cabeza_latido, fusion.4. Encójalas o súbales dropout/weight decay."
+  }
+}
+
+== [21/26] Fase 3 · puerta_d3: Paso 6: puerta D3 (PAS barajada entre pacientes) ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.validacion_cruzada --puerta-d3 --semilla 20260920
+{
+  "mae_real_paciente": 18.609,
+  "mae_barajado_paciente": 19.7263,
+  "mejora_vs_barajado_pct": 5.66,
+  "mejora_exigida_pct": 15.0,
+  "supera_puerta": false,
+  "veredicto": "SIN_SENAL_REVISAR_DATOS"
+}
+
+== [22/26] Fase 3 · escalera: Paso 7: escalera de modelos y selección ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.escalera_modelos --semilla 20260920
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+    época    1/150 · MAE train  19.18 · val  19.44 · AUC val 0.598
+    época   10/150 · MAE train  18.57 · val  19.14 · AUC val 0.602
+    época   20/150 · MAE train  17.50 · val  19.03 · AUC val 0.628
+    época   30/150 · MAE train  17.16 · val  19.04 · AUC val 0.646
+    época   40/150 · MAE train  16.64 · val  18.69 · AUC val 0.666
+    época   50/150 · MAE train  16.38 · val  18.66 · AUC val 0.672
+    época   60/150 · MAE train  16.04 · val  19.31 · AUC val 0.654
+    época   70/150 · MAE train  15.71 · val  19.07 · AUC val 0.653
+    época   80/150 · MAE train  15.67 · val  19.04 · AUC val 0.647
+    parada temprana en la época 88 (mejor época de validación: 68)
+    [capas] 2,762 parámetros entrenables entre 266 pacientes de entrenamiento = 10 por paciente (capacidad razonable; referencia: 50). Capas que siguen creciendo DESPUÉS de la mejor época (memorizan): lstm.cabeza_latido, fusion.4. Encójalas o súbales dropout/weight decay.
+[escalera] híbrida pliegue 1/5 listo
+    época    1/150 · MAE train  19.43 · val  17.70 · AUC val 0.531
+    época   10/150 · MAE train  18.37 · val  17.52 · AUC val 0.579
+    época   20/150 · MAE train  17.29 · val  17.43 · AUC val 0.593
+    época   30/150 · MAE train  16.90 · val  17.98 · AUC val 0.568
+    época   40/150 · MAE train  15.99 · val  17.98 · AUC val 0.574
+    parada temprana en la época 41 (mejor época de validación: 21)
+    [capas] 2,762 parámetros entrenables entre 267 pacientes de entrenamiento = 10 por paciente (capacidad razonable; referencia: 50). Capas que siguen creciendo DESPUÉS de la mejor época (memorizan): lstm.cabeza_latido, fusion.4, fusion.2. Encójalas o súbales dropout/weight decay.
+[escalera] híbrida pliegue 2/5 listo
+    época    1/150 · MAE train  17.81 · val  22.02 · AUC val 0.497
+    época   10/150 · MAE train  16.99 · val  21.76 · AUC val 0.524
+    época   20/150 · MAE train  15.71 · val  20.60 · AUC val 0.624
+    época   30/150 · MAE train  15.15 · val  20.31 · AUC val 0.656
+    época   40/150 · MAE train  14.68 · val  19.82 · AUC val 0.679
+    época   50/150 · MAE train  14.99 · val  19.87 · AUC val 0.674
+    época   60/150 · MAE train  14.64 · val  19.90 · AUC val 0.638
+    parada temprana en la época 61 (mejor época de validación: 41)
+    [capas] 2,762 parámetros entrenables entre 266 pacientes de entrenamiento = 10 por paciente (capacidad razonable; referencia: 50). Capas que siguen creciendo DESPUÉS de la mejor época (memorizan): lstm.cabeza_latido, fusion.4. Encójalas o súbales dropout/weight decay.
+[escalera] híbrida pliegue 3/5 listo
+    época    1/150 · MAE train  18.96 · val  19.69 · AUC val 0.614
+    época   10/150 · MAE train  17.85 · val  19.40 · AUC val 0.622
+    época   20/150 · MAE train  17.28 · val  18.97 · AUC val 0.595
+    parada temprana en la época 28 (mejor época de validación: 8)
+    [capas] 2,762 parámetros entrenables entre 267 pacientes de entrenamiento = 10 por paciente (capacidad razonable; referencia: 50). Capas que siguen creciendo DESPUÉS de la mejor época (memorizan): fusion.4, lstm.cabeza_latido. Encójalas o súbales dropout/weight decay.
+[escalera] híbrida pliegue 4/5 listo
+    época    1/150 · MAE train  20.04 · val  19.06 · AUC val 0.587
+    época   10/150 · MAE train  18.97 · val  18.04 · AUC val 0.664
+    época   20/150 · MAE train  17.84 · val  17.55 · AUC val 0.672
+    época   30/150 · MAE train  17.78 · val  18.26 · AUC val 0.619
+    parada temprana en la época 39 (mejor época de validación: 19)
+    [capas] 2,762 parámetros entrenables entre 267 pacientes de entrenamiento = 10 por paciente (capacidad razonable; referencia: 50). Capas que siguen creciendo DESPUÉS de la mejor época (memorizan): lstm.cabeza_latido, fusion.4, fusion.2. Encójalas o súbales dropout/weight decay.
+[escalera] híbrida pliegue 5/5 listo
+{
+  "n_pliegues": 5,
+  "semilla": 20260920,
+  "target": "sbp_mmhg",
+  "n_pacientes": 417,
+  "n_ventanas_dev": 8549,
+  "mae_dummy_referencia": 19.577,
+  "criterio_auc": {
+    "auc_min": 0.7,
+    "auc_de_max": 0.1
+  },
+  "modelo_seleccionado_optimo": "Ninguno_cumplio_criterio_seguir_revisando_datos",
+  "modelo_seleccionado": null,
+  "escalera": [
+    {
+      "id": "1_dummy",
+      "nombre": "Dummy (media)",
+      "n_features": 96,
+      "mae_train_paciente": 19.561,
+      "mae_val_paciente": 19.577,
+      "mae_val_paciente_por_pliegue": [
+        19.531,
+        19.454,
+        20.976,
+        19.874,
+        18.048
+      ],
+      "mae_val_paciente_de": 1.049,
+      "brecha_val_train_pct": 0.1,
+      "auc_media": 0.5,
+      "auc_de": 0.0,
+      "hiperparametros": {
+        "estrategia": "media"
+      },
+      "mejora_vs_dummy_pct": 0.0,
+      "cumple_auc": false,
+      "cumple_criterios": false
+    },
+    {
+      "id": "2_lineal_pat",
+      "nombre": "Lineal solo PAT",
+      "n_features": 5,
+      "mae_train_paciente": 19.418,
+      "mae_val_paciente": 19.458,
+      "mae_val_paciente_por_pliegue": [
+        19.351,
+        19.469,
+        20.897,
+        19.689,
+        17.884
+      ],
+      "mae_val_paciente_de": 1.074,
+      "brecha_val_train_pct": 0.2,
+      "auc_media": 0.537,
+      "auc_de": 0.015,
+      "hiperparametros": {
+        "alpha": 10.0,
+        "peso": "1/n_ventanas por paciente"
+      },
+      "mejora_vs_dummy_pct": 0.6,
+      "cumple_auc": false,
+      "cumple_criterios": false
+    },
+    {
+      "id": "3_ridge_nucleo",
+      "nombre": "Ridge Núcleo Fisiológico",
+      "n_features": 8,
+      "mae_train_paciente": 18.694,
+      "mae_val_paciente": 18.796,
+      "mae_val_paciente_por_pliegue": [
+        18.898,
+        18.407,
+        20.058,
+        19.627,
+        16.991
+      ],
+      "mae_val_paciente_de": 1.194,
+      "brecha_val_train_pct": 0.5,
+      "auc_media": 0.633,
+      "auc_de": 0.07,
+      "hiperparametros": {
+        "alpha": 10.0,
+        "peso": "1/n_ventanas por paciente"
+      },
+      "mejora_vs_dummy_pct": 4.0,
+      "cumple_auc": false,
+      "cumple_criterios": false
+    },
+    {
+      "id": "4_lightgbm_regularizado",
+      "nombre": "LightGBM Regularizado",
+      "n_features": 96,
+      "mae_train_paciente": 16.934,
+      "mae_val_paciente": 18.535,
+      "mae_val_paciente_por_pliegue": [
+        18.811,
+        18.626,
+        19.756,
+        18.831,
+        16.65
+      ],
+      "mae_val_paciente_de": 1.142,
+      "brecha_val_train_pct": 9.5,
+      "auc_media": 0.634,
+      "auc_de": 0.057,
+      "hiperparametros": {
+        "n_estimators": 1000,
+        "learning_rate": 0.03,
+        "num_leaves": 7,
+        "max_depth": 3,
+        "min_child_samples": 50,
+        "subsample": 0.7,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 2.0,
+        "verbose": -1,
+        "paciencia_early_stopping": 50,
+        "fraccion_pacientes_early_stopping": 0.2
+      },
+      "mejora_vs_dummy_pct": 5.3,
+      "cumple_auc": false,
+      "cumple_criterios": false
+    },
+    {
+      "id": "5_red_hibrida",
+      "nombre": "Red Híbrida LSTM ‖ Conv1D",
+      "n_features": 5,
+      "mae_train_paciente": 17.067,
+      "mae_val_paciente": 18.771,
+      "mae_val_paciente_por_pliegue": [
+        18.772,
+        18.991,
+        19.771,
+        19.723,
+        16.599
+      ],
+      "mae_val_paciente_de": 1.292,
+      "brecha_val_train_pct": 10.0,
+      "auc_media": 0.627,
+      "auc_de": 0.066,
+      "hiperparametros": {
+        "ver": "red_hibrida.ConfigHibrida (dimensionada por pacientes)"
+      },
+      "mejora_vs_dummy_pct": 4.1,
+      "cumple_auc": false,
+      "cumple_criterios": false
+    }
+  ],
+  "predicciones_oof_csv": "predicciones_oof.csv"
+}
+[escalera] Resultado guardado en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/escalera_modelos.json y OOF en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/predicciones_oof.csv
+
+== [23/26] Fase 3 · calibrado: Paso 8: modo calibrado (Delta-PAS) ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.modo_calibrado --semilla 20260920
+/home/luisrocha/Escritorio/AASIM_PROYECTO/src/modeling/modo_calibrado.py:79: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  v_eval[f"delta_{c}"] = v_eval[c] - base_feats[c]
+{
+  "k_ventanas_calibracion": 3,
+  "error_por_distancia": [
+    {
+      "distancia": 1,
+      "n_ventanas": 73,
+      "mae_ridge": 9.802642977913266,
+      "mae_dummy": 10.705566350649416
+    },
+    {
+      "distancia": 2,
+      "n_ventanas": 73,
+      "mae_ridge": 11.189860515498992,
+      "mae_dummy": 11.399164344913972
+    },
+    {
+      "distancia": 3,
+      "n_ventanas": 73,
+      "mae_ridge": 12.587408655488352,
+      "mae_dummy": 13.167117159310074
+    },
+    {
+      "distancia": 4,
+      "n_ventanas": 73,
+      "mae_ridge": 12.740925816742807,
+      "mae_dummy": 14.012378755668184
+    },
+    {
+      "distancia": 5,
+      "n_ventanas": 73,
+      "mae_ridge": 11.695781917774418,
+      "mae_dummy": 14.045916279161153
+    },
+    {
+      "distancia": 6,
+      "n_ventanas": 73,
+      "mae_ridge": 13.256718705111156,
+      "mae_dummy": 14.578844589024238
+    },
+    {
+      "distancia": 7,
+      "n_ventanas": 73,
+      "mae_ridge": 13.56703972882198,
+      "mae_dummy": 14.495677184157941
+    },
+    {
+      "distancia": 8,
+      "n_ventanas": 73,
+      "mae_ridge": 12.462248701969013,
+      "mae_dummy": 14.671681426260863
+    },
+    {
+      "distancia": 9,
+      "n_ventanas": 73,
+      "mae_ridge": 12.87963633316061,
+      "mae_dummy": 13.213571212501789
+    },
+    {
+      "distancia": 10,
+      "n_ventanas": 73,
+      "mae_ridge": 15.001189175275737,
+      "mae_dummy": 15.00639785680761
+    },
+    {
+      "distancia": 11,
+      "n_ventanas": 73,
+      "mae_ridge": 15.762822086857092,
+      "mae_dummy": 16.422376987665288
+    },
+    {
+      "distancia": 12,
+      "n_ventanas": 73,
+      "mae_ridge": 15.182415035595477,
+      "mae_dummy": 15.581525838901591
+    },
+    {
+      "distancia": 13,
+      "n_ventanas": 73,
+      "mae_ridge": 13.244141639618753,
+      "mae_dummy": 15.043955974018738
+    },
+    {
+      "distancia": 14,
+      "n_ventanas": 73,
+      "mae_ridge": 14.965377805528082,
+      "mae_dummy": 16.88101326125878
+    },
+    {
+      "distancia": 15,
+      "n_ventanas": 73,
+      "mae_ridge": 12.97334542768071,
+      "mae_dummy": 15.153346888223275
+    },
+    {
+      "distancia": 16,
+      "n_ventanas": 73,
+      "mae_ridge": 15.406743230376266,
+      "mae_dummy": 16.426684161026568
+    },
+    {
+      "distancia": 17,
+      "n_ventanas": 73,
+      "mae_ridge": 16.46019244268035,
+      "mae_dummy": 16.79831475883288
+    },
+    {
+      "distancia": 18,
+      "n_ventanas": 12,
+      "mae_ridge": 23.72042828931545,
+      "mae_dummy": 18.51089288460912
+    },
+    {
+      "distancia": 19,
+      "n_ventanas": 9,
+      "mae_ridge": 22.260881518872914,
+      "mae_dummy": 17.245873023901886
+    },
+    {
+      "distancia": 20,
+      "n_ventanas": 4,
+      "mae_ridge": 19.55927554526781,
+      "mae_dummy": 15.38579861589945
+    },
+    {
+      "distancia": 21,
+      "n_ventanas": 3,
+      "mae_ridge": 23.390287516038327,
+      "mae_dummy": 21.422465315861263
+    },
+    {
+      "distancia": 22,
+      "n_ventanas": 2,
+      "mae_ridge": 19.34141415358785,
+      "mae_dummy": 22.38008414286206
+    },
+    {
+      "distancia": 23,
+      "n_ventanas": 2,
+      "mae_ridge": 9.711363561588207,
+      "mae_dummy": 8.323403779145472
+    },
+    {
+      "distancia": 24,
+      "n_ventanas": 2,
+      "mae_ridge": 12.174518397787985,
+      "mae_dummy": 16.119502883011798
+    },
+    {
+      "distancia": 25,
+      "n_ventanas": 1,
+      "mae_ridge": 5.906254677320007,
+      "mae_dummy": 9.48979430450197
+    },
+    {
+      "distancia": 26,
+      "n_ventanas": 1,
+      "mae_ridge": 9.938039845489143,
+      "mae_dummy": 8.508197034380402
+    },
+    {
+      "distancia": 27,
+      "n_ventanas": 1,
+      "mae_ridge": 8.674382325587473,
+      "mae_dummy": 3.700501592597192
+    },
+    {
+      "distancia": 28,
+      "n_ventanas": 1,
+      "mae_ridge": 12.354984428197298,
+      "mae_dummy": 13.792274293080837
+    },
+    {
+      "distancia": 29,
+      "n_ventanas": 1,
+      "mae_ridge": 19.06456871304978,
+      "mae_dummy": 19.11772155167148
+    }
+  ],
+  "n_pacientes_evaluados": 73,
+  "n_ventanas_evaluadas": 1280,
+  "variacion_intra_paciente_sd_mmhg": 19.84203071482337,
+  "modelos": {
+    "dummy_calibrado": {
+      "mae_pas": 14.630051987265464,
+      "rmse_pas": 21.4457694564352,
+      "mae_delta": 14.630051987265464
+    },
+    "ridge_calibrado": {
+      "mae_pas": 13.673299722188432,
+      "rmse_pas": 18.779255840323774,
+      "mae_delta": 13.673299722188432,
+      "mejora_vs_dummy_pct": 6.539636809970495
+    }
+  }
+}
+[calibrado] Resultados guardados en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/resumen_calibrado.json
+
+== [24/26] Fase 3 · calibrado_hta: Paso 8b: AUC/F1 de HTA del modo calibrado y figuras definitivas ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.evaluacion_calibrado --split val
+/home/luisrocha/Escritorio/AASIM_PROYECTO/src/modeling/modo_calibrado.py:79: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  v_eval[f"delta_{c}"] = v_eval[c] - base_feats[c]
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 5.338567192633854e-63.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+[*] Cargando tabla analítica desde /home/luisrocha/Escritorio/AASIM_PROYECTO/data/processed/pulsedb_abt...
+
+====================================================================================
+      EVALUACIÓN AASIM: MODO CALIBRADO (Delta-PAS)
+====================================================================================
+Conjunto: VAL · 73 pacientes · 1280 ventanas · calibración k=3 · Ridge alpha=100.0
+------------------------------------------------------------------------------------
+Métrica                   | Por Ventana  | Por Paciente | Solo calib. (pac.)
+------------------------------------------------------------------------------------
+AUC (Área bajo ROC)       | 0.8483       | 0.8863       | 0.8249            
+F1-Score                  | 0.6767       | 0.7556       | 0.7143            
+Precisión (VPP)           | 0.7286       | 0.8947       | 0.9375            
+Recall (Sensibilidad)     | 0.6317       | 0.6538       | 0.5769            
+Exactitud                 | 0.8156       | 0.8493       | 0.8356            
+Exactitud Balanceada      | 0.7641       | 0.8056       | 0.7778            
+------------------------------------------------------------------------------------
+MAE PAS modelo = 13.52 mmHg · solo calibración = 14.61 mmHg · r = 0.707
+Meta de AUC >= 0.80 superada: True (AUC Paciente = 0.8863)
+Aporte del Ridge sobre solo calibración (AUC paciente): +0.0614
+====================================================================================
+
+[+] Métricas guardadas en: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/metricas_hta_calibrado_val.json
+[+] tabla_metricas_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/tabla_metricas_calibrado.png
+[+] roc_curva_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/roc_curva_calibrado.png
+[+] pr_curva_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/pr_curva_calibrado.png
+[+] bland_altman_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/bland_altman_calibrado.png
+[+] dispersion_pas_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/dispersion_pas_calibrado.png
+[+] matriz_confusion_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/matriz_confusion_calibrado.png
+[+] decaimiento_error_calibrado.png -> /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras/decaimiento_error_calibrado.png
+
+[✔] Figuras generadas en: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/calibrado/figuras
+
+== [25/26] Fase 3 · cierre: Paso 9: evaluación única del test congelado (R4) ==
+  AVISO: el cierre (R4) solo corre con --pasos cierre explícito; se omite.
+
+== [26/26] Fase 3 · informes: Informe y presentación de la Fase 3 ==
+  $ bash scripts/fase3/construir_informes_fase3.sh
+Compilando informe de Fase 3...
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: Nothing to do for 'reports/informe_fase3.tex'.
+Latexmk: All targets (build/reports/informe_fase3.pdf) are up-to-date
+
+Compilando presentacion de Fase 3...
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: Nothing to do for 'slides/presentacion_fase3.tex'.
+Latexmk: All targets (build/presentacion/presentacion_fase3.pdf) are up-to-date
+
+¡Informes de Fase 3 generados con éxito en build/!
+
+== Resumen ==
+  Fase 1 informe              ok           0.1 s
+  Fase 1 presentacion         ok           0.1 s
+  Fase 2 verificacion         ok          42.0 s
+  Fase 2 catalogo             omitido      0.0 s
+  Fase 2 particiones          ok           2.2 s
+  Fase 2 muestra              omitido      0.0 s
+  Fase 2 carpetas             ok           7.2 s
+  Fase 2 dqr                  ok          16.0 s
+  Fase 2 auditoria_compuerta  ok·aviso     5.8 s
+  Fase 2 figuras_sinteticas   ok           3.0 s
+  Fase 2 verificar_pat        falló       37.4 s
+  Fase 2 informes             omitido      0.0 s
+  Fase 2 presentacion         ok           4.7 s
+  Fase 3 verificar_carpetas   ok           0.7 s
+  Fase 3 abt                  ok           5.5 s
+  Fase 3 modelado             ok         251.0 s
+  Fase 3 curvas               ok          85.2 s
+  Fase 3 cv                   ok         380.4 s
+  Fase 3 secuencias           ok          86.0 s
+  Fase 3 hibrida              ok          42.4 s
+  Fase 3 puerta_d3            falló        3.0 s
+  Fase 3 escalera             ok         170.7 s
+  Fase 3 calibrado            ok          15.1 s
+  Fase 3 calibrado_hta        ok          17.3 s
+  Fase 3 cierre               omitido      0.0 s
+  Fase 3 informes             ok           0.2 s
+  Total 1175.8 s
+
+##################################################################
+### Cierre del test congelado (R4)
+##################################################################
+
+== [1/1] Fase 3 · cierre: Paso 9: evaluación única del test congelado (R4) ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.cierre_test --semilla 20260920
+ERROR: ningún escalón de la escalera cumplió los criterios; no se evalúa test.
+
+== Resumen ==
+  Fase 3 cierre               falló        0.3 s
+  Total 0.3 s
+
+##################################################################
+### Fases 4 y 5
+##################################################################
+
+== [1/19] Fase 4 · reporte_exp: 4.1 Reporte de experimentos y reproducibilidad ==
+  AVISO: parte de test pendiente: corra --pasos cierre
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.evaluation.reporte_experimentos
+AVISO: la escalera no eligió modelo; se analiza 4_lightgbm_regularizado por menor MAE (NO aprobado).
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[reporte_exp] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/reporte_experimentos.json · reproducible = True
+
+== [2/19] Fase 4 · curvas: 4.2 ROC/PR, aprendizaje, calibración, importancia ==
+  AVISO: parte de test pendiente: corra --pasos cierre
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.evaluation.curvas
+AVISO: la escalera no eligió modelo; se analiza 4_lightgbm_regularizado por menor MAE (NO aprobado).
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[curvas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/curvas.json
+
+== [3/19] Fase 4 · validez_tec: 4.4 Desempeño, incertidumbre (conformal), estabilidad ==
+  AVISO: parte de test pendiente: corra --pasos cierre
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.evaluation.validez_tecnica
+AVISO: la escalera no eligió modelo; se analiza 4_lightgbm_regularizado por menor MAE (NO aprobado).
+[validez_tec] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/validez_tecnica.json
+
+== [4/19] Fase 4 · validez_clin: 4.5 Umbrales, curva de decisión, costos ==
+  AVISO: parte de test pendiente: corra --pasos cierre
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.evaluation.validez_clinica
+AVISO: la escalera no eligió modelo; se analiza 4_lightgbm_regularizado por menor MAE (NO aprobado).
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[validez_clin] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/validez_clinica.json
+
+== [5/19] Fase 4 · empaquetar: 4.3 Artefacto + esquemas + model card ==
+  AVISO: parte de test pendiente: corra --pasos cierre
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.serving.empaquetar
+AVISO: la escalera no eligió modelo; se analiza 4_lightgbm_regularizado por menor MAE (NO aprobado).
+AVISO: la escalera no aprobó ningún modelo; no se empaqueta (use --permitir-sin-seleccion solo para pruebas).
+  Sin modelo aprobado: no se empaqueta; la Fase 4 sigue (no-go documentado).
+
+== [6/19] Fase 4 · explicabilidad: 4.6 Errores críticos y equidad ==
+  AVISO: parte de test pendiente: corra --pasos cierre
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.evaluation.explicabilidad
+AVISO: la escalera no eligió modelo; se analiza 4_lightgbm_regularizado por menor MAE (NO aprobado).
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[explicabilidad] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/explicabilidad.json
+
+== [7/19] Fase 4 · riesgos: 4.7 Seguridad, privacidad, robustez, dominio ==
+  AVISO: parte de test pendiente: corra --pasos cierre
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.evaluation.riesgos
+AVISO: la escalera no eligió modelo; se analiza 4_lightgbm_regularizado por menor MAE (NO aprobado).
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+ERROR de privacidad:
+  - ID original en reports/Fase_2_AASIM.tex
+  - ID original en reports/data_dictionary.md
+
+== [8/19] Fase 4 · informe: Informe y presentación de la Fase 4 ==
+  AVISO: parte de test pendiente: corra --pasos cierre
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.evaluation.tablas_latex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_experimentos.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_discriminacion.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_desempeno.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_umbrales.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_equidad.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_riesgos.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_empaquetado.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_semaforo.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/resumen_fase4.json
+  $ bash scripts/fase4/construir_informes_fase4.sh
+Generando tablas LaTeX y semáforo de la Fase 4 desde los JSON...
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_experimentos.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_discriminacion.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_desempeno.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_umbrales.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_equidad.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_riesgos.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_empaquetado.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/tablas/tabla_semaforo.tex
+[tablas] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/resumen_fase4.json
+Compilando informe de Fase 4...
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'Initial setup'
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build/reports"  "reports/informe_fase4.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./reports/informe_fase4.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-spanish/spanish.ldf))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/es/babel-spanish.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(build/reports/informe_fase4.aux)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd)
+(./results/evaluation/fase4/tablas/tabla_experimentos.tex) [1{/var/lib/texmf/fo
+nts/map/pdftex/updmap/pdftex.map}
+pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.65 
+     ] (./results/evaluation/fase4/tablas/tabla_discriminacion.tex) [2
+pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.74 ...HTA $\geq$ 140 mmHg en el test congelado.}
+                                                  
+pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.74 ...HTA $\geq$ 140 mmHg en el test congelado.}
+                                                  
+pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.74 ...HTA $\geq$ 140 mmHg en el test congelado.}
+                                                   <./results/evaluation/fase4/
+figuras/roc_140_dev.png>]
+! Undefined control sequence.
+l.86 regresión, $P(\text
+                         {HTA}) = 1 - \Phi\big((u - \hat{y})/\sigma\big)$, c...
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on build/reports/informe_fase4.log.
+Latexmk: Sometimes, the -f option can be used to get latexmk
+  to try to force complete processing.
+  But normally, you will need to correct the file(s) that caused the
+  error, and then rerun latexmk.
+  In some cases, it is best to clean out generated files before rerunning
+  latexmk after you've corrected the files.
+Latexmk: Getting log file 'build/reports/informe_fase4.log'
+Latexmk: Examining 'build/reports/informe_fase4.fls'
+Latexmk: Examining 'build/reports/informe_fase4.log'
+Latexmk: Errors, so I did not complete making targets
+Collected error summary (may duplicate other messages):
+  pdflatex: Command for 'pdflatex' gave return code 1
+      Refer to 'build/reports/informe_fase4.log' and/or above output for details
+
+
+== [9/19] Fase 5 · estratificacion: 5.1 Evaluación estratificada por subpoblaciones ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.fase5.estratificacion
+AVISO: la escalera no eligió modelo; se analiza 4_lightgbm_regularizado por menor MAE (NO aprobado).
+[estratificacion] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/estratificacion.json · estratos problema: 2
+
+== [10/19] Fase 5 · clasificacion: 5.2 Matrices de confusión, ROC/PR por estrato, lift/gain ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.fase5.clasificacion
+AVISO: la escalera no eligió modelo; se analiza 4_lightgbm_regularizado por menor MAE (NO aprobado).
+[clasificacion] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/clasificacion.json
+
+== [11/19] Fase 5 · go_no_go: 5.3 Propuesta go/no-go y verificación de firma ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.fase5.go_no_go
+[go_no_go] propuesta NO_GO · estado PROPUESTA
+
+== [12/19] Fase 5 · mitigacion: 5.4 Plan de mitigación y restricciones de uso ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.fase5.mitigacion
+[mitigacion] 15 acciones · 0 restricciones
+
+== [13/19] Fase 5 · linaje: 5.7 Linaje de datos y modelo ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.mlops.linaje
+[linaje] íntegro = False
+  - plan_muestreo: más antiguo que su padre (manifiesto_patient_wise): regenerar lo que sigue
+
+== [14/19] Fase 5 · registro: 5.7 Registro de modelos: candidato -> sandbox ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.mlops.registro_modelos
+AVISO: decisión no firmada (estado PROPUESTA)
+  Sin decisión firmada >= GO_CONDICIONAL: la Parte B se omite.
+
+== [15/19] Fase 5 · simulacion: 5.6 Replay en sandbox (modo sombra) + escenarios ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.serving.simulador_flujo --en-proceso
+AVISO: no se simula: decisión no firmada (estado PROPUESTA)
+  Sin decisión firmada >= GO_CONDICIONAL: la Parte B se omite.
+
+== [16/19] Fase 5 · monitoreo: 5.8 Drift, desempeño y alertas ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.mlops.monitoreo --simulacion
+AVISO: no se monitorea: decisión no firmada (estado PROPUESTA)
+  Sin decisión firmada >= GO_CONDICIONAL: la Parte B se omite.
+
+== [17/19] Fase 5 · mantenimiento: 5.9 Disparadores de reentrenamiento y auditoría ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.mlops.reentrenamiento
+AVISO: decisión no firmada (estado PROPUESTA)
+  Sin decisión firmada >= GO_CONDICIONAL: la Parte B se omite.
+
+== [18/19] Fase 5 · imagenes_globales: Todas las imágenes del proyecto en results/imagenes_globales ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.reports.imagenes_globales
+[imagenes_globales] 99 imágenes en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/imagenes_globales
+  fase1_diseno       1
+  fase2_datos        22
+  fase3_modelado     30
+  fase4_evaluacion   28
+  fase5_decision     18
+  AVISO: 6 imagen(es) no se regeneraron en esta corrida:
+    - figures/pulsedb/auditoria_compuerta/barrido_umbral_psqi.png
+    - figures/pulsedb/auditoria_compuerta/psd_compuerta_nueva.png
+    - figures/pulsedb/auditoria_compuerta/psd_compuerta_nueva.svg
+    - figures/pulsedb/auditoria_compuerta/rechazo_por_estrato_compuerta.png
+    - figures/pulsedb/auditoria_compuerta/revision_pas160.png
+    - figures/pulsedb/auditoria_compuerta/ventanas_auditadas.csv
+[imagenes_globales] índice: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/imagenes_globales/INDICE.md
+
+== [19/19] Fase 5 · informe: Informe y presentación de la Fase 5 ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.fase5.tablas_latex_f5
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/tablas/tabla_estratificacion.tex
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/tablas/tabla_confusion.tex
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/tablas/tabla_lift_gain.tex
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/tablas/tabla_go_no_go.tex
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/tablas/tabla_mitigacion.tex
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/resumen_fase5.json
+  $ bash scripts/fase5/construir_informes_fase5.sh
+Generando tablas LaTeX y resumen de la Fase 5 desde los JSON...
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/tablas/tabla_estratificacion.tex
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/tablas/tabla_confusion.tex
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/tablas/tabla_lift_gain.tex
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/tablas/tabla_go_no_go.tex
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/tablas/tabla_mitigacion.tex
+[tablas_f5] /home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase5/resumen_fase5.json
+Compilando informe de Fase 5...
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  results/evaluation/fase5/tablas/tabla_confusion.tex
+  results/evaluation/fase5/tablas/tabla_estratificacion.tex
+  results/evaluation/fase5/tablas/tabla_go_no_go.tex
+  results/evaluation/fase5/tablas/tabla_lift_gain.tex
+  results/evaluation/fase5/tablas/tabla_mitigacion.tex
+Category 'changed_user':
+  results/evaluation/fase5/tablas/tabla_confusion.tex
+  results/evaluation/fase5/tablas/tabla_estratificacion.tex
+  results/evaluation/fase5/tablas/tabla_go_no_go.tex
+  results/evaluation/fase5/tablas/tabla_lift_gain.tex
+  results/evaluation/fase5/tablas/tabla_mitigacion.tex
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build/reports"  "reports/informe_fase5.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./reports/informe_fase5.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-spanish/spanish.ldf))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/es/babel-spanish.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(build/reports/informe_fase5.aux)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(build/reports/informe_fase5.out) (build/reports/informe_fase5.out)
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd)
+(./results/evaluation/fase5/tablas/tabla_estratificacion.tex
+Overfull \hbox (76.34233pt too wide) in paragraph at lines 6--43
+ [][] 
+) [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2
+pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.62 ...ng}{MAE por estrato en el test congelado.}
+                                                  ]
+(./results/evaluation/fase5/tablas/tabla_confusion.tex)
+(./results/evaluation/fase5/tablas/tabla_lift_gain.tex) [3
+pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.76 ...g}{Curva de gain de la HTA severa (test).}
+                                                  
+pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.76 ...g}{Curva de gain de la HTA severa (test).}
+                                                   <./results/evaluation/fase5/
+figuras/forest_mae_dev.png>]
+(./results/evaluation/fase5/tablas/tabla_go_no_go.tex)
+(./results/evaluation/fase5/tablas/tabla_mitigacion.tex
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]\T1/cmr/m/n/10 durante el
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+[]\T1/cmr/m/n/10 Cambio de do-mi-nio
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+\T1/cmr/m/n/10 UCI ->quir�fano -
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+[]\T1/cmr/m/n/10 durante el
+
+Underfull \hbox (badness 1783) in paragraph at lines 13--14
+[]\T1/cmr/m/n/10 features con PSI >0.25
+
+Underfull \hbox (badness 10000) in paragraph at lines 14--14
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 2460) in paragraph at lines 15--16
+[]\T1/cmr/m/n/10 cargas con In-te-gri-da-dE-
+
+Underfull \hbox (badness 10000) in paragraph at lines 16--16
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 3323) in paragraph at lines 16--17
+[]\T1/cmr/m/n/10 diferencia de pre-dic-ci�n
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--18
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 19--19
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 20--20
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--21
+[]\T1/cmr/m/n/10 Criterio es-ca-le-
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--21
+\T1/cmr/m/n/10 ra_aprobo_modelo
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--21
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--22
+[]\T1/cmr/m/n/10 criterio es-ca-le-
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--22
+\T1/cmr/m/n/10 ra_aprobo_modelo
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--22
+[]\T1/cmr/m/n/10 Criterio
+
+Overfull \hbox (5.10439pt too wide) in paragraph at lines 22--22
+\T1/cmr/m/n/10 mae_paciente_vs_dummy
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--22
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--23
+[]\T1/cmr/m/n/10 criterio
+
+Overfull \hbox (5.10439pt too wide) in paragraph at lines 22--23
+\T1/cmr/m/n/10 mae_paciente_vs_dummy
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+[]\T1/cmr/m/n/10 Criterio
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+\T1/cmr/m/n/10 auc_hta_140_paciente
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+[]\T1/cmr/m/n/10 criterio
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\T1/cmr/m/n/10 auc_hta_140_paciente
+
+Underfull \hbox (badness 10000) in paragraph at lines 24--24
+[]\T1/cmr/m/n/10 antes del
+
+Overfull \hbox (34.50354pt too wide) in paragraph at lines 6--27
+ [][] 
+) [4
+pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.94 
+     
+pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.94 
+     
+pdfTeX warning (ext4): destination with the same identifier (name{table.5}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.94 
+     ] [5
+pdfTeX warning (ext4): destination with the same identifier (name{table.6}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.115   \item E
+               l sandbox es un replay de validación: no sustituye una valid...
+] [6] (build/reports/informe_fase5.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information) </home/luisrocha/.texlive2
+023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </home/luisrocha/.tex
+live2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1000.600pk>
+kpathsea: Running mktexpk --mfmode / --bdpi 600 --mag 1+0/600 --dpi 600 tcrm1000
+mktexpk: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1+0/600; nonstopmode; input tcrm1000
+This is METAFONT, Version 2.71828182 (TeX Live 2023/Debian) (preloaded base=mf)
+
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/tcrm1000.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbase.mf)
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/tcrm.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/txsymb.mf
+ Ok (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccess.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/txpseudo.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/txaccent.mf
+ Ok [0] [1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [27] [29])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/txgen.mf
+ Ok [100] [109] [98] [99] [108])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/txsymbol.mf
+ Ok [13] [18] [21] [22] [23] [24] [25] [26] [28] [31] [32] [36] [39] [44]
+[45] [46] [42] [47] [60] [61] [62] [77] [79] [87] [110] [91] [93] [94] [95]
+[96] [126] [127] [128] [129] [130] [131] [132] [133] [134] [135] [136] [137]
+[138] [139] [140] [141] [142] [143] [144] [145] [146] [147] [148] [149]
+[150] [151] [152] [153] [154] [155] [156] [157] [158] [159] [160] [161]
+[162] [163] [164] [165] [166] [167] [168] [169] [171] [172] [173] [174]
+[175] [177] [176] [180] [181] [182] [183] [184] [187] [191] [214] [246])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/txromod.mf
+ Ok [48] [49] [50] [51] [52] [53] [54] [55] [56] [57])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/txrsuper.mf
+ Ok [185] [178] [179] [170] [186])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/txrfract.mf
+ Ok [188] [189] [190]) ) ) )
+(some charht values had to be adjusted by as much as 0.06943pt)
+Font metrics written on tcrm1000.tfm.
+Output written on tcrm1000.600gf (128 characters, 23548 bytes).
+Transcript written on tcrm1000.log.
+mktexpk: /home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1000.600pk: successfully generated.
+ </home/luisrocha
+/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1000.600pk>
+kpathsea: Running mktexpk --mfmode / --bdpi 600 --mag 1+0/600 --dpi 600 ecbx1000
+mktexpk: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1+0/600; nonstopmode; input ecbx1000
+This is METAFONT, Version 2.71828182 (TeX Live 2023/Debian) (preloaded base=mf)
+
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ecbx1000.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbase.mf)
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/ecbx.mf
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exroman.mf
+ Ok (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccess.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expseudo.mf
+ Ok) (/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exruwest.mf
+ Ok [192] [193] [194] [195] [196] [197] [198] [199] [200] [201] [202] [203]
+[204] [205] [206] [207] [208] [209] [210] [211] [212] [213] [214] [215]
+[216] [217] [218] [219] [220] [221] [222] [223])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlwest.mf
+ Ok [224] [225] [226] [227] [228] [229] [230] [231] [232] [233] [234] [235]
+[236] [237] [238] [239] [240] [241] [242] [243] [244] [245] [246] [247]
+[248] [249] [250] [251] [252] [253] [254] [255])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrueast.mf
+ Ok [128] [129] [130] [131] [132] [133] [134] [135] [136] [137] [138] [139]
+[140] [141] [142] [143] [144] [145] [146] [147] [148] [149] [150] [151]
+[152] [153] [154] [155] [156] [157])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrleast.mf
+ Ok [158] [160] [161] [162] [163] [164] [165] [166] [167] [168] [169] [170]
+[171] [172] [173] [174] [175] [176] [177] [178] [179] [180] [181] [182]
+[183] [184] [185] [186] [187] [188])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exbraces.mf
+ Ok [94] [126] [23] [40] [41] [60] [124] [62] [91] [93] [92] [123] [125]
+[95] [127] [32])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/expunct.mf
+ Ok [14] [15] [19] [20] [13] [18] [33] [39] [42] [43] [44] [46] [47] [58]
+[59] [61] [96] [189] [17] [45] [16] [21] [22])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exaccent.mf
+ Ok [0] [1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exsign.mf
+ Ok [24] [34] [35] [36] [37] [64] [191] [159])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrlig.mf
+ Ok [25] [26] [28] [27] [29] [30] [31])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exromp.mf
+ Ok [38] [63] [190])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrulett.mf
+ Ok [65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78]
+[79] [80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrllett.mf
+ Ok [97] [98] [99] [100] [101] [102] [103] [104] [105] [106] [107] [108]
+[109] [110] [111] [112] [113] [114] [115] [116] [117] [118] [119] [120]
+[121] [122])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrdigit.mf
+ Ok [48] [49] [50] [51] [52] [53] [54] [55] [56] [57])
+(/usr/share/texlive/texmf-dist/fonts/source/jknappen/ec/exrligtb.mf
+ Ok) ) ) )
+Font metrics written on ecbx1000.tfm.
+Output written on ecbx1000.600gf (256 characters, 49864 bytes).
+Transcript written on ecbx1000.log.
+mktexpk: /home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1000.600pk: successfully generated.
+ </home/luis
+rocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1000.600pk> </home
+/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> <
+/home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1095.600
+pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx144
+0.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ec
+tt1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/
+ec/ecrm1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jkna
+ppen/ec/ecbx1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour
+/jknappen/ec/ecrm1200.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/l
+jfour/jknappen/ec/ecbx1728.600pk></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy1
+0.pfb>
+Output written on build/reports/informe_fase5.pdf (6 pages, 243562 bytes).
+Transcript written on build/reports/informe_fase5.log.
+Latexmk: Getting log file 'build/reports/informe_fase5.log'
+Latexmk: Examining 'build/reports/informe_fase5.fls'
+Latexmk: Examining 'build/reports/informe_fase5.log'
+Latexmk: References changed.
+Latexmk: Log file says output to 'build/reports/informe_fase5.pdf'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  build/reports/informe_fase5.aux
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build/reports"  "reports/informe_fase5.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./reports/informe_fase5.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-spanish/spanish.ldf))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/es/babel-spanish.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(build/reports/informe_fase5.aux)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(build/reports/informe_fase5.out) (build/reports/informe_fase5.out)
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd)
+(./results/evaluation/fase5/tablas/tabla_estratificacion.tex
+Overfull \hbox (76.34233pt too wide) in paragraph at lines 6--43
+ [][] 
+) [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2
+pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.62 ...ng}{MAE por estrato en el test congelado.}
+                                                  ]
+(./results/evaluation/fase5/tablas/tabla_confusion.tex)
+(./results/evaluation/fase5/tablas/tabla_lift_gain.tex) [3
+pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.76 ...g}{Curva de gain de la HTA severa (test).}
+                                                  
+pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.76 ...g}{Curva de gain de la HTA severa (test).}
+                                                   <./results/evaluation/fase5/
+figuras/forest_mae_dev.png>]
+(./results/evaluation/fase5/tablas/tabla_go_no_go.tex)
+(./results/evaluation/fase5/tablas/tabla_mitigacion.tex
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]\T1/cmr/m/n/10 durante el
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+[]\T1/cmr/m/n/10 Cambio de do-mi-nio
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+\T1/cmr/m/n/10 UCI ->quir�fano -
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+[]\T1/cmr/m/n/10 durante el
+
+Underfull \hbox (badness 1783) in paragraph at lines 13--14
+[]\T1/cmr/m/n/10 features con PSI >0.25
+
+Underfull \hbox (badness 10000) in paragraph at lines 14--14
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 2460) in paragraph at lines 15--16
+[]\T1/cmr/m/n/10 cargas con In-te-gri-da-dE-
+
+Underfull \hbox (badness 10000) in paragraph at lines 16--16
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 3323) in paragraph at lines 16--17
+[]\T1/cmr/m/n/10 diferencia de pre-dic-ci�n
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--18
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 19--19
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 20--20
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--21
+[]\T1/cmr/m/n/10 Criterio es-ca-le-
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--21
+\T1/cmr/m/n/10 ra_aprobo_modelo
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--21
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--22
+[]\T1/cmr/m/n/10 criterio es-ca-le-
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--22
+\T1/cmr/m/n/10 ra_aprobo_modelo
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--22
+[]\T1/cmr/m/n/10 Criterio
+
+Overfull \hbox (5.10439pt too wide) in paragraph at lines 22--22
+\T1/cmr/m/n/10 mae_paciente_vs_dummy
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--22
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--23
+[]\T1/cmr/m/n/10 criterio
+
+Overfull \hbox (5.10439pt too wide) in paragraph at lines 22--23
+\T1/cmr/m/n/10 mae_paciente_vs_dummy
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+[]\T1/cmr/m/n/10 Criterio
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+\T1/cmr/m/n/10 auc_hta_140_paciente
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+[]\T1/cmr/m/n/10 antes del
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+[]\T1/cmr/m/n/10 criterio
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\T1/cmr/m/n/10 auc_hta_140_paciente
+
+Underfull \hbox (badness 10000) in paragraph at lines 24--24
+[]\T1/cmr/m/n/10 antes del
+
+Overfull \hbox (34.50354pt too wide) in paragraph at lines 6--27
+ [][] 
+) [4
+pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.94 
+     
+pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.94 
+     
+pdfTeX warning (ext4): destination with the same identifier (name{table.5}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.94 
+     ] [5
+pdfTeX warning (ext4): destination with the same identifier (name{table.6}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.115   \item E
+               l sandbox es un replay de validación: no sustituye una valid...
+] [6] (build/reports/informe_fase5.aux) )
+(see the transcript file for additional information) </home/luisrocha/.texlive2
+023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </home/luisrocha/.tex
+live2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1000.600pk> </home/luisrocha
+/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1000.600pk> </home/luis
+rocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1000.600pk> </home
+/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> <
+/home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1095.600
+pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx144
+0.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ec
+tt1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/
+ec/ecrm1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jkna
+ppen/ec/ecbx1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour
+/jknappen/ec/ecrm1200.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/l
+jfour/jknappen/ec/ecbx1728.600pk></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy1
+0.pfb>
+Output written on build/reports/informe_fase5.pdf (6 pages, 243562 bytes).
+Transcript written on build/reports/informe_fase5.log.
+Latexmk: Getting log file 'build/reports/informe_fase5.log'
+Latexmk: Examining 'build/reports/informe_fase5.fls'
+Latexmk: Examining 'build/reports/informe_fase5.log'
+Latexmk: Log file says output to 'build/reports/informe_fase5.pdf'
+Latexmk: All targets (build/reports/informe_fase5.pdf) are up-to-date
+
+Compilando presentación de Fase 5...
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  results/evaluation/fase5/tablas/tabla_go_no_go.tex
+  results/evaluation/fase5/tablas/tabla_lift_gain.tex
+  results/evaluation/fase5/tablas/tabla_mitigacion.tex
+Category 'changed_user':
+  results/evaluation/fase5/tablas/tabla_go_no_go.tex
+  results/evaluation/fase5/tablas/tabla_lift_gain.tex
+  results/evaluation/fase5/tablas/tabla_mitigacion.tex
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build/presentacion"  "slides/presentacion_fase5.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./slides/presentacion_fase5.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamer.cls
+Document Class: beamer 2024/01/06 v3.71 A class for typesetting presentations
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasemodes.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasedecode.sty))
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex)) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/xxcolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+
+Package hyperref Message: Stopped early.
+
+) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaserequires.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasecompatibility.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasefont.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetranslator.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasemisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetwoscreens.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseoverlay.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetitle.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasesection.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframe.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseverbatim.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframesize.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframecomponents.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasecolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenotes.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetoc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetemplates.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseauxtemplates.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseboxes.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaselocalstructure.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/enumerate.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenavigation.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenavigationsymbols.tex
+)) (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetheorems.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasethemes.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerthemedefault.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerfontthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamercolorthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerinnerthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerouterthemedefault.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-spanish/spanish.ldf))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/es/babel-spanish.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerthemeMadrid.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamercolorthemewhale.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamercolorthemeorchid.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerinnerthemerounded.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerouterthemeinfolines.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(build/presentacion/presentacion_fase5.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(build/presentacion/presentacion_fase5.out)
+(build/presentacion/presentacion_fase5.out)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-basic-dictionary
+-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-bibliography-dic
+tionary-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-environment-dict
+ionary-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-months-dictionar
+y-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-numbers-dictiona
+ry-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-theorem-dictiona
+ry-English.dict) (build/presentacion/presentacion_fase5.nav)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmss.fd)
+Overfull \hbox (27.0667pt too wide) in paragraph at lines 27--27
+ [][][][]  
+
+Overfull \hbox (27.0667pt too wide) in paragraph at lines 32--32
+ [][][][]  
+
+Overfull \hbox (27.8494pt too wide) has occurred while \output is active
+ [][][][]  
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+Overfull \hbox (27.0667pt too wide) in paragraph at lines 40--40
+ [][][][]  
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+Overfull \hbox (27.8494pt too wide) has occurred while \output is active
+ [][][][]  
+[2]
+Overfull \hbox (27.0667pt too wide) in paragraph at lines 44--44
+ [][][][]  
+(./results/evaluation/fase5/tablas/tabla_go_no_go.tex
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd)
+Overfull \hbox (7.71823pt too wide) in paragraph at lines 6--17
+ [] 
+)
+Overfull \vbox (130.7078pt too high) detected at line 44
+
+Overfull \hbox (27.8494pt too wide) has occurred while \output is active
+ [][][][]  
+[3]
+Overfull \hbox (27.0667pt too wide) in paragraph at lines 51--51
+ [][][][]  
+
+Overfull \hbox (27.8494pt too wide) has occurred while \output is active
+ [][][][]  
+[4 <./results/evaluation/fase5/figuras/forest_mae_dev.png>]
+Overfull \hbox (27.0667pt too wide) in paragraph at lines 58--58
+ [][][][]  
+
+Overfull \hbox (27.8494pt too wide) has occurred while \output is active
+ [][][][]  
+[5]
+Overfull \hbox (27.0667pt too wide) in paragraph at lines 62--62
+ [][][][]  
+(./results/evaluation/fase5/tablas/tabla_lift_gain.tex
+Overfull \hbox (107.64206pt too wide) in paragraph at lines 6--15
+ [] 
+)
+Overfull \hbox (27.8494pt too wide) has occurred while \output is active
+ [][][][]  
+[6]
+Overfull \hbox (27.0667pt too wide) in paragraph at lines 66--66
+ [][][][]  
+(./results/evaluation/fase5/tablas/tabla_mitigacion.tex
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]\T1/cmss/m/n/10 durante el
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+[]\T1/cmss/m/n/10 durante el
+
+Underfull \hbox (badness 1087) in paragraph at lines 16--16
+[]\T1/cmss/m/n/10 Desviaci�n en-tre en-tre-na-
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--21
+[]\T1/cmss/m/n/10 Criterio es-ca-le-
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--21
+\T1/cmss/m/n/10 ra_aprobo_modelo en
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--22
+[]\T1/cmss/m/n/10 criterio es-ca-le-
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--22
+\T1/cmss/m/n/10 ra_aprobo_modelo en
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--22
+[]\T1/cmss/m/n/10 Criterio
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--23
+[]\T1/cmss/m/n/10 criterio
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+[]\T1/cmss/m/n/10 Criterio
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+[]\T1/cmss/m/n/10 criterio
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\T1/cmss/m/n/10 auc_hta_140_paciente
+
+Underfull \hbox (badness 2393) in paragraph at lines 23--24
+\T1/cmss/m/n/10 en ver-de en la pr�-xi-ma
+
+Underfull \hbox (badness 1005) in paragraph at lines 24--25
+[]\T1/cmss/m/n/10 criterio pri-va-ci-dad_ids en
+
+Overfull \hbox (151.80605pt too wide) in paragraph at lines 6--27
+ [] 
+)
+Overfull \vbox (384.2402pt too high) detected at line 66
+
+Overfull \hbox (27.8494pt too wide) has occurred while \output is active
+ [][][][]  
+[7]
+Overfull \hbox (27.0667pt too wide) in paragraph at lines 73--73
+ [][][][]  
+
+Overfull \hbox (27.8494pt too wide) has occurred while \output is active
+ [][][][]  
+[8] (build/presentacion/presentacion_fase5.aux) )
+(see the transcript file for additional information) </home/luisrocha/.texlive2
+023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </home/luisrocha/.tex
+live2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi1000.600pk> </home/luisrocha
+/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsx1000.600pk> </home/luis
+rocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss0800.600pk> </home
+/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi1095.600pk> <
+/home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsx1095.600
+pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcss060
+0.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ec
+ss0600.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/
+ec/ecss1000.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour/jkna
+ppen/ec/tcss1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/ljfour
+/jknappen/ec/ecss1095.600pk> </home/luisrocha/.texlive2023/texmf-var/fonts/pk/l
+jfour/jknappen/ec/ecss1440.600pk></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmsy10.pfb>
+Output written on build/presentacion/presentacion_fase5.pdf (8 pages, 193915 by
+tes).
+Transcript written on build/presentacion/presentacion_fase5.log.
+Latexmk: Getting log file 'build/presentacion/presentacion_fase5.log'
+Latexmk: Examining 'build/presentacion/presentacion_fase5.fls'
+Latexmk: Examining 'build/presentacion/presentacion_fase5.log'
+Latexmk: Log file says output to 'build/presentacion/presentacion_fase5.pdf'
+Latexmk: Log file says output to 'build/presentacion/presentacion_fase5.pdf'
+Latexmk: All targets (build/presentacion/presentacion_fase5.pdf) are up-to-date
+
+Informes de Fase 5 generados en build/
+
+== Resumen ==
+  Fase 4 reporte_exp          ok          17.6 s
+  Fase 4 curvas               ok         316.1 s
+  Fase 4 validez_tec          ok          16.8 s
+  Fase 4 validez_clin         ok         110.5 s
+  Fase 4 empaquetar           omitido      0.4 s
+  Fase 4 explicabilidad       ok          56.7 s
+  Fase 4 riesgos              falló       60.5 s
+  Fase 4 informe              falló        1.3 s
+  Fase 5 estratificacion      ok         175.5 s
+  Fase 5 clasificacion        ok         169.5 s
+  Fase 5 go_no_go             ok           0.4 s
+  Fase 5 mitigacion           ok           0.3 s
+  Fase 5 linaje               ok           0.5 s
+  Fase 5 registro             omitido      0.3 s
+  Fase 5 simulacion           omitido      0.3 s
+  Fase 5 monitoreo            omitido      0.3 s
+  Fase 5 mantenimiento        omitido      0.3 s
+  Fase 5 imagenes_globales    ok           7.6 s
+  Fase 5 informe              ok           3.5 s
+  Total 938.5 s
+
+##################################################################
+### PDFs de la Fase 3 (con cierre)
+##################################################################
+
+== [1/1] Fase 3 · informes: Informe y presentación de la Fase 3 ==
+  $ bash scripts/fase3/construir_informes_fase3.sh
+Compilando informe de Fase 3...
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: Nothing to do for 'reports/informe_fase3.tex'.
+Latexmk: All targets (build/reports/informe_fase3.pdf) are up-to-date
+
+Compilando presentacion de Fase 3...
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: Nothing to do for 'slides/presentacion_fase3.tex'.
+Latexmk: All targets (build/presentacion/presentacion_fase3.pdf) are up-to-date
+
+¡Informes de Fase 3 generados con éxito en build/!
+
+== Resumen ==
+  Fase 3 informes             ok           0.2 s
+  Total 0.2 s
+
+##################################################################
+### Imágenes globales
+##################################################################
+[imagenes_globales] 99 imágenes en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/imagenes_globales
+  fase1_diseno       1
+  fase2_datos        22
+  fase3_modelado     30
+  fase4_evaluacion   28
+  fase5_decision     18
+  AVISO: 6 imagen(es) no se regeneraron en esta corrida:
+    - figures/pulsedb/auditoria_compuerta/barrido_umbral_psqi.png
+    - figures/pulsedb/auditoria_compuerta/psd_compuerta_nueva.png
+    - figures/pulsedb/auditoria_compuerta/psd_compuerta_nueva.svg
+    - figures/pulsedb/auditoria_compuerta/rechazo_por_estrato_compuerta.png
+    - figures/pulsedb/auditoria_compuerta/revision_pas160.png
+    - figures/pulsedb/auditoria_compuerta/ventanas_auditadas.csv
+[imagenes_globales] índice: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/imagenes_globales/INDICE.md
+
+==================================================================
+TERMINÓ CON FALLOS en: Fases 1, 2 y 3 Cierre del test congelado (R4) Fases 4 y 5
+Revise arriba los pasos marcados «falló» en cada resumen.
+Imágenes reunidas en results/imagenes_globales/ (ver INDICE.md).

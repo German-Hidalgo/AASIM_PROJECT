@@ -1,10 +1,3 @@
-"""Pruebas de verificación funcional de los módulos de la Fase 2.
-
-Equipo AASIM (Buitrago, Rocha, Hidalgo). Las señales usadas son sintéticas y
-con verdad-terreno conocida; los resultados verifican el comportamiento de los
-módulos, no el desempeño clínico del sistema.
-"""
-
 from __future__ import annotations
 
 import copy
@@ -90,7 +83,6 @@ def raw_ecg(clean_record: se.SyntheticRecord) -> np.ndarray:
     return se.contaminate(clean_record.ecg_mv, FS, mains_hz=50.0)
 
 
-# ------------------------------------------------------------------ filtros
 def test_notch_q_minimo() -> None:
     with pytest.raises(ValueError):
         design_notch(50.0, FS, 20.0)
@@ -154,7 +146,6 @@ def test_censura_hemodinamica() -> None:
     sbp = np.array([120, 69, 241, 120, 120, 90, np.nan, 80])
     dbp = np.array([80, 60, 90, 39, 141, 75, 70, 85])
     res = censor_reference_labels(sbp, dbp)
-    # 120/80 ok; 69 fuera; 241 fuera; PAD 39; PAD 141; PP=15 <20; NaN; PAS<=PAD
     assert res.valid_mask.tolist() == [
         True,
         False,
@@ -167,7 +158,6 @@ def test_censura_hemodinamica() -> None:
     ]
     assert res.counts["PAS fuera de rango"] == 2
     assert res.counts["presión de pulso inferior al mínimo"] == 1
-    # Los límites son inclusivos: 70/40 y 240/140 son admisibles (PP >= 20).
     edge = censor_reference_labels(np.array([70.0, 240.0]), np.array([40.0, 140.0]))
     assert edge.valid_mask.all()
     lim = HemodynamicLimits(pulse_pressure_max=100.0)
@@ -186,17 +176,16 @@ def test_referencia_inestable() -> None:
 def test_discontinuidades() -> None:
     x = np.sin(np.linspace(0, 20, 2500))
     tp = np.ones(x.size, dtype=bool)
-    x[500:504] = np.nan  # 16 ms en TP -> interpolable
-    x[1000:1010] = np.nan  # 40 ms -> sin reparar
+    x[500:504] = np.nan
+    x[1000:1010] = np.nan
     y, valid, rep = censor_discontinuities(x, FS, tp_mask=tp)
     assert rep.n_interpolated == 1 and rep.n_unrepaired == 1
     assert np.isfinite(y[500:504]).all() and not valid[1000:1010].any()
     assert not rep.discard_window
-    x[1500:1560] = np.nan  # 240 ms
+    x[1500:1560] = np.nan
     assert censor_discontinuities(x, FS, tp_mask=tp)[2].discard_window
 
 
-# ---------------------------------------------------------------------- SQI
 def test_compuerta_rf4(raw_ecg: np.ndarray, clean_record: se.SyntheticRecord) -> None:
     good = apply_filter_chain(raw_ecg, FilterConfig(FS)).signal[int(2 * FS) :]
     q = assess_window(good, FS)
@@ -236,7 +225,6 @@ def test_metricas_dqr() -> None:
     assert r["A"][1] and not r["B"][1]
 
 
-# ---------------------------------------------------------- características
 def test_caracteristicas_y_verdad_terreno(
     clean_record: se.SyntheticRecord, raw_ecg: np.ndarray
 ) -> None:
@@ -269,12 +257,12 @@ def test_ventana_fuera_de_rango() -> None:
 
 def test_entropia_y_nn() -> None:
     rng = np.random.default_rng(0)
-    assert sample_entropy(np.ones(50)) != sample_entropy(np.ones(50))  # NaN
+    assert sample_entropy(np.ones(50)) != sample_entropy(np.ones(50))
     assert sample_entropy(rng.normal(size=200)) > sample_entropy(
         np.sin(np.arange(200) / 4)
     )
     nn, _ = nn_intervals(np.array([0, 250, 500, 1200, 1450, 1700]), FS, FeatureConfig())
-    assert nn.size == 4  # se descarta el intervalo de 2.8 s (fuera de rango)
+    assert nn.size == 4
 
 
 def test_pipeline_rechaza_sin_extraer(clean_record: se.SyntheticRecord) -> None:
@@ -283,7 +271,6 @@ def test_pipeline_rechaza_sin_extraer(clean_record: se.SyntheticRecord) -> None:
 
 
 def test_pipeline_a_125_hz_del_corpus_publico() -> None:
-    """El pipeline completo opera a la frecuencia nativa de PulseDB (125 Hz, 10 s)."""
     fs = 125.0
     rec = se.make_ecg(10.0, fs, 72.0, seed=11)
     raw = se.contaminate(rec.ecg_mv, fs, mains_hz=60.0)
@@ -292,7 +279,6 @@ def test_pipeline_a_125_hz_del_corpus_publico() -> None:
     assert res.quality.quality_flag == 0 and res.features is not None
     f = res.features.features
     assert len(f) == len(feature_names())
-    # En ventanas de 10 s (unos 12 latidos) la entropía muestral puede quedar indefinida.
     indefinidas = {k for k, v in f.items() if np.isnan(v)}
     assert indefinidas <= {"feat_hrv_sampen"}
     assert 60 < f["feat_qrs_duration_ms"] < 160
@@ -304,18 +290,16 @@ def test_latencia_rnf2(raw_ecg: np.ndarray) -> None:
     assert stats["max_s"] < 5.0
 
 
-# ------------------------------------------------------------ transformaciones
 def test_normalizacion_robusta() -> None:
     rng = np.random.default_rng(1)
     x = rng.normal(5, 2, 1000)
-    x[10] = 1e6  # artefacto de gran voltaje
+    x[10] = 1e6
     z, ok = robust_window_normalize(x)
     assert ok and abs(np.median(z)) < 1e-12
     assert robust_window_normalize(np.ones(100))[1] is False
 
 
 def test_covariables_fuente_publica_sin_imc_ni_postura() -> None:
-    """Sesiones de una fuente pública (IMC, postura y medicación no disponibles)."""
     meta = pd.DataFrame(
         {
             "age_bracket": ["60-69", "70-79", "50-59"],
@@ -368,7 +352,6 @@ def test_covariables_y_pesos() -> None:
     ) == pytest.approx(1.0)
 
 
-# ------------------------------------------------------------- particionamiento
 def _subjects(n: int = 200, sites: int = 5) -> pd.DataFrame:
     rng = np.random.default_rng(5)
     return pd.DataFrame(
@@ -390,7 +373,6 @@ def test_particion_70_15_15_y_determinismo() -> None:
     assert all(v == 0 for v in cert.pairwise_subject_intersections.values())
     shuffled = subs.sample(frac=1.0, random_state=0)
     assert patient_wise_split(shuffled, cfg).partitions == m.partitions
-    # cada estrato queda representado en las tres particiones
     st = dict(zip(subs["subject_id"], subs["stratum"], strict=True))
     for part in ("train", "val", "test"):
         assert {st[s] for s in m.partitions[part]} == {"a", "b", "c"}
@@ -446,13 +428,13 @@ def test_normalizacion_solo_train() -> None:
         }
     )
     part = assign_windows(rows, m)
-    part.loc[part["partition"] == "test", "x"] += 1000.0  # el test no debe influir
+    part.loc[part["partition"] == "test", "x"] += 1000.0
     out, scaler = fit_transform_partitions(part[["subject_id", "x"]], m, ["x"])
     train_x = part.loc[part["partition"] == "train", "x"]
     assert scaler.median_ is not None and scaler.median_[0] == pytest.approx(
         train_x.median()
     )
-    assert out["test"]["x"].median() > 100  # se transforma con estadísticos de train
+    assert out["test"]["x"].median() > 100
     with pytest.raises(DataLeakageError):
         TrainOnlyRobustScaler().fit(
             rows[["x"]], rows["subject_id"].tolist(), m.subjects("train")
@@ -461,7 +443,6 @@ def test_normalizacion_solo_train() -> None:
     assert again.fitted_on_subjects_digest_ == scaler.fitted_on_subjects_digest_
 
 
-# ----------------------------------------------------------------- metadatos
 VALID_META = {
     "schema_version": "1.1.0",
     "provenance": {
@@ -556,10 +537,9 @@ def test_metadatos_reglas_cruzadas() -> None:
     )
     assert warn.is_valid and not warn.is_certifiable
     extra = _mutated(["provenance", "patient_name"], "X")
-    assert not validate_metadata(extra).is_valid  # additionalProperties: false
+    assert not validate_metadata(extra).is_valid
 
 
-# --------------------------------------------------------------- visualizaciones
 def test_estadisticas_y_cuotas(tmp_path) -> None:
     rng = np.random.default_rng(3)
     sbp = np.clip(rng.normal(125, 25, 1000), 71, 239)

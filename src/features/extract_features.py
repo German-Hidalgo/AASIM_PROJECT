@@ -1,52 +1,3 @@
-"""Extracción multidimensional de características de ECG por ventana.
-
-Proyecto AASIM - Fase 2.
-
-Responsables
-------------
-* Implementación y comentarios técnicos: Luis Carlos Rocha (Ingeniería TI).
-* Interpretación fisiológica de los biomarcadores morfológicos y de HRV:
-  Juan Manuel Buitrago (Validación Clínica).
-
-Requisitos del sistema atendidos
---------------------------------
-* RF1: extracción de características en tiempo real sobre ventanas de 10-30 s.
-* RF2: biomarcadores morfológicos, autonómicos, tiempo-frecuencia y de textura
-  con capacidad de inferencia hemodinámica.
-* RNF2: latencia extremo a extremo por ventana <= 5 s (``benchmark_latency``
-  mide cada etapa).
-* RNF3: solo NumPy/SciPy/PyWavelets; sin dependencias de aceleración.
-* RNF4: las características morfológicas se calculan en unidades físicas del
-  ECG filtrado; la normalización robusta se aplica aguas abajo y solo con
-  estadísticos de entrenamiento (``src.preprocessing.transformations``).
-
-Cuatro clases de características
---------------------------------
-1. **Morfológicas**: intervalo PR, duración del QRS, intervalo QT, QTc de
-   Bazett (``QT / sqrt(RR)``) y de Fridericia (``QT / RR^(1/3)``), pendiente
-   máxima ascendente dV/dt de la onda R, profundidad de la onda S, desviación
-   del segmento ST y amplitudes de R y T. Se agregan por ventana con la
-   mediana de los latidos delineados.
-2. **HRV**: dominio temporal (MeanNN, SDNN, RMSSD, pNN50), dominio espectral
-   (VLF, LF, HF y LF/HF con interpolación spline a 4 Hz y estimador de Welch) y
-   no lineales (SD1, SD2, entropía muestral y aproximada).
-3. **Paquetes wavelet Daubechies 4**: energía normalizada y entropía de
-   Shannon por subbanda.
-4. **Textura GLCM** sobre el espectrograma, en regiones de interés (ROI) del
-   complejo QRS (10-30 Hz) y de la onda T (1-7 Hz).
-
-Advertencia sobre HRV espectral en ventanas cortas
---------------------------------------------------
-La resolución espectral de una ventana de 10-30 s es de 0.03-0.1 Hz; la banda
-VLF (< 0.04 Hz) y, en menor grado, LF quedan mal resueltas frente a los 5 min
-que recomienda la literatura de HRV estándar. Se calculan por compatibilidad
-con la especificación, pero ``FeatureResult.warnings`` lo indica y el modelado
-de la Fase 3 debe tratarlos como descriptores de baja fiabilidad.
-
-Todas las operaciones son causales respecto de la ventana: ninguna estadística
-se comparte entre ventanas ni entre pacientes.
-"""
-
 from __future__ import annotations
 
 import time
@@ -74,32 +25,12 @@ from src.sqi.quality_assessment import (
 FloatArray = NDArray[np.float64]
 IntArray = NDArray[np.int64]
 
-#: Rango de duración de ventana admitido (s).
 MIN_WINDOW_S: float = 10.0
 MAX_WINDOW_S: float = 30.0
 
 
 @dataclass(frozen=True)
 class FeatureConfig:
-    """Parámetros de la extracción de características.
-
-    Attributes:
-        rr_min_s: Intervalo RR mínimo fisiológico (300 ms = 200 lpm).
-        rr_max_s: Intervalo RR máximo fisiológico (2 s = 30 lpm).
-        ectopic_tolerance: Desviación relativa máxima respecto de la mediana
-            local de RR para aceptar un intervalo normal (filtro de ectópicos).
-        hrv_interp_hz: Frecuencia de remuestreo de la serie NN (4 Hz).
-        min_intervals: Número mínimo de intervalos NN para calcular HRV.
-        wavelet: Función madre (``db4``).
-        wavelet_level: Nivel de descomposición de paquetes (2**nivel subbandas).
-        glcm_levels: Niveles de gris de la cuantización para GLCM.
-        stft_nperseg_s: Longitud del segmento de la STFT (s).
-        stft_hop_s: Salto de la STFT (s).
-        qrs_roi_hz / t_roi_hz: Bandas de frecuencia de las ROI.
-        qrs_roi_s: Semiancho temporal de la ROI del QRS alrededor del pico R.
-        t_roi_s: Límites temporales (respecto de R) de la ROI de la onda T.
-    """
-
     rr_min_s: float = 0.30
     rr_max_s: float = 2.00
     ectopic_tolerance: float = 0.20
@@ -118,8 +49,6 @@ class FeatureConfig:
 
 @dataclass
 class FeatureResult:
-    """Vector de características de una ventana y su trazabilidad."""
-
     features: dict[str, float]
     n_beats: int
     n_nn_intervals: int
@@ -127,31 +56,16 @@ class FeatureResult:
     latency_ms: dict[str, float] = field(default_factory=dict)
 
     def as_vector(self, names: list[str]) -> FloatArray:
-        """Ordena las características según ``names`` (``NaN`` si faltan)."""
         return np.asarray([self.features.get(n, np.nan) for n in names], dtype=float)
 
 
-# --------------------------------------------------------------------------
-# Latidos e intervalos NN
-# --------------------------------------------------------------------------
 def detect_r_peaks(ecg: FloatArray, fs: float) -> IntArray:
-    """Detecta picos R con Pan-Tompkins (mismo detector que el bSQI)."""
     return pan_tompkins_detector(ecg, fs)
 
 
 def nn_intervals(
     r_peaks: IntArray, fs: float, cfg: FeatureConfig
 ) -> tuple[FloatArray, FloatArray]:
-    """Deriva intervalos NN (s) y sus instantes de fin (s).
-
-    Se descartan los intervalos fuera del rango fisiológico o que se desvían
-    más de ``ectopic_tolerance`` de la mediana de sus vecinos (filtro de latidos
-    ectópicos/falsas detecciones). Los intervalos eliminados **no se
-    interpolan** para no crear falsa regularidad.
-
-    Returns:
-        ``(nn_s, t_end_s)`` con las muestras aceptadas.
-    """
     if r_peaks.size < 3:
         return np.empty(0), np.empty(0)
     rr = np.diff(r_peaks) / fs
@@ -165,11 +79,7 @@ def nn_intervals(
     return rr[ok], t_end[ok]
 
 
-# --------------------------------------------------------------------------
-# Clase 2: HRV
-# --------------------------------------------------------------------------
 def time_domain_hrv(nn_s: FloatArray) -> dict[str, float]:
-    """MeanNN, SDNN, RMSSD (ms) y pNN50 (%) a partir de intervalos NN (s)."""
     nn_ms = nn_s * 1000.0
     diff = np.diff(nn_ms)
     return {
@@ -183,13 +93,6 @@ def time_domain_hrv(nn_s: FloatArray) -> dict[str, float]:
 def frequency_domain_hrv(
     nn_s: FloatArray, t_end_s: FloatArray, cfg: FeatureConfig
 ) -> dict[str, float]:
-    """Potencias VLF, LF, HF (ms^2) y LF/HF con spline a 4 Hz y Welch.
-
-    Bandas: VLF 0.0033-0.04 Hz, LF 0.04-0.15 Hz, HF 0.15-0.40 Hz. La serie NN se
-    interpola con spline cúbico a ``hrv_interp_hz``, se le retira la tendencia
-    lineal y se estima la PSD con el método de Welch (ventana de Hann, 50 % de
-    solape).
-    """
     t0, t1 = float(t_end_s[0]), float(t_end_s[-1])
     n_pts = int(np.floor((t1 - t0) * cfg.hrv_interp_hz)) + 1
     grid = t0 + np.arange(n_pts) / cfg.hrv_interp_hz
@@ -224,11 +127,6 @@ def frequency_domain_hrv(
 
 
 def sample_entropy(x: FloatArray, m: int = 2, r_factor: float = 0.2) -> float:
-    """Entropía muestral SampEn(m, r) con ``r = r_factor * desv. estándar``.
-
-    Se emplean las primeras ``N - m`` plantillas para longitudes ``m`` y
-    ``m + 1``, sin autocoincidencias. Devuelve ``NaN`` si no hay coincidencias.
-    """
     v = np.asarray(x, dtype=np.float64)
     n = v.size
     if n <= m + 2:
@@ -249,7 +147,6 @@ def sample_entropy(x: FloatArray, m: int = 2, r_factor: float = 0.2) -> float:
 
 
 def approximate_entropy(x: FloatArray, m: int = 2, r_factor: float = 0.2) -> float:
-    """Entropía aproximada ApEn(m, r) (incluye autocoincidencias)."""
     v = np.asarray(x, dtype=np.float64)
     n = v.size
     if n <= m + 1:
@@ -268,7 +165,6 @@ def approximate_entropy(x: FloatArray, m: int = 2, r_factor: float = 0.2) -> flo
 
 
 def nonlinear_hrv(nn_s: FloatArray) -> dict[str, float]:
-    """SD1, SD2 (Poincaré, ms), SampEn y ApEn de la serie NN."""
     nn_ms = nn_s * 1000.0
     d = np.diff(nn_ms)
     sdsd = float(d.std(ddof=1))
@@ -283,17 +179,9 @@ def nonlinear_hrv(nn_s: FloatArray) -> dict[str, float]:
     }
 
 
-# --------------------------------------------------------------------------
-# Clase 1: morfología
-# --------------------------------------------------------------------------
 def _first_quiet(
     absd: FloatArray, start: int, stop: int, thr: float, run: int, step: int
 ) -> int:
-    """Primer índice desde ``start`` hacia ``stop`` con ``run`` muestras < ``thr``.
-
-    ``step`` = -1 recorre hacia atrás (inicio del QRS) y +1 hacia delante (fin).
-    Si no se encuentra, devuelve ``stop``.
-    """
     i = start
     while (i > stop) if step < 0 else (i < stop):
         seg = absd[i - run + 1 : i + 1] if step < 0 else absd[i : i + run]
@@ -306,30 +194,6 @@ def _first_quiet(
 def delineate_beats(
     ecg: FloatArray, fs: float, r_peaks: IntArray
 ) -> dict[str, FloatArray]:
-    """Delineación latido a latido de P, QRS y T mediante pendientes y tangentes.
-
-    Método:
-
-    * Suavizado Savitzky-Golay (orden 3, ~36 ms) y derivada numérica.
-    * Inicio/fin del QRS: primer tramo de >= 16 ms con pendiente inferior al
-      12 % de la pendiente máxima del QRS, recorriendo desde R hacia atrás/
-      delante.
-    * Onda P: máximo en la ventana previa al QRS; inicio al caer al 10 % de su
-      amplitud. Si su amplitud es < 2 % de la de R se considera ausente (PR
-      queda como ``NaN``).
-    * Onda T: extremo de mayor desviación tras el QRS; fin por el método de la
-      tangente en el punto de máxima pendiente descendente.
-    * Línea isoelectrónica: mediana del segmento PR previo al QRS.
-
-    Args:
-        ecg: ECG filtrado en unidades físicas (mV).
-        fs: Frecuencia de muestreo (Hz).
-        r_peaks: Índices de picos R.
-
-    Returns:
-        Diccionario de vectores por latido (``NaN`` cuando un fiducial no pudo
-        determinarse). El primer latido se omite (sin RR previo).
-    """
     win = round(0.036 * fs) | 1
     xs = signal.savgol_filter(ecg, max(win, 5), 3)
     dx = np.gradient(xs) * fs
@@ -379,7 +243,6 @@ def delineate_beats(
         st_idx = min(n - 1, off + int(0.060 * fs))
         rec["st_dev"] = float(xs[st_idx] - iso)
 
-        # --- Onda P y PR
         p_lo = max(r - int(0.30 * fs), prev_r + int(0.55 * (r - prev_r)))
         p_hi = on - int(0.02 * fs)
         if p_hi - p_lo > int(0.04 * fs) and r_amp > 0.0:
@@ -393,7 +256,6 @@ def delineate_beats(
                     j -= 1
                 rec["pr_ms"] = 1000.0 * (on - j) / fs
 
-        # --- Onda T, QT y QTc
         t_lo = off + int(0.05 * fs)
         t_hi = min(r + int(min(0.55 * rr_s, 0.50) * fs), nxt - int(0.10 * fs), n - 2)
         if t_hi - t_lo > int(0.05 * fs):
@@ -406,9 +268,6 @@ def delineate_beats(
                 slopes = -sign * dx[t_pk:end_hi]
                 i_s = t_pk + int(np.argmax(slopes))
                 if slopes.max() > 0.0:
-                    # Tangente en el punto de máxima pendiente descendente: corta
-                    # la línea isoeléctrica tras ``(iso - xs) / dx`` segundos
-                    # (``dx`` está en unidades de ECG por segundo).
                     t_end = i_s + (iso - xs[i_s]) / dx[i_s] * fs
                     if t_pk < t_end < nxt:
                         qt_ms = 1000.0 * (t_end - on) / fs
@@ -423,11 +282,6 @@ def delineate_beats(
 def morphological_features(
     ecg: FloatArray, fs: float, r_peaks: IntArray
 ) -> tuple[dict[str, float], int]:
-    """Agrega la delineación por ventana (mediana de latidos válidos).
-
-    Returns:
-        ``(características, n_latidos_con_QT_válido)``.
-    """
     d = delineate_beats(ecg, fs, r_peaks)
     mapping = {
         "pr_ms": "feat_pr_interval_ms",
@@ -448,22 +302,7 @@ def morphological_features(
     return feats, int(np.isfinite(d["qt_ms"]).sum())
 
 
-# --------------------------------------------------------------------------
-# Clase 3: paquetes wavelet
-# --------------------------------------------------------------------------
 def wavelet_packet_features(ecg: FloatArray, cfg: FeatureConfig) -> dict[str, float]:
-    """Energía normalizada y entropía de Shannon por subbanda de paquetes db4.
-
-    Para un nivel ``L`` se obtienen ``2**L`` subbandas ordenadas por frecuencia,
-    de ancho ``fs / 2**(L+1)`` Hz. Para cada subbanda ``i``:
-
-    * ``feat_wpd_e_i``: energía relativa ``E_i / sum(E)``.
-    * ``feat_wpd_h_i``: entropía de Shannon de la distribución de energía de
-      sus coeficientes (normalizada por ``log(n)``, en [0, 1]).
-
-    Se añade ``feat_wpd_entropy_total``, la entropía wavelet de la
-    distribución de energía entre subbandas.
-    """
     wp = pywt.WaveletPacket(
         data=ecg, wavelet=cfg.wavelet, mode="symmetric", maxlevel=cfg.wavelet_level
     )
@@ -484,11 +323,7 @@ def wavelet_packet_features(ecg: FloatArray, cfg: FeatureConfig) -> dict[str, fl
     return feats
 
 
-# --------------------------------------------------------------------------
-# Clase 4: texturas GLCM en ROI del espectrograma
-# --------------------------------------------------------------------------
 def _glcm_counts(patch: NDArray[np.int64], levels: int) -> FloatArray:
-    """Matriz de co-ocurrencia simétrica (distancia 1; 0, 45, 90 y 135 grados)."""
     counts = np.zeros((levels, levels), dtype=np.float64)
     rows, cols = patch.shape
     for dr, dc in ((0, 1), (-1, 1), (-1, 0), (-1, -1)):
@@ -505,7 +340,6 @@ def _glcm_counts(patch: NDArray[np.int64], levels: int) -> FloatArray:
 
 
 def _glcm_descriptors(counts: FloatArray) -> dict[str, float]:
-    """Contraste, correlación, energía, homogeneidad y ASM de una GLCM."""
     total = counts.sum()
     if total <= 0.0:
         return dict.fromkeys(
@@ -535,15 +369,6 @@ def _glcm_descriptors(counts: FloatArray) -> dict[str, float]:
 def glcm_roi_features(
     ecg: FloatArray, fs: float, r_peaks: IntArray, cfg: FeatureConfig
 ) -> dict[str, float]:
-    """Descriptores GLCM de las ROI del QRS y de la onda T en el espectrograma.
-
-    El espectrograma (STFT con ventana de Hann, ``nfft = 256``) se expresa en
-    escala logarítmica y se cuantiza a ``glcm_levels`` niveles con los
-    percentiles 1-99 **de la propia ventana** (sin estadísticos externos). Para
-    cada latido se recorta la ROI del QRS (``qrs_roi_hz`` y ``±qrs_roi_s`` en
-    torno a R) y de la onda T (``t_roi_hz`` y ``t_roi_s`` tras R); las matrices
-    GLCM de todos los latidos se acumulan antes de calcular los descriptores.
-    """
     nperseg = round(cfg.stft_nperseg_s * fs)
     hop = max(1, round(cfg.stft_hop_s * fs))
     freqs, times, sxx = signal.spectrogram(
@@ -574,7 +399,6 @@ def glcm_roi_features(
             acc += _glcm_counts(patch, cfg.glcm_levels)
         return _glcm_descriptors(acc)
 
-    # Los tiempos de la STFT se refieren al centro de cada segmento.
     r_t = r_peaks[1:] / fs
     qrs_b = [(t - cfg.qrs_roi_s, t + cfg.qrs_roi_s) for t in r_t]
     t_b = [(t + cfg.t_roi_s[0], t + cfg.t_roi_s[1]) for t in r_t]
@@ -588,11 +412,7 @@ def glcm_roi_features(
     return feats
 
 
-# --------------------------------------------------------------------------
-# Orquestación
-# --------------------------------------------------------------------------
 def feature_names(cfg: FeatureConfig | None = None) -> list[str]:
-    """Nombres ordenados del vector de características (contrato estable)."""
     c = cfg or FeatureConfig()
     names = [
         "feat_pr_interval_ms",
@@ -632,17 +452,6 @@ def feature_names(cfg: FeatureConfig | None = None) -> list[str]:
 def extract_window_features(
     ecg_filtered: FloatArray, fs: float, cfg: FeatureConfig | None = None
 ) -> FeatureResult:
-    """Extrae el vector completo de características de una ventana filtrada.
-
-    Args:
-        ecg_filtered: ECG filtrado (0.5-45 Hz, en mV) de 10 a 30 s **que ya
-            superó la compuerta de calidad** (``quality_flag == 0``).
-        fs: Frecuencia de muestreo (Hz).
-        cfg: Parámetros; por defecto los de la especificación.
-
-    Raises:
-        ValueError: Si la duración está fuera de 10-30 s.
-    """
     c = cfg or FeatureConfig()
     x = np.asarray(ecg_filtered, dtype=np.float64)
     duration = x.size / fs
@@ -702,20 +511,14 @@ def extract_window_features(
     )
 
 
-# --------------------------------------------------------------------------
-# Pipeline de ventana extremo a extremo y benchmark de latencia (RNF2)
-# --------------------------------------------------------------------------
 @dataclass
 class WindowPipelineResult:
-    """Resultado del procesamiento completo de una ventana cruda."""
-
     quality: QualityResult
     features: FeatureResult | None
     latency_ms: dict[str, float]
 
     @property
     def total_latency_s(self) -> float:
-        """Latencia total (s) sumando todas las etapas medidas."""
         return sum(self.latency_ms.values()) / 1e3
 
 
@@ -727,12 +530,6 @@ def process_window(
     thresholds: SQIThresholds | None = None,
     mode: FilterMode = FilterMode.CAUSAL,
 ) -> WindowPipelineResult:
-    """Filtrado -> SQI -> (si ``quality_flag == 0``) características.
-
-    La ruta de inferencia exige el modo causal; cualquier otro modo lanza
-    ``NonCausalFilterError``. Si la ventana es rechazada por la compuerta RF4 no
-    se extraen características y ``features`` es ``None``.
-    """
     assert_causal_for_inference(mode)
     f_cfg = filter_cfg or FilterConfig(fs)
     timing: dict[str, float] = {}
@@ -755,17 +552,6 @@ def process_window(
 def benchmark_latency(
     raw_ecg: FloatArray, fs: float, n_runs: int = 10
 ) -> dict[str, float]:
-    """Mide la latencia extremo a extremo por ventana (RNF2 <= 5 s).
-
-    Args:
-        raw_ecg: Ventana cruda representativa (10-30 s).
-        fs: Frecuencia de muestreo (Hz).
-        n_runs: Repeticiones.
-
-    Returns:
-        Estadísticos en segundos: ``mean_s``, ``p95_s``, ``max_s`` y el margen
-        respecto del límite de 5 s (``margin_vs_5s``).
-    """
     totals: list[float] = []
     for _ in range(n_runs):
         totals.append(process_window(raw_ecg, fs).total_latency_s)

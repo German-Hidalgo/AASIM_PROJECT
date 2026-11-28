@@ -1,0 +1,1163 @@
+{
+  "declaracion_regulatoria": "Prueba de concepto académica. No apto para diagnóstico clínico.",
+  "escalon": "4_lightgbm_regularizado",
+  "origen_seleccion": "por_defecto_ninguno_cumplio",
+  "parametros_congelados": {
+    "q_90": 37.85551853176729,
+    "sigma_residuos": 23.520082040193344,
+    "cortes": {
+      "140": {
+        "youden": 124.56148124688062,
+        "sens_090": 119.62313236011218,
+        "costo_min": 118.36471839515426
+      },
+      "130": {
+        "youden": 124.52483081293386,
+        "sens_090": 119.89757040346326,
+        "costo_min": 114.3577805104882
+      }
+    },
+    "criterio_operativo": "sens_090",
+    "fuente": "fase4 (validez_tecnica.json + validez_clinica.json)",
+    "version_artefacto": null,
+    "discrepancia_parametros": false
+  },
+  "variables_tecnicas": {
+    "estado": "ok",
+    "calidad_senal": "pendiente: sin sqi_composite suficiente en dev"
+  },
+  "conjuntos": {
+    "dev": {
+      "mae_global": 18.637564908305325,
+      "n_pacientes": 417,
+      "sexo": {
+        "estratos": {
+          "F": {
+            "n_pacientes": 185,
+            "n_ventanas": 3828,
+            "estado": "ok",
+            "mae": 18.75660745287874,
+            "sesgo": 0.1142619011517586,
+            "de_error": 19.871206640931078,
+            "pct_10": 0.4,
+            "cobertura": 0.9006746985880725,
+            "auc_hta_140": 0.5777777777777778,
+            "n_hta": 45,
+            "sensibilidad": 0.8888888888888888,
+            "especificidad": 0.20714285714285716,
+            "mae_ic": {
+              "est": 18.75660745287874,
+              "li": 17.382647363161126,
+              "ls": 20.1821984073046
+            },
+            "sensibilidad_ic": {
+              "est": 0.8888888888888888,
+              "li": 0.7884308510638298,
+              "ls": 0.9736842105263158
+            }
+          },
+          "M": {
+            "n_pacientes": 232,
+            "n_ventanas": 4721,
+            "estado": "ok",
+            "mae": 18.542638741296358,
+            "sesgo": 0.4126714461052738,
+            "de_error": 19.782201886650114,
+            "pct_10": 0.375,
+            "cobertura": 0.9035696233048699,
+            "auc_hta_140": 0.6106939935064936,
+            "n_hta": 56,
+            "sensibilidad": 0.9107142857142857,
+            "especificidad": 0.17045454545454544,
+            "mae_ic": {
+              "est": 18.542638741296358,
+              "li": 17.24023912513269,
+              "ls": 20.11846363173904
+            },
+            "sensibilidad_ic": {
+              "est": 0.9107142857142857,
+              "li": 0.8301656695812242,
+              "ls": 0.9803921568627451
+            }
+          }
+        },
+        "heterogeneidad": {
+          "F": {
+            "mae_estrato": 18.75660745287874,
+            "mae_resto": 18.54263874129636,
+            "dif_vs_resto": 0.2139687115823783,
+            "dif_ic": [
+              -1.8079700526765834,
+              2.2269499639759047
+            ],
+            "p": 0.886,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          "M": {
+            "mae_estrato": 18.54263874129636,
+            "mae_resto": 18.75660745287874,
+            "dif_vs_resto": -0.2139687115823783,
+            "dif_ic": [
+              -2.1990559459002954,
+              1.7260192878305074
+            ],
+            "p": 0.874,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          }
+        }
+      },
+      "edad": {
+        "estratos": {
+          "40-60": {
+            "n_pacientes": 142,
+            "n_ventanas": 2872,
+            "estado": "ok",
+            "mae": 18.004055023807613,
+            "sesgo": -0.4385393433052885,
+            "de_error": 18.405433653382854,
+            "pct_10": 0.3732394366197183,
+            "cobertura": 0.919398835211486,
+            "auc_hta_140": 0.5785376702807896,
+            "n_hta": 33,
+            "sensibilidad": 0.9696969696969697,
+            "especificidad": 0.11926605504587157,
+            "mae_ic": {
+              "est": 18.004055023807613,
+              "li": 16.548491843171686,
+              "ls": 19.549161295070373
+            },
+            "sensibilidad_ic": {
+              "est": 0.9696969696969697,
+              "li": 0.8946898496240602,
+              "ls": 1.0
+            }
+          },
+          "60-75": {
+            "n_pacientes": 146,
+            "n_ventanas": 2865,
+            "estado": "ok",
+            "mae": 18.767752061928118,
+            "sesgo": 0.4494794266614733,
+            "de_error": 19.692748568330344,
+            "pct_10": 0.3835616438356164,
+            "cobertura": 0.903419733950073,
+            "auc_hta_140": 0.5598739495798319,
+            "n_hta": 34,
+            "sensibilidad": 0.8235294117647058,
+            "especificidad": 0.21428571428571427,
+            "mae_ic": {
+              "est": 18.767752061928118,
+              "li": 17.2495538515214,
+              "ls": 20.41223611004696
+            },
+            "sensibilidad_ic": {
+              "est": 0.8235294117647058,
+              "li": 0.6828536585365854,
+              "ls": 0.9411764705882353
+            }
+          },
+          "<40": {
+            "n_pacientes": 46,
+            "n_ventanas": 1046,
+            "estado": "ok",
+            "mae": 17.271066349295833,
+            "sesgo": 3.448514962835895,
+            "de_error": 19.443906465451395,
+            "pct_10": 0.45652173913043476,
+            "cobertura": 0.9046953905833789,
+            "auc_hta_140": null,
+            "auc_motivo": "menos de 10 pacientes por clase (6/40)",
+            "n_hta": 6,
+            "sensibilidad": null,
+            "especificidad": 0.35,
+            "mae_ic": {
+              "est": 17.271066349295833,
+              "li": 14.287770218433524,
+              "ls": 20.664777355200624
+            }
+          },
+          ">=75": {
+            "n_pacientes": 83,
+            "n_ventanas": 1766,
+            "estado": "ok",
+            "mae": 20.249733738235264,
+            "sesgo": -0.543432176194897,
+            "de_error": 22.485080099773516,
+            "pct_10": 0.37349397590361444,
+            "cobertura": 0.8696755195415193,
+            "auc_hta_140": 0.5941558441558441,
+            "n_hta": 28,
+            "sensibilidad": 1.0,
+            "especificidad": 0.14545454545454545,
+            "mae_ic": {
+              "est": 20.249733738235264,
+              "li": 17.512218791376686,
+              "ls": 22.897973788596293
+            },
+            "sensibilidad_ic": {
+              "est": 1.0,
+              "li": 1.0,
+              "ls": 1.0
+            }
+          }
+        },
+        "heterogeneidad": {
+          "40-60": {
+            "mae_estrato": 18.004055023807613,
+            "mae_resto": 18.964686375936875,
+            "dif_vs_resto": -0.960631352129262,
+            "dif_ic": [
+              -2.8563603594105715,
+              1.16148010381582
+            ],
+            "p": 0.41,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          "60-75": {
+            "mae_estrato": 18.767752061928118,
+            "mae_resto": 18.5674271797853,
+            "dif_vs_resto": 0.20032488214281585,
+            "dif_ic": [
+              -1.8011731369444968,
+              2.3774916642933785
+            ],
+            "p": 0.86,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          "<40": {
+            "mae_estrato": 17.271066349295833,
+            "mae_resto": 18.806995996484403,
+            "dif_vs_resto": -1.5359296471885706,
+            "dif_ic": [
+              -4.995558795095352,
+              2.411126478890189
+            ],
+            "p": 0.396,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          ">=75": {
+            "mae_estrato": 20.249733738235264,
+            "mae_resto": 18.236936127214957,
+            "dif_vs_resto": 2.012797611020307,
+            "dif_ic": [
+              -0.9038133213491466,
+              4.688881390734948
+            ],
+            "p": 0.18,
+            "p_holm": 0.72,
+            "peor_que_resto": false
+          }
+        }
+      },
+      "fuente": {
+        "estratos": {
+          "MIMIC (UCI)": {
+            "n_pacientes": 205,
+            "n_ventanas": 4264,
+            "estado": "ok",
+            "mae": 18.776359411487118,
+            "sesgo": -0.03499668283898439,
+            "de_error": 21.305644038267715,
+            "pct_10": 0.4097560975609756,
+            "cobertura": 0.8905365449894661,
+            "auc_hta_140": 0.6012999754721609,
+            "n_hta": 54,
+            "sensibilidad": 0.8888888888888888,
+            "especificidad": 0.18543046357615894,
+            "mae_ic": {
+              "est": 18.776359411487118,
+              "li": 17.219766037250256,
+              "ls": 20.45697138272935
+            },
+            "sensibilidad_ic": {
+              "est": 0.8888888888888888,
+              "li": 0.8,
+              "ls": 0.9655318527177089
+            }
+          },
+          "VitalDB (quirófano)": {
+            "n_pacientes": 212,
+            "n_ventanas": 4285,
+            "estado": "ok",
+            "mae": 18.50335324249275,
+            "sesgo": 0.585153524488164,
+            "de_error": 18.268781059106367,
+            "pct_10": 0.3632075471698113,
+            "cobertura": 0.9136461326541634,
+            "auc_hta_140": 0.5873629916183108,
+            "n_hta": 47,
+            "sensibilidad": 0.9148936170212766,
+            "especificidad": 0.18787878787878787,
+            "mae_ic": {
+              "est": 18.50335324249275,
+              "li": 17.32682917227147,
+              "ls": 19.778592740302905
+            },
+            "sensibilidad_ic": {
+              "est": 0.9148936170212766,
+              "li": 0.8269021739130434,
+              "ls": 0.9800098039215686
+            }
+          }
+        },
+        "heterogeneidad": {
+          "MIMIC (UCI)": {
+            "mae_estrato": 18.776359411487118,
+            "mae_resto": 18.50335324249275,
+            "dif_vs_resto": 0.27300616899436747,
+            "dif_ic": [
+              -1.7957563784021602,
+              2.347296516320029
+            ],
+            "p": 0.874,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          "VitalDB (quirófano)": {
+            "mae_estrato": 18.50335324249275,
+            "mae_resto": 18.776359411487118,
+            "dif_vs_resto": -0.27300616899436747,
+            "dif_ic": [
+              -2.273565410221734,
+              1.8109452136898652
+            ],
+            "p": 0.8,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          }
+        }
+      },
+      "estrato_pas": {
+        "estratos": {
+          "120-140": {
+            "n_pacientes": 132,
+            "n_ventanas": 2637,
+            "estado": "ok",
+            "mae": 11.737807560907857,
+            "sesgo": -4.339071191128812,
+            "de_error": 7.14461661953791,
+            "pct_10": 0.7727272727272727,
+            "cobertura": 0.9834155238700694,
+            "auc_hta_140": null,
+            "auc_motivo": "menos de 10 pacientes por clase (0/132)",
+            "n_hta": 0,
+            "sensibilidad": null,
+            "especificidad": 0.09848484848484848,
+            "mae_ic": {
+              "est": 11.737807560907857,
+              "li": 10.856930525200358,
+              "ls": 12.624873499807554
+            }
+          },
+          "<120": {
+            "n_pacientes": 184,
+            "n_ventanas": 3869,
+            "estado": "ok",
+            "mae": 19.716474647139975,
+            "sesgo": 17.239809206870138,
+            "de_error": 12.398821052431991,
+            "pct_10": 0.29891304347826086,
+            "cobertura": 0.8860512339266312,
+            "auc_hta_140": null,
+            "auc_motivo": "menos de 10 pacientes por clase (0/184)",
+            "n_hta": 0,
+            "sensibilidad": null,
+            "especificidad": 0.25,
+            "mae_ic": {
+              "est": 19.716474647139975,
+              "li": 18.252445813434893,
+              "ls": 21.319202486879245
+            }
+          },
+          ">=140": {
+            "n_pacientes": 101,
+            "n_ventanas": 2043,
+            "estado": "ok",
+            "mae": 25.689531026234953,
+            "sesgo": -24.579101679461424,
+            "de_error": 10.043129483809345,
+            "pct_10": 0.039603960396039604,
+            "cobertura": 0.8258286698235043,
+            "auc_hta_140": null,
+            "auc_motivo": "menos de 10 pacientes por clase (101/0)",
+            "n_hta": 101,
+            "sensibilidad": 0.900990099009901,
+            "especificidad": null,
+            "mae_ic": {
+              "est": 25.689531026234953,
+              "li": 23.877462710952774,
+              "ls": 27.501618877591024
+            },
+            "sensibilidad_ic": {
+              "est": 0.900990099009901,
+              "li": 0.8415841584158416,
+              "ls": 0.9603960396039604
+            }
+          }
+        },
+        "heterogeneidad": {
+          "120-140": {
+            "mae_estrato": 11.737807560907857,
+            "mae_resto": 21.833241995521,
+            "dif_vs_resto": -10.095434434613143,
+            "dif_ic": [
+              -11.650740694623142,
+              -8.567448717031304
+            ],
+            "p": 0.0,
+            "p_holm": 0.0,
+            "peor_que_resto": false
+          },
+          "<120": {
+            "mae_estrato": 19.71647464713997,
+            "mae_resto": 17.785550350599003,
+            "dif_vs_resto": 1.9309242965409688,
+            "dif_ic": [
+              0.001278365398150892,
+              4.10127246490558
+            ],
+            "p": 0.05,
+            "p_holm": 0.05,
+            "peor_que_resto": false
+          },
+          ">=140": {
+            "mae_estrato": 25.689531026234953,
+            "mae_resto": 16.383613712384786,
+            "dif_vs_resto": 9.305917313850166,
+            "dif_ic": [
+              7.246909009677835,
+              11.453113067649587
+            ],
+            "p": 0.0,
+            "p_holm": 0.0,
+            "peor_que_resto": true
+          }
+        }
+      },
+      "estado_hta": {
+        "estratos": {
+          "HTA": {
+            "n_pacientes": 101,
+            "n_ventanas": 2043,
+            "estado": "ok",
+            "mae": 25.689531026234953,
+            "sesgo": -24.579101679461424,
+            "de_error": 10.043129483809345,
+            "pct_10": 0.039603960396039604,
+            "cobertura": 0.8258286698235043,
+            "auc_hta_140": null,
+            "auc_motivo": "menos de 10 pacientes por clase (101/0)",
+            "n_hta": 101,
+            "sensibilidad": 0.900990099009901,
+            "especificidad": null,
+            "mae_ic": {
+              "est": 25.689531026234953,
+              "li": 23.961083073201326,
+              "ls": 27.517693402854956
+            },
+            "sensibilidad_ic": {
+              "est": 0.900990099009901,
+              "li": 0.8316831683168316,
+              "ls": 0.9504950495049505
+            }
+          },
+          "no HTA": {
+            "n_pacientes": 316,
+            "n_ventanas": 6506,
+            "estado": "ok",
+            "mae": 16.383613712384786,
+            "sesgo": 8.225846508971843,
+            "de_error": 14.971906109634633,
+            "pct_10": 0.49683544303797467,
+            "cobertura": 0.9267223930169282,
+            "auc_hta_140": null,
+            "auc_motivo": "menos de 10 pacientes por clase (0/316)",
+            "n_hta": 0,
+            "sensibilidad": null,
+            "especificidad": 0.18670886075949367,
+            "mae_ic": {
+              "est": 16.383613712384786,
+              "li": 15.383544586228862,
+              "ls": 17.47757195743752
+            }
+          }
+        },
+        "heterogeneidad": {
+          "HTA": {
+            "mae_estrato": 25.689531026234953,
+            "mae_resto": 16.383613712384786,
+            "dif_vs_resto": 9.305917313850166,
+            "dif_ic": [
+              7.090444103523199,
+              11.40238569996457
+            ],
+            "p": 0.0,
+            "p_holm": 0.0,
+            "peor_que_resto": true
+          },
+          "no HTA": {
+            "mae_estrato": 16.383613712384786,
+            "mae_resto": 25.689531026234953,
+            "dif_vs_resto": -9.305917313850166,
+            "dif_ic": [
+              -11.340871855798241,
+              -7.250287576278199
+            ],
+            "p": 0.0,
+            "p_holm": 0.0,
+            "peor_que_resto": false
+          }
+        }
+      },
+      "frecuencia_cardiaca": {
+        "estratos": {
+          "60-100": {
+            "n_pacientes": 326,
+            "n_ventanas": 6716,
+            "estado": "ok",
+            "mae": 18.57714015623058,
+            "sesgo": -0.34112679418684677,
+            "de_error": 19.484414613565953,
+            "pct_10": 0.3803680981595092,
+            "cobertura": 0.9111571003397263,
+            "auc_hta_140": 0.5994630217232121,
+            "n_hta": 85,
+            "sensibilidad": 0.9294117647058824,
+            "especificidad": 0.13692946058091288,
+            "mae_ic": {
+              "est": 18.57714015623058,
+              "li": 17.47093900456511,
+              "ls": 19.703968123350894
+            },
+            "sensibilidad_ic": {
+              "est": 0.9294117647058824,
+              "li": 0.8749604430379747,
+              "ls": 0.9787344858156029
+            }
+          },
+          "<60": {
+            "n_pacientes": 38,
+            "n_ventanas": 765,
+            "estado": "ok",
+            "mae": 16.38775952592979,
+            "sesgo": -0.5314532684196397,
+            "de_error": 16.45976430924333,
+            "pct_10": 0.3684210526315789,
+            "cobertura": 0.9439849624060151,
+            "auc_hta_140": null,
+            "auc_motivo": "menos de 10 pacientes por clase (7/31)",
+            "n_hta": 7,
+            "sensibilidad": null,
+            "especificidad": 0.5161290322580645,
+            "mae_ic": {
+              "est": 16.38775952592979,
+              "li": 13.919945381280987,
+              "ls": 19.069579043259132
+            }
+          },
+          ">=100": {
+            "n_pacientes": 49,
+            "n_ventanas": 1017,
+            "estado": "ok",
+            "mae": 21.243345264359746,
+            "sesgo": 4.629840119431166,
+            "de_error": 24.214198723053098,
+            "pct_10": 0.42857142857142855,
+            "cobertura": 0.8029454808845684,
+            "auc_hta_140": null,
+            "auc_motivo": "menos de 10 pacientes por clase (9/40)",
+            "n_hta": 9,
+            "sensibilidad": null,
+            "especificidad": 0.2,
+            "mae_ic": {
+              "est": 21.243345264359746,
+              "li": 17.256130282814635,
+              "ls": 25.408548746749478
+            }
+          }
+        },
+        "heterogeneidad": {
+          "60-100": {
+            "mae_estrato": 18.57714015623058,
+            "mae_resto": 19.122514711942067,
+            "dif_vs_resto": -0.5453745557114864,
+            "dif_ic": [
+              -3.3977804268383376,
+              2.141763530084533
+            ],
+            "p": 0.704,
+            "p_holm": 0.704,
+            "peor_que_resto": false
+          },
+          "<60": {
+            "mae_estrato": 16.38775952592979,
+            "mae_resto": 18.92552429035946,
+            "dif_vs_resto": -2.5377647644296673,
+            "dif_ic": [
+              -5.3370964879150185,
+              0.41245552361420595
+            ],
+            "p": 0.08,
+            "p_holm": 0.24,
+            "peor_que_resto": false
+          },
+          ">=100": {
+            "mae_estrato": 21.243345264359746,
+            "mae_resto": 18.3485784420783,
+            "dif_vs_resto": 2.894766822281447,
+            "dif_ic": [
+              -1.0919371202257484,
+              7.243967427497329
+            ],
+            "p": 0.18,
+            "p_holm": 0.36,
+            "peor_que_resto": false
+          }
+        }
+      },
+      "ppg_completo": {
+        "estratos": {
+          "<1": {
+            "n_pacientes": 34,
+            "n_ventanas": 666,
+            "estado": "ok",
+            "mae": 20.895234569284447,
+            "sesgo": -4.619829159595995,
+            "de_error": 21.412976810513562,
+            "pct_10": 0.3235294117647059,
+            "cobertura": 0.8650821944939592,
+            "auc_hta_140": 0.44322344322344326,
+            "n_hta": 13,
+            "sensibilidad": 1.0,
+            "especificidad": 0.14285714285714285,
+            "mae_ic": {
+              "est": 20.895234569284447,
+              "li": 17.220008071182985,
+              "ls": 24.724124528917386
+            },
+            "sensibilidad_ic": {
+              "est": 1.0,
+              "li": 1.0,
+              "ls": 1.0
+            }
+          },
+          "=1": {
+            "n_pacientes": 383,
+            "n_ventanas": 7883,
+            "estado": "ok",
+            "mae": 18.43714514727846,
+            "sesgo": 0.7152804664119131,
+            "de_error": 19.619611529939032,
+            "pct_10": 0.391644908616188,
+            "cobertura": 0.9055879301115629,
+            "auc_hta_140": 0.6026194144838213,
+            "n_hta": 88,
+            "sensibilidad": 0.8863636363636364,
+            "especificidad": 0.18983050847457628,
+            "mae_ic": {
+              "est": 18.43714514727846,
+              "li": 17.391367586368904,
+              "ls": 19.392915099869988
+            },
+            "sensibilidad_ic": {
+              "est": 0.8863636363636364,
+              "li": 0.8210319337670018,
+              "ls": 0.9459532112757919
+            }
+          }
+        },
+        "heterogeneidad": {
+          "<1": {
+            "mae_estrato": 20.895234569284447,
+            "mae_resto": 18.43714514727846,
+            "dif_vs_resto": 2.458089422005987,
+            "dif_ic": [
+              -1.4543729751677734,
+              6.457896488361837
+            ],
+            "p": 0.22,
+            "p_holm": 0.44,
+            "peor_que_resto": false
+          },
+          "=1": {
+            "mae_estrato": 18.43714514727846,
+            "mae_resto": 20.895234569284447,
+            "dif_vs_resto": -2.458089422005987,
+            "dif_ic": [
+              -6.712857548239446,
+              1.1177899983808828
+            ],
+            "p": 0.22,
+            "p_holm": 0.44,
+            "peor_que_resto": false
+          }
+        }
+      },
+      "fuente×sexo": {
+        "estratos": {
+          "MIMIC (UCI) | F": {
+            "n_pacientes": 84,
+            "n_ventanas": 1818,
+            "estado": "ok",
+            "mae": 17.674715333122105,
+            "sesgo": 1.017653382039636,
+            "de_error": 19.690353794801513,
+            "pct_10": 0.4523809523809524,
+            "cobertura": 0.9062597685275768,
+            "auc_hta_140": 0.6558704453441295,
+            "n_hta": 19,
+            "sensibilidad": 0.8947368421052632,
+            "especificidad": 0.2,
+            "mae_ic": {
+              "est": 17.674715333122105,
+              "li": 15.41985934175413,
+              "ls": 20.070382638699535
+            },
+            "sensibilidad_ic": {
+              "est": 0.8947368421052632,
+              "li": 0.75,
+              "ls": 1.0
+            }
+          },
+          "MIMIC (UCI) | M": {
+            "n_pacientes": 121,
+            "n_ventanas": 2446,
+            "estado": "ok",
+            "mae": 19.54113711878184,
+            "sesgo": -0.7657620171348867,
+            "de_error": 22.40985432601247,
+            "pct_10": 0.38016528925619836,
+            "cobertura": 0.8796212493101166,
+            "auc_hta_140": 0.5764119601328904,
+            "n_hta": 35,
+            "sensibilidad": 0.8857142857142857,
+            "especificidad": 0.1744186046511628,
+            "mae_ic": {
+              "est": 19.54113711878184,
+              "li": 17.313710489131417,
+              "ls": 21.881909469429
+            },
+            "sensibilidad_ic": {
+              "est": 0.8857142857142857,
+              "li": 0.7741244239631336,
+              "ls": 0.9736842105263158
+            }
+          },
+          "VitalDB (quirófano) | F": {
+            "n_pacientes": 101,
+            "n_ventanas": 2010,
+            "estado": "ok",
+            "mae": 19.656398918814947,
+            "sesgo": -0.6370735879035061,
+            "de_error": 20.087217714701783,
+            "pct_10": 0.3564356435643564,
+            "cobertura": 0.8960296899255143,
+            "auc_hta_140": 0.5333333333333333,
+            "n_hta": 26,
+            "sensibilidad": 0.8846153846153846,
+            "especificidad": 0.21333333333333335,
+            "mae_ic": {
+              "est": 19.656398918814947,
+              "li": 17.740177603468577,
+              "ls": 21.53392212583029
+            },
+            "sensibilidad_ic": {
+              "est": 0.8846153846153846,
+              "li": 0.7407004830917874,
+              "ls": 1.0
+            }
+          },
+          "VitalDB (quirófano) | M": {
+            "n_pacientes": 111,
+            "n_ventanas": 2275,
+            "estado": "ok",
+            "mae": 17.45418555502841,
+            "sesgo": 1.6972700862139167,
+            "de_error": 16.45465112185836,
+            "pct_10": 0.36936936936936937,
+            "cobertura": 0.9296755084703215,
+            "auc_hta_140": 0.6380952380952382,
+            "n_hta": 21,
+            "sensibilidad": 0.9523809523809523,
+            "especificidad": 0.16666666666666666,
+            "mae_ic": {
+              "est": 17.45418555502841,
+              "li": 16.098718097913356,
+              "ls": 18.907411666713593
+            },
+            "sensibilidad_ic": {
+              "est": 0.9523809523809523,
+              "li": 0.8418947368421053,
+              "ls": 1.0
+            }
+          }
+        },
+        "heterogeneidad": {
+          "MIMIC (UCI) | F": {
+            "mae_estrato": 17.674715333122105,
+            "mae_resto": 18.88044588222542,
+            "dif_vs_resto": -1.2057305491033148,
+            "dif_ic": [
+              -3.7010145215264987,
+              1.3136351604188055
+            ],
+            "p": 0.4,
+            "p_holm": 0.8340000000000001,
+            "peor_que_resto": false
+          },
+          "MIMIC (UCI) | M": {
+            "mae_estrato": 19.54113711878184,
+            "mae_resto": 18.268199241184863,
+            "dif_vs_resto": 1.272937877596977,
+            "dif_ic": [
+              -1.1431941045796048,
+              3.8231274320291835
+            ],
+            "p": 0.348,
+            "p_holm": 0.8340000000000001,
+            "peor_que_resto": false
+          },
+          "VitalDB (quirófano) | F": {
+            "mae_estrato": 19.656398918814947,
+            "mae_resto": 18.311924923933585,
+            "dif_vs_resto": 1.344473994881362,
+            "dif_ic": [
+              -0.8395496438702431,
+              3.5333047456030218
+            ],
+            "p": 0.278,
+            "p_holm": 0.8340000000000001,
+            "peor_que_resto": false
+          },
+          "VitalDB (quirófano) | M": {
+            "mae_estrato": 17.45418555502841,
+            "mae_resto": 19.066829967827353,
+            "dif_vs_resto": -1.612644412798943,
+            "dif_ic": [
+              -3.635435670797936,
+              0.19113506261023402
+            ],
+            "p": 0.074,
+            "p_holm": 0.296,
+            "peor_que_resto": false
+          }
+        }
+      },
+      "fuente×edad": {
+        "estratos": {
+          "MIMIC (UCI) | 40-60": {
+            "n_pacientes": 66,
+            "n_ventanas": 1351,
+            "estado": "ok",
+            "mae": 17.499474088250153,
+            "sesgo": -2.3619607824082673,
+            "de_error": 18.889141931960094,
+            "pct_10": 0.42424242424242425,
+            "cobertura": 0.9110410405167438,
+            "auc_hta_140": 0.5464725643896976,
+            "n_hta": 19,
+            "sensibilidad": 1.0,
+            "especificidad": 0.10638297872340426,
+            "mae_ic": {
+              "est": 17.499474088250153,
+              "li": 15.155983164497385,
+              "ls": 20.00976731621551
+            },
+            "sensibilidad_ic": {
+              "est": 1.0,
+              "li": 1.0,
+              "ls": 1.0
+            }
+          },
+          "MIMIC (UCI) | 60-75": {
+            "n_pacientes": 66,
+            "n_ventanas": 1267,
+            "estado": "ok",
+            "mae": 19.033509460381126,
+            "sesgo": -0.025773763739518032,
+            "de_error": 21.361255144205494,
+            "pct_10": 0.3787878787878788,
+            "cobertura": 0.9034061730752908,
+            "auc_hta_140": 0.59875,
+            "n_hta": 16,
+            "sensibilidad": 0.6875,
+            "especificidad": 0.22,
+            "mae_ic": {
+              "est": 19.033509460381126,
+              "li": 16.603013347209743,
+              "ls": 21.811031056677173
+            },
+            "sensibilidad_ic": {
+              "est": 0.6875,
+              "li": 0.43993055555555555,
+              "ls": 0.9
+            }
+          },
+          "MIMIC (UCI) | <40": {
+            "n_pacientes": 21,
+            "n_ventanas": 507,
+            "estado": "ok",
+            "mae": 17.666097948044676,
+            "sesgo": 6.379201434968762,
+            "de_error": 20.967495504518574,
+            "pct_10": 0.47619047619047616,
+            "cobertura": 0.8742616409686628,
+            "auc_hta_140": null,
+            "auc_motivo": "menos de 10 pacientes por clase (3/18)",
+            "n_hta": 3,
+            "sensibilidad": null,
+            "especificidad": 0.3333333333333333,
+            "mae_ic": {
+              "est": 17.666097948044676,
+              "li": 12.403797419283356,
+              "ls": 23.020418618819196
+            }
+          },
+          "MIMIC (UCI) | >=75": {
+            "n_pacientes": 52,
+            "n_ventanas": 1139,
+            "estado": "ok",
+            "mae": 20.51901361992801,
+            "sesgo": 0.31640249864265285,
+            "de_error": 24.14402361674762,
+            "pct_10": 0.40384615384615385,
+            "cobertura": 0.8547496377966225,
+            "auc_hta_140": 0.6163194444444444,
+            "n_hta": 16,
+            "sensibilidad": 1.0,
+            "especificidad": 0.16666666666666666,
+            "mae_ic": {
+              "est": 20.51901361992801,
+              "li": 17.04240772255032,
+              "ls": 24.468018199698072
+            },
+            "sensibilidad_ic": {
+              "est": 1.0,
+              "li": 1.0,
+              "ls": 1.0
+            }
+          },
+          "VitalDB (quirófano) | 40-60": {
+            "n_pacientes": 76,
+            "n_ventanas": 1521,
+            "estado": "ok",
+            "mae": 18.442243731002254,
+            "sesgo": 1.231800327494666,
+            "de_error": 17.932081485622145,
+            "pct_10": 0.32894736842105265,
+            "cobertura": 0.9266569200779727,
+            "auc_hta_140": 0.5748847926267281,
+            "n_hta": 14,
+            "sensibilidad": 0.9285714285714286,
+            "especificidad": 0.12903225806451613,
+            "mae_ic": {
+              "est": 18.442243731002254,
+              "li": 16.596893591918487,
+              "ls": 20.366137667819526
+            },
+            "sensibilidad_ic": {
+              "est": 0.9285714285714286,
+              "li": 0.7692307692307693,
+              "ls": 1.0
+            }
+          },
+          "VitalDB (quirófano) | 60-75": {
+            "n_pacientes": 80,
+            "n_ventanas": 1598,
+            "estado": "ok",
+            "mae": 18.54850220820439,
+            "sesgo": 0.8415633087422915,
+            "de_error": 18.330549757201535,
+            "pct_10": 0.3875,
+            "cobertura": 0.9034309216717684,
+            "auc_hta_140": 0.5161290322580645,
+            "n_hta": 18,
+            "sensibilidad": 0.9444444444444444,
+            "especificidad": 0.20967741935483872,
+            "mae_ic": {
+              "est": 18.54850220820439,
+              "li": 16.6011361093256,
+              "ls": 20.65180710568499
+            },
+            "sensibilidad_ic": {
+              "est": 0.9444444444444444,
+              "li": 0.8125,
+              "ls": 1.0
+            }
+          },
+          "VitalDB (quirófano) | <40": {
+            "n_pacientes": 25,
+            "n_ventanas": 539,
+            "estado": "ok",
+            "mae": 16.939239806346805,
+            "sesgo": 0.986738326244286,
+            "de_error": 18.129573091667087,
+            "pct_10": 0.44,
+            "cobertura": 0.9302597402597402,
+            "auc_hta_140": null,
+            "auc_motivo": "menos de 10 pacientes por clase (3/22)",
+            "n_hta": 3,
+            "sensibilidad": null,
+            "especificidad": 0.36363636363636365,
+            "mae_ic": {
+              "est": 16.939239806346805,
+              "li": 13.319245421594761,
+              "ls": 20.6039808028737
+            }
+          },
+          "VitalDB (quirófano) | >=75": {
+            "n_pacientes": 31,
+            "n_ventanas": 627,
+            "estado": "ok",
+            "mae": 19.79803845281517,
+            "sesgo": -1.9857355017288518,
+            "de_error": 19.684938662869932,
+            "pct_10": 0.3225806451612903,
+            "cobertura": 0.8947124824684431,
+            "auc_hta_140": 0.5877192982456141,
+            "n_hta": 12,
+            "sensibilidad": 1.0,
+            "especificidad": 0.10526315789473684,
+            "mae_ic": {
+              "est": 19.79803845281517,
+              "li": 16.88824114572587,
+              "ls": 22.976245455789368
+            },
+            "sensibilidad_ic": {
+              "est": 1.0,
+              "li": 1.0,
+              "ls": 1.0
+            }
+          }
+        },
+        "heterogeneidad": {
+          "MIMIC (UCI) | 40-60": {
+            "mae_estrato": 17.499474088250153,
+            "mae_resto": 18.851564891563566,
+            "dif_vs_resto": -1.3520908033134127,
+            "dif_ic": [
+              -3.938612524937401,
+              1.532710148462392
+            ],
+            "p": 0.31,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          "MIMIC (UCI) | 60-75": {
+            "mae_estrato": 19.033509460381126,
+            "mae_resto": 18.5631137959492,
+            "dif_vs_resto": 0.47039566443192626,
+            "dif_ic": [
+              -2.317318038627134,
+              3.292931407694189
+            ],
+            "p": 0.766,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          "MIMIC (UCI) | <40": {
+            "mae_estrato": 17.666097948044676,
+            "mae_resto": 18.68908209559188,
+            "dif_vs_resto": -1.0229841475472021,
+            "dif_ic": [
+              -6.527025444427075,
+              4.511633376314595
+            ],
+            "p": 0.684,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          "MIMIC (UCI) | >=75": {
+            "mae_estrato": 20.51901361992801,
+            "mae_resto": 18.369522900074152,
+            "dif_vs_resto": 2.1494907198538584,
+            "dif_ic": [
+              -1.673226712779564,
+              6.2737653191344425
+            ],
+            "p": 0.302,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          "VitalDB (quirófano) | 40-60": {
+            "mae_estrato": 18.442243731002254,
+            "mae_resto": 18.681096900900737,
+            "dif_vs_resto": -0.23885316989848349,
+            "dif_ic": [
+              -2.59389593013326,
+              2.0973662752446938
+            ],
+            "p": 0.766,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          "VitalDB (quirófano) | 60-75": {
+            "mae_estrato": 18.54850220820439,
+            "mae_resto": 18.658707389041457,
+            "dif_vs_resto": -0.11020518083706676,
+            "dif_ic": [
+              -2.4120217193844815,
+              2.203039910665184
+            ],
+            "p": 0.904,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          "VitalDB (quirófano) | <40": {
+            "mae_estrato": 16.939239806346805,
+            "mae_resto": 18.745876458175132,
+            "dif_vs_resto": -1.8066366518283274,
+            "dif_ic": [
+              -5.572861119525754,
+              1.8897942776208914
+            ],
+            "p": 0.364,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          },
+          "VitalDB (quirófano) | >=75": {
+            "mae_estrato": 19.79803845281517,
+            "mae_resto": 18.544366255766974,
+            "dif_vs_resto": 1.2536721970481963,
+            "dif_ic": [
+              -1.7753360323117962,
+              4.802437494233598
+            ],
+            "p": 0.456,
+            "p_holm": 1.0,
+            "peor_que_resto": false
+          }
+        }
+      },
+      "calidad_senal": "pendiente: sin sqi_composite suficiente en dev"
+    },
+    "test": "pendiente: corra --fase 3 --pasos cierre"
+  },
+  "estratos_problema": [
+    {
+      "conjunto": "dev",
+      "variable": "estrato_pas",
+      "estrato": ">=140",
+      "mae": 25.689531026234953,
+      "dif_vs_resto": 9.305917313850166,
+      "p_holm": 0.0
+    },
+    {
+      "conjunto": "dev",
+      "variable": "estado_hta",
+      "estrato": "HTA",
+      "mae": 25.689531026234953,
+      "dif_vs_resto": 9.305917313850166,
+      "p_holm": 0.0
+    }
+  ],
+  "consistencia_dev_test": [],
+  "figuras": [
+    "forest_mae_dev.png"
+  ]
+}

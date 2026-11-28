@@ -1,0 +1,195 @@
+{
+  "k_ventanas_calibracion": 3,
+  "error_por_distancia": [
+    {
+      "distancia": 1,
+      "n_ventanas": 73,
+      "mae_ridge": 9.802642977913266,
+      "mae_dummy": 10.705566350649416
+    },
+    {
+      "distancia": 2,
+      "n_ventanas": 73,
+      "mae_ridge": 11.189860515498992,
+      "mae_dummy": 11.399164344913972
+    },
+    {
+      "distancia": 3,
+      "n_ventanas": 73,
+      "mae_ridge": 12.587408655488352,
+      "mae_dummy": 13.167117159310074
+    },
+    {
+      "distancia": 4,
+      "n_ventanas": 73,
+      "mae_ridge": 12.740925816742807,
+      "mae_dummy": 14.012378755668184
+    },
+    {
+      "distancia": 5,
+      "n_ventanas": 73,
+      "mae_ridge": 11.695781917774418,
+      "mae_dummy": 14.045916279161153
+    },
+    {
+      "distancia": 6,
+      "n_ventanas": 73,
+      "mae_ridge": 13.256718705111156,
+      "mae_dummy": 14.578844589024238
+    },
+    {
+      "distancia": 7,
+      "n_ventanas": 73,
+      "mae_ridge": 13.56703972882198,
+      "mae_dummy": 14.495677184157941
+    },
+    {
+      "distancia": 8,
+      "n_ventanas": 73,
+      "mae_ridge": 12.462248701969013,
+      "mae_dummy": 14.671681426260863
+    },
+    {
+      "distancia": 9,
+      "n_ventanas": 73,
+      "mae_ridge": 12.87963633316061,
+      "mae_dummy": 13.213571212501789
+    },
+    {
+      "distancia": 10,
+      "n_ventanas": 73,
+      "mae_ridge": 15.001189175275737,
+      "mae_dummy": 15.00639785680761
+    },
+    {
+      "distancia": 11,
+      "n_ventanas": 73,
+      "mae_ridge": 15.762822086857092,
+      "mae_dummy": 16.422376987665288
+    },
+    {
+      "distancia": 12,
+      "n_ventanas": 73,
+      "mae_ridge": 15.182415035595477,
+      "mae_dummy": 15.581525838901591
+    },
+    {
+      "distancia": 13,
+      "n_ventanas": 73,
+      "mae_ridge": 13.244141639618753,
+      "mae_dummy": 15.043955974018738
+    },
+    {
+      "distancia": 14,
+      "n_ventanas": 73,
+      "mae_ridge": 14.965377805528082,
+      "mae_dummy": 16.88101326125878
+    },
+    {
+      "distancia": 15,
+      "n_ventanas": 73,
+      "mae_ridge": 12.97334542768071,
+      "mae_dummy": 15.153346888223275
+    },
+    {
+      "distancia": 16,
+      "n_ventanas": 73,
+      "mae_ridge": 15.406743230376266,
+      "mae_dummy": 16.426684161026568
+    },
+    {
+      "distancia": 17,
+      "n_ventanas": 73,
+      "mae_ridge": 16.46019244268035,
+      "mae_dummy": 16.79831475883288
+    },
+    {
+      "distancia": 18,
+      "n_ventanas": 12,
+      "mae_ridge": 23.72042828931545,
+      "mae_dummy": 18.51089288460912
+    },
+    {
+      "distancia": 19,
+      "n_ventanas": 9,
+      "mae_ridge": 22.260881518872914,
+      "mae_dummy": 17.245873023901886
+    },
+    {
+      "distancia": 20,
+      "n_ventanas": 4,
+      "mae_ridge": 19.55927554526781,
+      "mae_dummy": 15.38579861589945
+    },
+    {
+      "distancia": 21,
+      "n_ventanas": 3,
+      "mae_ridge": 23.390287516038327,
+      "mae_dummy": 21.422465315861263
+    },
+    {
+      "distancia": 22,
+      "n_ventanas": 2,
+      "mae_ridge": 19.34141415358785,
+      "mae_dummy": 22.38008414286206
+    },
+    {
+      "distancia": 23,
+      "n_ventanas": 2,
+      "mae_ridge": 9.711363561588207,
+      "mae_dummy": 8.323403779145472
+    },
+    {
+      "distancia": 24,
+      "n_ventanas": 2,
+      "mae_ridge": 12.174518397787985,
+      "mae_dummy": 16.119502883011798
+    },
+    {
+      "distancia": 25,
+      "n_ventanas": 1,
+      "mae_ridge": 5.906254677320007,
+      "mae_dummy": 9.48979430450197
+    },
+    {
+      "distancia": 26,
+      "n_ventanas": 1,
+      "mae_ridge": 9.938039845489143,
+      "mae_dummy": 8.508197034380402
+    },
+    {
+      "distancia": 27,
+      "n_ventanas": 1,
+      "mae_ridge": 8.674382325587473,
+      "mae_dummy": 3.700501592597192
+    },
+    {
+      "distancia": 28,
+      "n_ventanas": 1,
+      "mae_ridge": 12.354984428197298,
+      "mae_dummy": 13.792274293080837
+    },
+    {
+      "distancia": 29,
+      "n_ventanas": 1,
+      "mae_ridge": 19.06456871304978,
+      "mae_dummy": 19.11772155167148
+    }
+  ],
+  "n_pacientes_evaluados": 73,
+  "n_ventanas_evaluadas": 1280,
+  "variacion_intra_paciente_sd_mmhg": 19.84203071482337,
+  "modelos": {
+    "dummy_calibrado": {
+      "mae_pas": 14.630051987265464,
+      "rmse_pas": 21.4457694564352,
+      "mae_delta": 14.630051987265464
+    },
+    "ridge_calibrado": {
+      "mae_pas": 13.673299722188432,
+      "rmse_pas": 18.779255840323774,
+      "mae_delta": 13.673299722188432,
+      "mejora_vs_dummy_pct": 6.539636809970495
+    }
+  }
+}

@@ -214,6 +214,27 @@ El espectrograma (STFT, ventana de Hann de 192 ms, salto de 16 ms, `nfft = 256`)
 
 El vector completo tiene **65 características** con el orden fijado por `extract_features.feature_names()`. Los tiempos de cómputo por etapa se reportan en `FeatureResult.latency_ms` (RNF2).
 
+### 8.6 Estadísticos básicos de ECG y PPG y tiempo de llegada del pulso (clase 5)
+
+Calculados por `src/features/signal_features.py` sobre el ECG filtrado (cadena causal) y el PPG (`PPG_Raw` de PulseDB con pasa-banda Butterworth causal de orden 2, 0.5-8 Hz). Se descarta el primer segundo de la ventana (transitorio del filtro causal). Se calculan en toda ventana finita, aceptada o no; la ABT conserva solo las aceptadas. La presión arterial invasiva (ABP) no se usa nunca como entrada porque es la fuente de la etiqueta.
+
+| Campo (`<s>` = `ecg` o `ppg`) | Tipo | Unidad | Dominio y regla |
+|---|---|---|---|
+| `feat_<s>_rms` | real | mV (ECG); unidades del monitor (PPG) | >= 0. Raíz del valor cuadrático medio de la señal centrada. La amplitud del PPG no es comparable entre monitores (riesgo V-11) |
+| `feat_<s>_freq_media_hz`, `feat_<s>_freq_mediana_hz` | real | Hz | Centroide y mediana del espectro de Welch (segmentos de 4 s) en 0.5-40 Hz (ECG) o 0.5-8 Hz (PPG) |
+| `feat_<s>_n_picos`, `feat_<s>_picos_lpm` | real | -, lpm | Ondas R (Pan-Tompkins) o picos sistólicos del PPG (distancia >= 0.33 s, prominencia >= 30 % del rango P5-P95) |
+| `feat_<s>_amp_picos_media`, `feat_<s>_amp_picos_sd` | real | como `rms` | Amplitud de la señal filtrada en los picos |
+| `feat_<s>_intervalo_picos_media_ms`, `feat_<s>_intervalo_picos_sd_ms` | real | ms | Intervalo entre picos consecutivos |
+| `feat_<s>_cruces_cero`, `feat_<s>_cruces_cero_por_s` | real | -, 1/s | Cambios de signo de la señal centrada |
+| `feat_<s>_curtosis`, `feat_<s>_asimetria` | real | - | Curtosis de Pearson (3 = gaussiana) y asimetría |
+| `feat_pat_pico_media_ms`, `feat_pat_pico_sd_ms` | real | ms | Tiempo de llegada del pulso: de la onda R al primer pico del PPG en [R + 100 ms, R + 600 ms] |
+| `feat_pat_pendiente_media_ms`, `feat_pat_pendiente_sd_ms` | real | ms | De la onda R al punto de máxima pendiente de subida del PPG |
+| `feat_pat_n_latidos` | real | - | Latidos con pulso pareado en la ventana |
+| `feat_demo_edad` | real | años | Edad del paciente (PulseDB `Subj_Age`). Añadida en la ABT v1.3.0 |
+| `feat_demo_sexo_m` | real | - | 1 = masculino, 0 = femenino (PulseDB `Gender`). Añadida en la ABT v1.3.0 |
+
+Columnas de control añadidas a `ventanas*.csv`: `ppg_disponible` (1 si el PPG de la ventana es finito y completo) y `ppg_f1_vs_pulsedb` (concordancia F1 de los picos del PPG detectados frente a `PPG_SPeaks` de PulseDB, tolerancia 50 ms). Las columnas de PPG y PAT quedan vacías cuando el PPG falta. Con esta clase el vector pasa de 65 a **96 características** (65 + 26 estadísticos de ECG y PPG + 5 de PAT), en el orden `feature_names()` + `signal_features.nombres_senal()`.
+
 ---
 
 ## 9. Covariables codificadas para el modelado
@@ -358,7 +379,7 @@ El protocolo se elabora tomando como referencia el método Safe Harbor de HIPAA 
 
 **Consecuencia para la puerta G4.** Varios campos obligatorios del esquema 1.1.0 (impedancia, modelo de sensor, resolución del ADC, incertidumbre del comparador, norma de validación, protocolo de sincronización, incertidumbre temporal y deriva de reloj) no se pueden poblar con datos reales de PulseDB sin inventar valores, y el equipo decidió no hacerlo. La conformidad del 100 % con el esquema queda por ello **pendiente**: se propone (Rocha, Hidalgo) un perfil de fuente pública en una versión MENOR posterior, con esos campos opcionales y un marcador explícito de origen, para no debilitar el esquema de las adquisiciones propias. En la versión 1.1.0 se añadieron las categorías `not_available` (IMC y postura) y se aceptó `unknown` en la codificación de la medicación.
 
-**Privacidad.** Los nombres originales de PulseDB (`p000160_0`) y las marcas temporales de caso no se exportan al catálogo analítico; se guardan en `data/metadata/tabla_correspondencia_RESTRINGIDA.csv` con permisos restringidos, conforme a la sección 12. **Licencias:** ODbL (MIMIC) y CC BY-NC-SA 4.0 (VitalDB); el uso comercial requiere revisión legal (riesgo V-19).
+**Privacidad.** Los nombres originales de PulseDB (con formato `p0XXXXX_N`) y las marcas temporales de caso no se exportan al catálogo analítico; se guardan en `data/metadata/tabla_correspondencia_RESTRINGIDA.csv` con permisos restringidos, conforme a la sección 12. **Licencias:** ODbL (MIMIC) y CC BY-NC-SA 4.0 (VitalDB); el uso comercial requiere revisión legal (riesgo V-19).
 
 ---
 

@@ -1,0 +1,826 @@
+{
+  "ventanas_emparejadas": 218,
+  "sujetos": 36,
+  "grupos_descartados": [
+    {
+      "sujeto": "SUBJ-01405",
+      "clase": "rechazadas",
+      "motivo": "el pSQI recalculado no coincide con el CSV"
+    }
+  ],
+  "reproduccion_compuerta_anterior": 1.0,
+  "reproduccion_umbrales": [
+    {
+      "psqi_min": 0.5,
+      "bsqi_min": 0.7,
+      "ksqi_min": 4.0,
+      "coincidencia": 1.0
+    },
+    {
+      "psqi_min": 0.5,
+      "bsqi_min": 0.7,
+      "ksqi_min": 5.0,
+      "coincidencia": 1.0
+    },
+    {
+      "psqi_min": 0.5,
+      "bsqi_min": 0.85,
+      "ksqi_min": 4.0,
+      "coincidencia": 1.0
+    },
+    {
+      "psqi_min": 0.5,
+      "bsqi_min": 0.85,
+      "ksqi_min": 5.0,
+      "coincidencia": 1.0
+    },
+    {
+      "psqi_min": 0.45,
+      "bsqi_min": 0.85,
+      "ksqi_min": 4.0,
+      "coincidencia": 0.8303
+    }
+  ],
+  "criterios": {
+    "rechazo_global_max": 0.25,
+    "cociente_estratos_pas_max": 1.25,
+    "diferencia_estratos_pas_max": 0.1,
+    "regla": "global <= 25 % y (cociente PAS <= 1.25 o diferencia <= 10 pp)",
+    "n_min_ventanas_por_estrato": 10,
+    "n_min_sujetos_por_estrato": 3
+  },
+  "anterior": {
+    "configuracion": "decision_guardada",
+    "psqi": {
+      "columna": "csv",
+      "umbral": null
+    },
+    "rechazo_global": 0.4533,
+    "rechazo_global_sin_ponderar": 0.5046,
+    "por_estrato_pas": {
+      "<100": {
+        "n_ventanas": 43,
+        "n_sujetos": 15,
+        "rechazo": 0.3792,
+        "rechazo_por_paciente": 0.511424485237239,
+        "entra_al_cociente": true
+      },
+      "100-139": {
+        "n_ventanas": 140,
+        "n_sujetos": 32,
+        "rechazo": 0.45,
+        "rechazo_por_paciente": 0.48851196153721166,
+        "entra_al_cociente": true
+      },
+      "140-159": {
+        "n_ventanas": 24,
+        "n_sujetos": 12,
+        "rechazo": 0.3983,
+        "rechazo_por_paciente": 0.5111111111111111,
+        "entra_al_cociente": true
+      },
+      ">=160": {
+        "n_ventanas": 11,
+        "n_sujetos": 4,
+        "rechazo": 0.8025,
+        "rechazo_por_paciente": 0.45783132530120485,
+        "entra_al_cociente": true
+      }
+    },
+    "por_edad": {
+      "<65": {
+        "n_ventanas": 159,
+        "n_sujetos": 25,
+        "rechazo": 0.3229,
+        "rechazo_por_paciente": 0.35210256410256413,
+        "entra_al_cociente": true
+      },
+      ">=65": {
+        "n_ventanas": 59,
+        "n_sujetos": 11,
+        "rechazo": 0.7594,
+        "rechazo_por_paciente": 0.7227272727272727,
+        "entra_al_cociente": true
+      }
+    },
+    "cociente_estratos_pas": 2.117,
+    "diferencia_estratos_pas_pp": 42.3,
+    "cociente_edad": 2.352,
+    "diferencia_edad_pp": 43.7,
+    "rechazos_por_criterio": {
+      "bSQI": 15,
+      "kSQI": 11,
+      "pSQI": 108
+    },
+    "cumple": false,
+    "detalle_criterios": {
+      "rechazo_global_<=_25pct": false,
+      "cociente_pas_<=_1.25": false,
+      "diferencia_pas_<=_10pp": false
+    }
+  },
+  "nueva": {
+    "configuracion": "nueva_umbral_0.50",
+    "psqi": {
+      "columna": "psqi_nuevo",
+      "umbral": 0.5
+    },
+    "rechazo_global": 0.0578,
+    "rechazo_global_sin_ponderar": 0.0688,
+    "por_estrato_pas": {
+      "<100": {
+        "n_ventanas": 43,
+        "n_sujetos": 15,
+        "rechazo": 0.0058,
+        "rechazo_por_paciente": 0.06666666666666667,
+        "entra_al_cociente": true
+      },
+      "100-139": {
+        "n_ventanas": 140,
+        "n_sujetos": 32,
+        "rechazo": 0.0227,
+        "rechazo_por_paciente": 0.03545673076923077,
+        "entra_al_cociente": true
+      },
+      "140-159": {
+        "n_ventanas": 24,
+        "n_sujetos": 12,
+        "rechazo": 0.0897,
+        "rechazo_por_paciente": 0.25,
+        "entra_al_cociente": true
+      },
+      ">=160": {
+        "n_ventanas": 11,
+        "n_sujetos": 4,
+        "rechazo": 0.5096,
+        "rechazo_por_paciente": 0.25,
+        "entra_al_cociente": true
+      }
+    },
+    "por_edad": {
+      "<65": {
+        "n_ventanas": 159,
+        "n_sujetos": 25,
+        "rechazo": 0.0136,
+        "rechazo_por_paciente": 0.060551282051282046,
+        "entra_al_cociente": true
+      },
+      ">=65": {
+        "n_ventanas": 59,
+        "n_sujetos": 11,
+        "rechazo": 0.1616,
+        "rechazo_por_paciente": 0.13636363636363635,
+        "entra_al_cociente": true
+      }
+    },
+    "cociente_estratos_pas": 88.025,
+    "diferencia_estratos_pas_pp": 50.4,
+    "cociente_edad": 11.898,
+    "diferencia_edad_pp": 14.8,
+    "rechazos_por_criterio": {
+      "bSQI": 10,
+      "kSQI": 2,
+      "pSQI": 4
+    },
+    "cumple": false,
+    "detalle_criterios": {
+      "rechazo_global_<=_25pct": true,
+      "cociente_pas_<=_1.25": false,
+      "diferencia_pas_<=_10pp": false
+    }
+  },
+  "barrido_psqi": [
+    {
+      "configuracion": "nueva_umbral_0.30",
+      "psqi": {
+        "columna": "psqi_nuevo",
+        "umbral": 0.3
+      },
+      "rechazo_global": 0.0337,
+      "rechazo_global_sin_ponderar": 0.055,
+      "por_estrato_pas": {
+        "<100": {
+          "n_ventanas": 43,
+          "n_sujetos": 15,
+          "rechazo": 0.0058,
+          "rechazo_por_paciente": 0.06666666666666667,
+          "entra_al_cociente": true
+        },
+        "100-139": {
+          "n_ventanas": 140,
+          "n_sujetos": 32,
+          "rechazo": 0.0227,
+          "rechazo_por_paciente": 0.03545673076923077,
+          "entra_al_cociente": true
+        },
+        "140-159": {
+          "n_ventanas": 24,
+          "n_sujetos": 12,
+          "rechazo": 0.0897,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        },
+        ">=160": {
+          "n_ventanas": 11,
+          "n_sujetos": 4,
+          "rechazo": 0.1274,
+          "rechazo_por_paciente": 0.0625,
+          "entra_al_cociente": true
+        }
+      },
+      "por_edad": {
+        "<65": {
+          "n_ventanas": 159,
+          "n_sujetos": 25,
+          "rechazo": 0.0136,
+          "rechazo_por_paciente": 0.060551282051282046,
+          "entra_al_cociente": true
+        },
+        ">=65": {
+          "n_ventanas": 59,
+          "n_sujetos": 11,
+          "rechazo": 0.0808,
+          "rechazo_por_paciente": 0.06818181818181818,
+          "entra_al_cociente": true
+        }
+      },
+      "cociente_estratos_pas": 22.006,
+      "diferencia_estratos_pas_pp": 12.2,
+      "cociente_edad": 5.949,
+      "diferencia_edad_pp": 6.7,
+      "rechazos_por_criterio": {
+        "bSQI": 10,
+        "kSQI": 2,
+        "pSQI": 0
+      },
+      "cumple": false,
+      "detalle_criterios": {
+        "rechazo_global_<=_25pct": true,
+        "cociente_pas_<=_1.25": false,
+        "diferencia_pas_<=_10pp": false
+      }
+    },
+    {
+      "configuracion": "nueva_umbral_0.35",
+      "psqi": {
+        "columna": "psqi_nuevo",
+        "umbral": 0.35
+      },
+      "rechazo_global": 0.0337,
+      "rechazo_global_sin_ponderar": 0.055,
+      "por_estrato_pas": {
+        "<100": {
+          "n_ventanas": 43,
+          "n_sujetos": 15,
+          "rechazo": 0.0058,
+          "rechazo_por_paciente": 0.06666666666666667,
+          "entra_al_cociente": true
+        },
+        "100-139": {
+          "n_ventanas": 140,
+          "n_sujetos": 32,
+          "rechazo": 0.0227,
+          "rechazo_por_paciente": 0.03545673076923077,
+          "entra_al_cociente": true
+        },
+        "140-159": {
+          "n_ventanas": 24,
+          "n_sujetos": 12,
+          "rechazo": 0.0897,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        },
+        ">=160": {
+          "n_ventanas": 11,
+          "n_sujetos": 4,
+          "rechazo": 0.1274,
+          "rechazo_por_paciente": 0.0625,
+          "entra_al_cociente": true
+        }
+      },
+      "por_edad": {
+        "<65": {
+          "n_ventanas": 159,
+          "n_sujetos": 25,
+          "rechazo": 0.0136,
+          "rechazo_por_paciente": 0.060551282051282046,
+          "entra_al_cociente": true
+        },
+        ">=65": {
+          "n_ventanas": 59,
+          "n_sujetos": 11,
+          "rechazo": 0.0808,
+          "rechazo_por_paciente": 0.06818181818181818,
+          "entra_al_cociente": true
+        }
+      },
+      "cociente_estratos_pas": 22.006,
+      "diferencia_estratos_pas_pp": 12.2,
+      "cociente_edad": 5.949,
+      "diferencia_edad_pp": 6.7,
+      "rechazos_por_criterio": {
+        "bSQI": 10,
+        "kSQI": 2,
+        "pSQI": 1
+      },
+      "cumple": false,
+      "detalle_criterios": {
+        "rechazo_global_<=_25pct": true,
+        "cociente_pas_<=_1.25": false,
+        "diferencia_pas_<=_10pp": false
+      }
+    },
+    {
+      "configuracion": "nueva_umbral_0.40",
+      "psqi": {
+        "columna": "psqi_nuevo",
+        "umbral": 0.4
+      },
+      "rechazo_global": 0.0417,
+      "rechazo_global_sin_ponderar": 0.0596,
+      "por_estrato_pas": {
+        "<100": {
+          "n_ventanas": 43,
+          "n_sujetos": 15,
+          "rechazo": 0.0058,
+          "rechazo_por_paciente": 0.06666666666666667,
+          "entra_al_cociente": true
+        },
+        "100-139": {
+          "n_ventanas": 140,
+          "n_sujetos": 32,
+          "rechazo": 0.0227,
+          "rechazo_por_paciente": 0.03545673076923077,
+          "entra_al_cociente": true
+        },
+        "140-159": {
+          "n_ventanas": 24,
+          "n_sujetos": 12,
+          "rechazo": 0.0897,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        },
+        ">=160": {
+          "n_ventanas": 11,
+          "n_sujetos": 4,
+          "rechazo": 0.2548,
+          "rechazo_por_paciente": 0.125,
+          "entra_al_cociente": true
+        }
+      },
+      "por_edad": {
+        "<65": {
+          "n_ventanas": 159,
+          "n_sujetos": 25,
+          "rechazo": 0.0136,
+          "rechazo_por_paciente": 0.060551282051282046,
+          "entra_al_cociente": true
+        },
+        ">=65": {
+          "n_ventanas": 59,
+          "n_sujetos": 11,
+          "rechazo": 0.1077,
+          "rechazo_por_paciente": 0.09090909090909091,
+          "entra_al_cociente": true
+        }
+      },
+      "cociente_estratos_pas": 44.013,
+      "diferencia_estratos_pas_pp": 24.9,
+      "cociente_edad": 7.932,
+      "diferencia_edad_pp": 9.4,
+      "rechazos_por_criterio": {
+        "bSQI": 10,
+        "kSQI": 2,
+        "pSQI": 2
+      },
+      "cumple": false,
+      "detalle_criterios": {
+        "rechazo_global_<=_25pct": true,
+        "cociente_pas_<=_1.25": false,
+        "diferencia_pas_<=_10pp": false
+      }
+    },
+    {
+      "configuracion": "nueva_umbral_0.45",
+      "psqi": {
+        "columna": "psqi_nuevo",
+        "umbral": 0.45
+      },
+      "rechazo_global": 0.0578,
+      "rechazo_global_sin_ponderar": 0.0688,
+      "por_estrato_pas": {
+        "<100": {
+          "n_ventanas": 43,
+          "n_sujetos": 15,
+          "rechazo": 0.0058,
+          "rechazo_por_paciente": 0.06666666666666667,
+          "entra_al_cociente": true
+        },
+        "100-139": {
+          "n_ventanas": 140,
+          "n_sujetos": 32,
+          "rechazo": 0.0227,
+          "rechazo_por_paciente": 0.03545673076923077,
+          "entra_al_cociente": true
+        },
+        "140-159": {
+          "n_ventanas": 24,
+          "n_sujetos": 12,
+          "rechazo": 0.0897,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        },
+        ">=160": {
+          "n_ventanas": 11,
+          "n_sujetos": 4,
+          "rechazo": 0.5096,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        }
+      },
+      "por_edad": {
+        "<65": {
+          "n_ventanas": 159,
+          "n_sujetos": 25,
+          "rechazo": 0.0136,
+          "rechazo_por_paciente": 0.060551282051282046,
+          "entra_al_cociente": true
+        },
+        ">=65": {
+          "n_ventanas": 59,
+          "n_sujetos": 11,
+          "rechazo": 0.1616,
+          "rechazo_por_paciente": 0.13636363636363635,
+          "entra_al_cociente": true
+        }
+      },
+      "cociente_estratos_pas": 88.025,
+      "diferencia_estratos_pas_pp": 50.4,
+      "cociente_edad": 11.898,
+      "diferencia_edad_pp": 14.8,
+      "rechazos_por_criterio": {
+        "bSQI": 10,
+        "kSQI": 2,
+        "pSQI": 4
+      },
+      "cumple": false,
+      "detalle_criterios": {
+        "rechazo_global_<=_25pct": true,
+        "cociente_pas_<=_1.25": false,
+        "diferencia_pas_<=_10pp": false
+      }
+    },
+    {
+      "configuracion": "nueva_umbral_0.50",
+      "psqi": {
+        "columna": "psqi_nuevo",
+        "umbral": 0.5
+      },
+      "rechazo_global": 0.0578,
+      "rechazo_global_sin_ponderar": 0.0688,
+      "por_estrato_pas": {
+        "<100": {
+          "n_ventanas": 43,
+          "n_sujetos": 15,
+          "rechazo": 0.0058,
+          "rechazo_por_paciente": 0.06666666666666667,
+          "entra_al_cociente": true
+        },
+        "100-139": {
+          "n_ventanas": 140,
+          "n_sujetos": 32,
+          "rechazo": 0.0227,
+          "rechazo_por_paciente": 0.03545673076923077,
+          "entra_al_cociente": true
+        },
+        "140-159": {
+          "n_ventanas": 24,
+          "n_sujetos": 12,
+          "rechazo": 0.0897,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        },
+        ">=160": {
+          "n_ventanas": 11,
+          "n_sujetos": 4,
+          "rechazo": 0.5096,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        }
+      },
+      "por_edad": {
+        "<65": {
+          "n_ventanas": 159,
+          "n_sujetos": 25,
+          "rechazo": 0.0136,
+          "rechazo_por_paciente": 0.060551282051282046,
+          "entra_al_cociente": true
+        },
+        ">=65": {
+          "n_ventanas": 59,
+          "n_sujetos": 11,
+          "rechazo": 0.1616,
+          "rechazo_por_paciente": 0.13636363636363635,
+          "entra_al_cociente": true
+        }
+      },
+      "cociente_estratos_pas": 88.025,
+      "diferencia_estratos_pas_pp": 50.4,
+      "cociente_edad": 11.898,
+      "diferencia_edad_pp": 14.8,
+      "rechazos_por_criterio": {
+        "bSQI": 10,
+        "kSQI": 2,
+        "pSQI": 4
+      },
+      "cumple": false,
+      "detalle_criterios": {
+        "rechazo_global_<=_25pct": true,
+        "cociente_pas_<=_1.25": false,
+        "diferencia_pas_<=_10pp": false
+      }
+    },
+    {
+      "configuracion": "nueva_umbral_0.55",
+      "psqi": {
+        "columna": "psqi_nuevo",
+        "umbral": 0.55
+      },
+      "rechazo_global": 0.0771,
+      "rechazo_global_sin_ponderar": 0.0826,
+      "por_estrato_pas": {
+        "<100": {
+          "n_ventanas": 43,
+          "n_sujetos": 15,
+          "rechazo": 0.0058,
+          "rechazo_por_paciente": 0.06666666666666667,
+          "entra_al_cociente": true
+        },
+        "100-139": {
+          "n_ventanas": 140,
+          "n_sujetos": 32,
+          "rechazo": 0.0529,
+          "rechazo_por_paciente": 0.055193572874493925,
+          "entra_al_cociente": true
+        },
+        "140-159": {
+          "n_ventanas": 24,
+          "n_sujetos": 12,
+          "rechazo": 0.0897,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        },
+        ">=160": {
+          "n_ventanas": 11,
+          "n_sujetos": 4,
+          "rechazo": 0.5096,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        }
+      },
+      "por_edad": {
+        "<65": {
+          "n_ventanas": 159,
+          "n_sujetos": 25,
+          "rechazo": 0.0136,
+          "rechazo_por_paciente": 0.060551282051282046,
+          "entra_al_cociente": true
+        },
+        ">=65": {
+          "n_ventanas": 59,
+          "n_sujetos": 11,
+          "rechazo": 0.2262,
+          "rechazo_por_paciente": 0.19090909090909092,
+          "entra_al_cociente": true
+        }
+      },
+      "cociente_estratos_pas": 88.025,
+      "diferencia_estratos_pas_pp": 50.4,
+      "cociente_edad": 16.657,
+      "diferencia_edad_pp": 21.3,
+      "rechazos_por_criterio": {
+        "bSQI": 10,
+        "kSQI": 2,
+        "pSQI": 7
+      },
+      "cumple": false,
+      "detalle_criterios": {
+        "rechazo_global_<=_25pct": true,
+        "cociente_pas_<=_1.25": false,
+        "diferencia_pas_<=_10pp": false
+      }
+    },
+    {
+      "configuracion": "nueva_umbral_0.60",
+      "psqi": {
+        "columna": "psqi_nuevo",
+        "umbral": 0.6
+      },
+      "rechazo_global": 0.0908,
+      "rechazo_global_sin_ponderar": 0.1101,
+      "por_estrato_pas": {
+        "<100": {
+          "n_ventanas": 43,
+          "n_sujetos": 15,
+          "rechazo": 0.0058,
+          "rechazo_por_paciente": 0.06666666666666667,
+          "entra_al_cociente": true
+        },
+        "100-139": {
+          "n_ventanas": 140,
+          "n_sujetos": 32,
+          "rechazo": 0.0705,
+          "rechazo_por_paciente": 0.06670673076923077,
+          "entra_al_cociente": true
+        },
+        "140-159": {
+          "n_ventanas": 24,
+          "n_sujetos": 12,
+          "rechazo": 0.1112,
+          "rechazo_por_paciente": 0.4166666666666667,
+          "entra_al_cociente": true
+        },
+        ">=160": {
+          "n_ventanas": 11,
+          "n_sujetos": 4,
+          "rechazo": 0.5096,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        }
+      },
+      "por_edad": {
+        "<65": {
+          "n_ventanas": 159,
+          "n_sujetos": 25,
+          "rechazo": 0.0136,
+          "rechazo_por_paciente": 0.060551282051282046,
+          "entra_al_cociente": true
+        },
+        ">=65": {
+          "n_ventanas": 59,
+          "n_sujetos": 11,
+          "rechazo": 0.272,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        }
+      },
+      "cociente_estratos_pas": 88.025,
+      "diferencia_estratos_pas_pp": 50.4,
+      "cociente_edad": 20.028,
+      "diferencia_edad_pp": 25.8,
+      "rechazos_por_criterio": {
+        "bSQI": 10,
+        "kSQI": 2,
+        "pSQI": 13
+      },
+      "cumple": false,
+      "detalle_criterios": {
+        "rechazo_global_<=_25pct": true,
+        "cociente_pas_<=_1.25": false,
+        "diferencia_pas_<=_10pp": false
+      }
+    },
+    {
+      "configuracion": "nueva_umbral_0.65",
+      "psqi": {
+        "columna": "psqi_nuevo",
+        "umbral": 0.65
+      },
+      "rechazo_global": 0.1125,
+      "rechazo_global_sin_ponderar": 0.1376,
+      "por_estrato_pas": {
+        "<100": {
+          "n_ventanas": 43,
+          "n_sujetos": 15,
+          "rechazo": 0.0058,
+          "rechazo_por_paciente": 0.06666666666666667,
+          "entra_al_cociente": true
+        },
+        "100-139": {
+          "n_ventanas": 140,
+          "n_sujetos": 32,
+          "rechazo": 0.1045,
+          "rechazo_por_paciente": 0.11769357287449393,
+          "entra_al_cociente": true
+        },
+        "140-159": {
+          "n_ventanas": 24,
+          "n_sujetos": 12,
+          "rechazo": 0.1112,
+          "rechazo_por_paciente": 0.4166666666666667,
+          "entra_al_cociente": true
+        },
+        ">=160": {
+          "n_ventanas": 11,
+          "n_sujetos": 4,
+          "rechazo": 0.5096,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        }
+      },
+      "por_edad": {
+        "<65": {
+          "n_ventanas": 159,
+          "n_sujetos": 25,
+          "rechazo": 0.0411,
+          "rechazo_por_paciente": 0.08455128205128204,
+          "entra_al_cociente": true
+        },
+        ">=65": {
+          "n_ventanas": 59,
+          "n_sujetos": 11,
+          "rechazo": 0.2801,
+          "rechazo_por_paciente": 0.3181818181818182,
+          "entra_al_cociente": true
+        }
+      },
+      "cociente_estratos_pas": 88.025,
+      "diferencia_estratos_pas_pp": 50.4,
+      "cociente_edad": 6.81,
+      "diferencia_edad_pp": 23.9,
+      "rechazos_por_criterio": {
+        "bSQI": 10,
+        "kSQI": 2,
+        "pSQI": 21
+      },
+      "cumple": false,
+      "detalle_criterios": {
+        "rechazo_global_<=_25pct": true,
+        "cociente_pas_<=_1.25": false,
+        "diferencia_pas_<=_10pp": false
+      }
+    },
+    {
+      "configuracion": "nueva_umbral_0.70",
+      "psqi": {
+        "columna": "psqi_nuevo",
+        "umbral": 0.7
+      },
+      "rechazo_global": 0.1895,
+      "rechazo_global_sin_ponderar": 0.2248,
+      "por_estrato_pas": {
+        "<100": {
+          "n_ventanas": 43,
+          "n_sujetos": 15,
+          "rechazo": 0.2902,
+          "rechazo_por_paciente": 0.26904761904761904,
+          "entra_al_cociente": true
+        },
+        "100-139": {
+          "n_ventanas": 140,
+          "n_sujetos": 32,
+          "rechazo": 0.1424,
+          "rechazo_por_paciente": 0.17664674246491294,
+          "entra_al_cociente": true
+        },
+        "140-159": {
+          "n_ventanas": 24,
+          "n_sujetos": 12,
+          "rechazo": 0.1112,
+          "rechazo_por_paciente": 0.4166666666666667,
+          "entra_al_cociente": true
+        },
+        ">=160": {
+          "n_ventanas": 11,
+          "n_sujetos": 4,
+          "rechazo": 0.5096,
+          "rechazo_por_paciente": 0.25,
+          "entra_al_cociente": true
+        }
+      },
+      "por_edad": {
+        "<65": {
+          "n_ventanas": 159,
+          "n_sujetos": 25,
+          "rechazo": 0.1509,
+          "rechazo_por_paciente": 0.19057692307692306,
+          "entra_al_cociente": true
+        },
+        ">=65": {
+          "n_ventanas": 59,
+          "n_sujetos": 11,
+          "rechazo": 0.2801,
+          "rechazo_por_paciente": 0.3181818181818182,
+          "entra_al_cociente": true
+        }
+      },
+      "cociente_estratos_pas": 4.581,
+      "diferencia_estratos_pas_pp": 39.8,
+      "cociente_edad": 1.856,
+      "diferencia_edad_pp": 12.9,
+      "rechazos_por_criterio": {
+        "bSQI": 10,
+        "kSQI": 2,
+        "pSQI": 41
+      },
+      "cumple": false,
+      "detalle_criterios": {
+        "rechazo_global_<=_25pct": true,
+        "cociente_pas_<=_1.25": false,
+        "diferencia_pas_<=_10pp": false
+      }
+    }
+  ],
+  "umbral_psqi_sugerido": null,
+  "nota": "Tasas ponderadas a la muestra completa a partir de <= 8 ventanas por sujeto: es una estimación. La cifra definitiva sale al rehacer la muestra (B3) con la compuerta nueva."
+}

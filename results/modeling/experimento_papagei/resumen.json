@@ -1,0 +1,136 @@
+{
+  "n_pliegues": 5,
+  "semilla": 20260920,
+  "n_pacientes": 417,
+  "n_ventanas_dev": 8549,
+  "n_componentes_pca": 32,
+  "metricas": {
+    "1_dummy": {
+      "mae_paciente": 19.579869469668726,
+      "auc_ventana": 0.4936099317505943,
+      "auc_paciente": 0.49839892873777364,
+      "youden_optimistas": {
+        "nota": "optimistas: umbral elegido en OOF, solo para comparar",
+        "umbral_mmhg": 125.35162929651172,
+        "sensibilidad": 0.20353982300884957,
+        "especificidad": 0.8125,
+        "precision": 0.2875,
+        "f1": 0.2383419689119171
+      },
+      "n_columnas": 35
+    },
+    "3_ridge_nucleo": {
+      "mae_paciente": 18.98732001133415,
+      "auc_ventana": 0.6113556380807079,
+      "auc_paciente": 0.571698882161155,
+      "youden_optimistas": {
+        "nota": "optimistas: umbral elegido en OOF, solo para comparar",
+        "umbral_mmhg": 123.80499008847887,
+        "sensibilidad": 0.7610619469026548,
+        "especificidad": 0.3717105263157895,
+        "precision": 0.3104693140794224,
+        "f1": 0.441025641025641
+      },
+      "n_columnas": 7,
+      "ic_vs_dummy": {
+        "diferencia_media": 0.5925494583345767,
+        "ic_inf": 0.21616643037230857,
+        "ic_sup": 0.9704576257123531,
+        "n_pacientes": 417,
+        "n_bootstrap": 2000,
+        "nivel": 0.95
+      }
+    },
+    "4_lightgbm_regularizado": {
+      "mae_paciente": 18.63756490830533,
+      "auc_ventana": 0.6249096792969397,
+      "auc_paciente": 0.5682929669306009,
+      "youden_optimistas": {
+        "nota": "optimistas: umbral elegido en OOF, solo para comparar",
+        "umbral_mmhg": 129.57048538977818,
+        "sensibilidad": 0.3008849557522124,
+        "especificidad": 0.8223684210526315,
+        "precision": 0.38636363636363635,
+        "f1": 0.3383084577114428
+      },
+      "n_columnas": 35,
+      "ic_vs_dummy": {
+        "diferencia_media": 0.9423045613633975,
+        "ic_inf": 0.47223230251903275,
+        "ic_sup": 1.4367851425847278,
+        "n_pacientes": 417,
+        "n_bootstrap": 2000,
+        "nivel": 0.95
+      }
+    },
+    "6a_ridge_nucleo_mas_fm": {
+      "mae_paciente": 18.4796986122709,
+      "auc_ventana": 0.645385715916188,
+      "auc_paciente": 0.6168490917559386,
+      "youden_optimistas": {
+        "nota": "optimistas: umbral elegido en OOF, solo para comparar",
+        "umbral_mmhg": 125.90333119077135,
+        "sensibilidad": 0.6371681415929203,
+        "especificidad": 0.5592105263157895,
+        "precision": 0.34951456310679613,
+        "f1": 0.45141065830721006
+      },
+      "n_columnas": 39,
+      "ic_vs_dummy": {
+        "diferencia_media": 1.1001708573978264,
+        "ic_inf": 0.6463937238757846,
+        "ic_sup": 1.5610829627220533,
+        "n_pacientes": 417,
+        "n_bootstrap": 2000,
+        "nivel": 0.95
+      }
+    },
+    "6b_lightgbm_mas_fm": {
+      "mae_paciente": 18.234627337744524,
+      "auc_ventana": 0.6483238810160461,
+      "auc_paciente": 0.6052340475081509,
+      "youden_optimistas": {
+        "nota": "optimistas: umbral elegido en OOF, solo para comparar",
+        "umbral_mmhg": 131.90487191950155,
+        "sensibilidad": 0.3008849557522124,
+        "especificidad": 0.8717105263157895,
+        "precision": 0.4657534246575342,
+        "f1": 0.3655913978494624
+      },
+      "n_columnas": 67,
+      "ic_vs_dummy": {
+        "diferencia_media": 1.345242131924203,
+        "ic_inf": 0.837745397082584,
+        "ic_sup": 1.8828952880199472,
+        "n_pacientes": 417,
+        "n_bootstrap": 2000,
+        "nivel": 0.95
+      }
+    }
+  },
+  "ic_6a_vs_3_mae_mmhg": {
+    "diferencia_media": 0.5076213990632495,
+    "ic_inf": 0.1978387261037913,
+    "ic_sup": 0.8111522914096118,
+    "n_pacientes": 417,
+    "n_bootstrap": 2000,
+    "nivel": 0.95
+  },
+  "ic_6b_vs_4_mae_mmhg": {
+    "diferencia_media": 0.4029375705608056,
+    "ic_inf": 0.23453988473608736,
+    "ic_sup": 0.5754650165571085,
+    "n_pacientes": 417,
+    "n_bootstrap": 2000,
+    "nivel": 0.95
+  },
+  "ic_delta_auc_paciente_6b_menos_4": {
+    "diferencia": 0.03694108057754997,
+    "ic_inf": 0.01745554275835012,
+    "ic_sup": 0.057543026686248604,
+    "n_bootstrap_validos": 2000,
+    "n_pacientes": 417
+  },
+  "papagei_aporta": true,
+  "limitacion": "PaPaGei se preentrenó sin etiquetas con VitalDB, MIMIC-III y MESA; pudo ver señales de estos pacientes, pero nunca su presión"
+}

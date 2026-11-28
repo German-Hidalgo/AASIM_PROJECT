@@ -1,0 +1,23 @@
+{
+  "version_reglas": "1.0",
+  "bloqueantes": [
+    "escalera_aprobo_modelo",
+    "mae_paciente_vs_dummy",
+    "auc_hta_140_paciente",
+    "privacidad_ids",
+    "reproducibilidad"
+  ],
+  "no_bloqueantes": [
+    "cobertura_intervalo_90",
+    "disparidad_mae",
+    "igualdad_oportunidad"
+  ],
+  "criterios_fase5": {
+    "test_evaluado": {"bloqueante": true, "regla": "test congelado evaluado una vez (existe test_final.json sin reevaluacion_forzada)"},
+    "kappa_3clases_test": {"bloqueante": false, "verde": 0.60, "amarillo": 0.40},
+    "tasa_cruce_grave_test": {"bloqueante": true, "verde_max": 0.02, "amarillo_max": 0.05},
+    "estratos_problema_test": {"bloqueante": false, "verde_max": 0, "amarillo_max": 1},
+    "discrepancia_parametros": {"bloqueante": true, "regla": "artefacto y Fase 4 usan los mismos cortes"}
+  },
+  "pendiente_bloqueante_es_no_go": true
+}

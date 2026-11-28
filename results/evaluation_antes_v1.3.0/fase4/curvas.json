@@ -1,0 +1,808 @@
+{
+  "declaracion_regulatoria": "Prueba de concepto académica. No apto para diagnóstico clínico.",
+  "escalon": "4_lightgbm_regularizado",
+  "origen_seleccion": "por_defecto_ninguno_cumplio",
+  "sigma_residuos_oof": 23.391655005821935,
+  "test": "pendiente: corra --fase 3 --pasos cierre",
+  "discriminacion": {
+    "dev": {
+      "140": {
+        "prevalencia_paciente": 0.2422062350119904,
+        "prevalencia_ventana": 0.2699730962685694,
+        "por_paciente": {
+          "auc": {
+            "est": 0.590048878305552,
+            "li": 0.5195004270706167,
+            "ls": 0.6536138559370521
+          },
+          "ap": {
+            "est": 0.333463380291336,
+            "li": 0.2648529505969551,
+            "ls": 0.41628649015664204
+          }
+        },
+        "por_ventana": {
+          "auc": {
+            "est": 0.614414982878638,
+            "li": 0.5730547090821999,
+            "ls": 0.6583279039813917
+          },
+          "ap": {
+            "est": 0.37901416416519207,
+            "li": 0.3252044147514394,
+            "ls": 0.43600363453354063
+          }
+        }
+      },
+      "130": {
+        "prevalencia_paciente": 0.4148681055155875,
+        "prevalencia_ventana": 0.40636331734705816,
+        "por_paciente": {
+          "auc": {
+            "est": 0.6200606462617264,
+            "li": 0.5621047333046444,
+            "ls": 0.6770212841129909
+          },
+          "ap": {
+            "est": 0.5331351952551647,
+            "li": 0.463905933485185,
+            "ls": 0.612015667605541
+          }
+        },
+        "por_ventana": {
+          "auc": {
+            "est": 0.6164801722010941,
+            "li": 0.5765522375834682,
+            "ls": 0.653605921571567
+          },
+          "ap": {
+            "est": 0.5237986567954963,
+            "li": 0.46842699561026785,
+            "ls": 0.5826567208556995
+          }
+        }
+      }
+    }
+  },
+  "calibracion": {
+    "dev": {
+      "regresion_paciente": {
+        "intercepto_a": 33.66215387561666,
+        "pendiente_b": 0.7290027025951972,
+        "pendiente_pred_sobre_real": 0.052502476974942716,
+        "regresion_a_la_media": true,
+        "deciles": [
+          {
+            "pred_media": 116.35600047674727,
+            "y_media": 119.19890652403599,
+            "n": 42
+          },
+          {
+            "pred_media": 119.75925716073529,
+            "y_media": 124.61827784403525,
+            "n": 42
+          },
+          {
+            "pred_media": 121.49676455033983,
+            "y_media": 117.20377265859813,
+            "n": 41
+          },
+          {
+            "pred_media": 122.93553250469817,
+            "y_media": 122.06924896799525,
+            "n": 42
+          },
+          {
+            "pred_media": 123.95496109561756,
+            "y_media": 124.9470320834935,
+            "n": 42
+          },
+          {
+            "pred_media": 125.34595697388194,
+            "y_media": 125.78953940784702,
+            "n": 41
+          },
+          {
+            "pred_media": 126.87105086803274,
+            "y_media": 128.9812076186593,
+            "n": 42
+          },
+          {
+            "pred_media": 128.33617819611376,
+            "y_media": 125.29082896913572,
+            "n": 41
+          },
+          {
+            "pred_media": 131.1586936093826,
+            "y_media": 126.50489202770942,
+            "n": 42
+          },
+          {
+            "pred_media": 135.21442996952138,
+            "y_media": 134.1650010413419,
+            "n": 42
+          }
+        ]
+      },
+      "regresion_ventana": {
+        "intercepto_a": 22.297806642055907,
+        "pendiente_b": 0.8156736724056476,
+        "pendiente_pred_sobre_real": 0.0613775182559039,
+        "regresion_a_la_media": true,
+        "deciles": [
+          {
+            "pred_media": 114.23217416206798,
+            "y_media": 117.7036042499629,
+            "n": 855
+          },
+          {
+            "pred_media": 118.69282150049064,
+            "y_media": 117.77906768332534,
+            "n": 855
+          },
+          {
+            "pred_media": 120.94602061689022,
+            "y_media": 121.818288846214,
+            "n": 855
+          },
+          {
+            "pred_media": 122.49993426278184,
+            "y_media": 122.24019444786005,
+            "n": 855
+          },
+          {
+            "pred_media": 123.76840341313614,
+            "y_media": 122.3198036698256,
+            "n": 855
+          },
+          {
+            "pred_media": 125.26979608905829,
+            "y_media": 123.07415581663078,
+            "n": 854
+          },
+          {
+            "pred_media": 127.0413992908302,
+            "y_media": 126.12835099974264,
+            "n": 855
+          },
+          {
+            "pred_media": 129.4012640691604,
+            "y_media": 126.37471176522891,
+            "n": 855
+          },
+          {
+            "pred_media": 132.44276292465238,
+            "y_media": 131.6066749973306,
+            "n": 855
+          },
+          {
+            "pred_media": 137.53346151041063,
+            "y_media": 135.01474594085133,
+            "n": 855
+          }
+        ]
+      },
+      "bland_altman_paciente": {
+        "sesgo": 0.25139138687877494,
+        "de": 19.683508935985547,
+        "lim_inf": -38.328286127652895,
+        "lim_sup": 38.83106890141044
+      },
+      "bland_altman_ventana": {
+        "sesgo": 0.7766779817488284,
+        "de": 23.391655005821935,
+        "lim_inf": -45.070965829662164,
+        "lim_sup": 46.624321793159815
+      },
+      "probabilidad": {
+        "140": {
+          "paciente": {
+            "brier": 0.180542205466342,
+            "ece": 0.05186686688928827,
+            "tabla": [
+              {
+                "bin": 0,
+                "prob_media": 0.09724120896732757,
+                "frec_obs": 0.0,
+                "n": 1
+              },
+              {
+                "bin": 1,
+                "prob_media": 0.17336571548220958,
+                "frec_obs": 0.24,
+                "n": 75
+              },
+              {
+                "bin": 2,
+                "prob_media": 0.24903670687833235,
+                "frec_obs": 0.21171171171171171,
+                "n": 222
+              },
+              {
+                "bin": 3,
+                "prob_media": 0.3415500323679161,
+                "frec_obs": 0.25555555555555554,
+                "n": 90
+              },
+              {
+                "bin": 4,
+                "prob_media": 0.42993868837249644,
+                "frec_obs": 0.42857142857142855,
+                "n": 28
+              },
+              {
+                "bin": 5,
+                "prob_media": 0.5302641695005301,
+                "frec_obs": 1.0,
+                "n": 1
+              }
+            ]
+          },
+          "ventana": {
+            "brier": 0.19009347952413277,
+            "ece": 0.019206005876865606
+          }
+        },
+        "130": {
+          "paciente": {
+            "brier": 0.2327945495176723,
+            "ece": 0.024207093253307443,
+            "tabla": [
+              {
+                "bin": 1,
+                "prob_media": 0.19216943643666418,
+                "frec_obs": 0.0,
+                "n": 1
+              },
+              {
+                "bin": 2,
+                "prob_media": 0.2722360114385188,
+                "frec_obs": 0.27586206896551724,
+                "n": 29
+              },
+              {
+                "bin": 3,
+                "prob_media": 0.35863393232987284,
+                "frec_obs": 0.32919254658385094,
+                "n": 161
+              },
+              {
+                "bin": 4,
+                "prob_media": 0.4436201929359628,
+                "frec_obs": 0.4697986577181208,
+                "n": 149
+              },
+              {
+                "bin": 5,
+                "prob_media": 0.546133420230549,
+                "frec_obs": 0.546875,
+                "n": 64
+              },
+              {
+                "bin": 6,
+                "prob_media": 0.6237628706933578,
+                "frec_obs": 0.5384615384615384,
+                "n": 13
+              }
+            ]
+          },
+          "ventana": {
+            "brier": 0.2313877602901135,
+            "ece": 0.02287823984627342
+          }
+        }
+      }
+    }
+  },
+  "aprendizaje": {
+    "tabla": [
+      {
+        "fraccion": 0.1,
+        "mae_train": 14.547191689302526,
+        "mae_train_de": 2.1108737340592865,
+        "mae_val": 19.530960955039387,
+        "mae_val_de": 0.7404272759576765,
+        "n_pacientes_train": 34.0
+      },
+      {
+        "fraccion": 0.2,
+        "mae_train": 16.95364025599362,
+        "mae_train_de": 1.6725550076193316,
+        "mae_val": 19.2424832795186,
+        "mae_val_de": 0.7389946236985505,
+        "n_pacientes_train": 67.0
+      },
+      {
+        "fraccion": 0.4,
+        "mae_train": 16.88309766795997,
+        "mae_train_de": 1.6767263769554717,
+        "mae_val": 19.31567234268557,
+        "mae_val_de": 0.8955856633113474,
+        "n_pacientes_train": 134.0
+      },
+      {
+        "fraccion": 0.6,
+        "mae_train": 17.70712970852584,
+        "mae_train_de": 2.090997559507399,
+        "mae_val": 19.096881082663685,
+        "mae_val_de": 0.6553062470282516,
+        "n_pacientes_train": 200.6
+      },
+      {
+        "fraccion": 0.8,
+        "mae_train": 17.092720873933008,
+        "mae_train_de": 0.7073923021012183,
+        "mae_val": 18.849076011532155,
+        "mae_val_de": 1.2695395650988084,
+        "n_pacientes_train": 267.6
+      },
+      {
+        "fraccion": 1.0,
+        "mae_train": 17.18864750156802,
+        "mae_train_de": 0.7905186624869996,
+        "mae_val": 18.715486231145828,
+        "mae_val_de": 1.0598056128610838,
+        "n_pacientes_train": 333.6
+      }
+    ],
+    "conclusion": "meseta: más pacientes del mismo tipo probablemente no ayudan",
+    "brecha_final_mmhg": 1.5268387295778076
+  },
+  "importancia": {
+    "permutacion": [
+      {
+        "variable": "feat_ppg_curtosis",
+        "media": 0.6690618061588467,
+        "de": 0.4084306808450661
+      },
+      {
+        "variable": "feat_ecg_cruces_cero_por_s",
+        "media": 0.19699795191270972,
+        "de": 0.15050291017794457
+      },
+      {
+        "variable": "feat_qtc_fridericia_ms",
+        "media": 0.07490719150760669,
+        "de": 0.08498805594354811
+      },
+      {
+        "variable": "feat_hrv_apen",
+        "media": 0.06373192801739117,
+        "de": 0.02758108591617156
+      },
+      {
+        "variable": "feat_ppg_rms",
+        "media": 0.05426384090759789,
+        "de": 0.05614750179676092
+      },
+      {
+        "variable": "feat_ppg_asimetria",
+        "media": 0.05396718470521215,
+        "de": 0.08295254272607307
+      },
+      {
+        "variable": "feat_ppg_freq_media_hz",
+        "media": 0.0480958838977012,
+        "de": 0.048501378189673074
+      },
+      {
+        "variable": "feat_ecg_asimetria",
+        "media": 0.04779024987697532,
+        "de": 0.08662871490664237
+      },
+      {
+        "variable": "feat_qt_interval_ms",
+        "media": 0.04648530272081516,
+        "de": 0.0661182445333828
+      },
+      {
+        "variable": "feat_hrv_sdnn_ms",
+        "media": 0.032443612129693586,
+        "de": 0.01914474597588719
+      },
+      {
+        "variable": "feat_ecg_freq_media_hz",
+        "media": 0.029065934871678252,
+        "de": 0.05324112342598522
+      },
+      {
+        "variable": "feat_ecg_amp_picos_sd",
+        "media": 0.024190059823728304,
+        "de": 0.02283601759120329
+      },
+      {
+        "variable": "feat_ppg_amp_picos_media",
+        "media": 0.0227100998036137,
+        "de": 0.03298432449324293
+      },
+      {
+        "variable": "feat_ecg_rms",
+        "media": 0.0176561906572217,
+        "de": 0.022765857203528323
+      },
+      {
+        "variable": "feat_s_depth_mv",
+        "media": 0.016840712946971127,
+        "de": 0.01617540240211275
+      },
+      {
+        "variable": "feat_st_deviation_mv",
+        "media": 0.01678637467455019,
+        "de": 0.06846847769324482
+      },
+      {
+        "variable": "feat_hrv_rmssd_ms",
+        "media": 0.005563601095978186,
+        "de": 0.009001762787519926
+      },
+      {
+        "variable": "feat_hrv_mean_nn_ms",
+        "media": 0.0016626534133549601,
+        "de": 0.04559384325274076
+      },
+      {
+        "variable": "feat_hrv_hf_ms2",
+        "media": 0.0005426642675388394,
+        "de": 0.00343638830663243
+      },
+      {
+        "variable": "feat_hrv_pnn50_pct",
+        "media": 0.0,
+        "de": 0.0
+      },
+      {
+        "variable": "feat_pat_valida",
+        "media": 0.0,
+        "de": 0.0
+      },
+      {
+        "variable": "feat_ppg_intervalo_picos_sd_ms",
+        "media": -0.0013122354918832714,
+        "de": 0.006632401707089082
+      },
+      {
+        "variable": "feat_hrv_sampen",
+        "media": -0.0015959473275807313,
+        "de": 0.002763304278472438
+      },
+      {
+        "variable": "feat_hrv_lf_ms2",
+        "media": -0.0019030469629812076,
+        "de": 0.0036907289340516887
+      },
+      {
+        "variable": "feat_pat_pie_sd_ms",
+        "media": -0.0024310176283167807,
+        "de": 0.0036213390161366666
+      },
+      {
+        "variable": "feat_hrv_lf_hf",
+        "media": -0.00423877544496328,
+        "de": 0.008852521499112982
+      },
+      {
+        "variable": "feat_r_amplitude_mv",
+        "media": -0.005808026872500562,
+        "de": 0.011296352959052161
+      },
+      {
+        "variable": "feat_ppg_amp_picos_sd",
+        "media": -0.009770462522852697,
+        "de": 0.051767180091494475
+      },
+      {
+        "variable": "feat_t_amplitude_mv",
+        "media": -0.01082088620873357,
+        "de": 0.023379371518380307
+      },
+      {
+        "variable": "feat_pr_interval_ms",
+        "media": -0.018861545307820506,
+        "de": 0.04807372102534524
+      },
+      {
+        "variable": "feat_qrs_duration_ms",
+        "media": -0.021410065782502343,
+        "de": 0.04428328835910097
+      },
+      {
+        "variable": "feat_dvdt_max",
+        "media": -0.023246586671683646,
+        "de": 0.02232976310003318
+      },
+      {
+        "variable": "feat_ecg_curtosis",
+        "media": -0.023373192720649666,
+        "de": 0.09629730681546689
+      }
+    ],
+    "permutacion_familia": [
+      {
+        "variable": "feat_ppg",
+        "media": 1.007556505901622,
+        "de": 0.4162476232317475
+      },
+      {
+        "variable": "feat_ecg",
+        "media": 0.269181429021934,
+        "de": 0.13383810989573286
+      },
+      {
+        "variable": "feat_hrv",
+        "media": 0.09730949333640218,
+        "de": 0.055110497176951184
+      },
+      {
+        "variable": "feat_qtc",
+        "media": 0.08473130367711157,
+        "de": 0.09056072505528906
+      },
+      {
+        "variable": "feat_qt",
+        "media": 0.05243496920835831,
+        "de": 0.063765187372361
+      },
+      {
+        "variable": "feat_st",
+        "media": 0.02366509591816353,
+        "de": 0.08225599086143347
+      },
+      {
+        "variable": "feat_s",
+        "media": 0.01814999762174807,
+        "de": 0.02145592368521336
+      },
+      {
+        "variable": "feat_pat",
+        "media": -0.0020640576255419774,
+        "de": 0.003613573804748861
+      },
+      {
+        "variable": "feat_r",
+        "media": -0.00542567357690551,
+        "de": 0.010490210001257225
+      },
+      {
+        "variable": "feat_t",
+        "media": -0.013698803131468082,
+        "de": 0.02728441564269423
+      },
+      {
+        "variable": "feat_pr",
+        "media": -0.015199760196272083,
+        "de": 0.03995118761593266
+      },
+      {
+        "variable": "feat_qrs",
+        "media": -0.022917076316063146,
+        "de": 0.042930068405672074
+      },
+      {
+        "variable": "feat_dvdt",
+        "media": -0.023246586671683646,
+        "de": 0.02232976310003318
+      }
+    ],
+    "nativa": [
+      {
+        "variable": "feat_dvdt_max",
+        "tipo": "ganancia",
+        "media": 176730.56572265626,
+        "de": 131272.362950368
+      },
+      {
+        "variable": "feat_ecg_amp_picos_sd",
+        "tipo": "ganancia",
+        "media": 157476.26472167968,
+        "de": 122145.41601185962
+      },
+      {
+        "variable": "feat_ecg_asimetria",
+        "tipo": "ganancia",
+        "media": 413620.7437988281,
+        "de": 262106.87120622658
+      },
+      {
+        "variable": "feat_ecg_cruces_cero_por_s",
+        "tipo": "ganancia",
+        "media": 784887.2643554688,
+        "de": 341600.8969375397
+      },
+      {
+        "variable": "feat_ecg_curtosis",
+        "tipo": "ganancia",
+        "media": 318890.76240234374,
+        "de": 198145.44613847838
+      },
+      {
+        "variable": "feat_ecg_freq_media_hz",
+        "tipo": "ganancia",
+        "media": 367239.8813964844,
+        "de": 96667.48356849587
+      },
+      {
+        "variable": "feat_ecg_rms",
+        "tipo": "ganancia",
+        "media": 254135.5678222656,
+        "de": 278926.7957756245
+      },
+      {
+        "variable": "feat_hrv_apen",
+        "tipo": "ganancia",
+        "media": 218243.09790039062,
+        "de": 37928.01873598181
+      },
+      {
+        "variable": "feat_hrv_hf_ms2",
+        "tipo": "ganancia",
+        "media": 6261.27197265625,
+        "de": 8982.914760623627
+      },
+      {
+        "variable": "feat_hrv_lf_hf",
+        "tipo": "ganancia",
+        "media": 17249.78974609375,
+        "de": 24821.70977711932
+      },
+      {
+        "variable": "feat_hrv_lf_ms2",
+        "tipo": "ganancia",
+        "media": 22736.66005859375,
+        "de": 30287.1827014724
+      },
+      {
+        "variable": "feat_hrv_mean_nn_ms",
+        "tipo": "ganancia",
+        "media": 600106.97734375,
+        "de": 283815.629095035
+      },
+      {
+        "variable": "feat_hrv_pnn50_pct",
+        "tipo": "ganancia",
+        "media": 0.0,
+        "de": 0.0
+      },
+      {
+        "variable": "feat_hrv_rmssd_ms",
+        "tipo": "ganancia",
+        "media": 36057.58994140625,
+        "de": 31037.403214035683
+      },
+      {
+        "variable": "feat_hrv_sampen",
+        "tipo": "ganancia",
+        "media": 6747.6041015625,
+        "de": 9427.650461681773
+      },
+      {
+        "variable": "feat_hrv_sdnn_ms",
+        "tipo": "ganancia",
+        "media": 157669.74438476562,
+        "de": 63762.247949060766
+      },
+      {
+        "variable": "feat_pat_pie_sd_ms",
+        "tipo": "ganancia",
+        "media": 20410.613720703124,
+        "de": 17482.79994015599
+      },
+      {
+        "variable": "feat_pat_valida",
+        "tipo": "ganancia",
+        "media": 0.0,
+        "de": 0.0
+      },
+      {
+        "variable": "feat_ppg_amp_picos_media",
+        "tipo": "ganancia",
+        "media": 223314.17600708007,
+        "de": 151896.256033404
+      },
+      {
+        "variable": "feat_ppg_amp_picos_sd",
+        "tipo": "ganancia",
+        "media": 175183.0705078125,
+        "de": 109759.77906519274
+      },
+      {
+        "variable": "feat_ppg_asimetria",
+        "tipo": "ganancia",
+        "media": 461560.7521484375,
+        "de": 172288.97204485664
+      },
+      {
+        "variable": "feat_ppg_curtosis",
+        "tipo": "ganancia",
+        "media": 1778817.8883789063,
+        "de": 490886.40224484116
+      },
+      {
+        "variable": "feat_ppg_freq_media_hz",
+        "tipo": "ganancia",
+        "media": 481888.0133300781,
+        "de": 172739.61880563694
+      },
+      {
+        "variable": "feat_ppg_intervalo_picos_sd_ms",
+        "tipo": "ganancia",
+        "media": 36379.61811523438,
+        "de": 42686.58391441788
+      },
+      {
+        "variable": "feat_ppg_rms",
+        "tipo": "ganancia",
+        "media": 201531.3501953125,
+        "de": 177946.52687040102
+      },
+      {
+        "variable": "feat_pr_interval_ms",
+        "tipo": "ganancia",
+        "media": 289134.027734375,
+        "de": 343833.2862070398
+      },
+      {
+        "variable": "feat_qrs_duration_ms",
+        "tipo": "ganancia",
+        "media": 316498.7514160156,
+        "de": 239729.3437734936
+      },
+      {
+        "variable": "feat_qt_interval_ms",
+        "tipo": "ganancia",
+        "media": 605644.099609375,
+        "de": 230252.39881833494
+      },
+      {
+        "variable": "feat_qtc_fridericia_ms",
+        "tipo": "ganancia",
+        "media": 724592.2491210938,
+        "de": 136480.04804515792
+      },
+      {
+        "variable": "feat_r_amplitude_mv",
+        "tipo": "ganancia",
+        "media": 63291.35209960937,
+        "de": 93491.58131403536
+      },
+      {
+        "variable": "feat_s_depth_mv",
+        "tipo": "ganancia",
+        "media": 206079.204296875,
+        "de": 139168.6613255249
+      },
+      {
+        "variable": "feat_st_deviation_mv",
+        "tipo": "ganancia",
+        "media": 348247.9666992187,
+        "de": 128434.80947118584
+      },
+      {
+        "variable": "feat_t_amplitude_mv",
+        "tipo": "ganancia",
+        "media": 206562.4478515625,
+        "de": 44795.818059609
+      }
+    ],
+    "sentido_fisiologico": {
+      "detalle": {},
+      "alertas": [
+        "el escalón no usa columnas de PAT (feat_pat_*_media_*)"
+      ],
+      "coherente": false
+    }
+  },
+  "figuras": [
+    "roc_140_dev.png",
+    "pr_140_dev.png",
+    "roc_130_dev.png",
+    "pr_130_dev.png",
+    "calibracion_regresion_dev.png",
+    "bland_altman_paciente_dev.png",
+    "bland_altman_ventana_dev.png",
+    "confiabilidad_140_dev.png",
+    "confiabilidad_130_dev.png",
+    "aprendizaje_4_lightgbm_regularizado.png",
+    "importancia_permutacion.png",
+    "importancia_familia.png"
+  ]
+}

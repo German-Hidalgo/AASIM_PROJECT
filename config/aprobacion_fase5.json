@@ -1,0 +1,11 @@
+{
+  "hash_evidencia": "<copiar de decision_go_no_go.json>",
+  "decision_aprobada": "NO_GO | GO_CONDICIONAL | GO",
+  "aprobado_por": [
+    {"nombre": "", "rol": "validación clínica"},
+    {"nombre": "", "rol": "ingeniería TI"},
+    {"nombre": "", "rol": "ética, privacidad y calidad"}
+  ],
+  "fecha": "",
+  "observaciones": ""
+}

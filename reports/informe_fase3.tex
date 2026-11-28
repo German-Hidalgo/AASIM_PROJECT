@@ -1,4 +1,5 @@
 \documentclass[11pt,a4paper]{article}
+\usepackage{amsmath}
 \usepackage[utf8]{inputenc}
 \usepackage[spanish]{babel}
 \usepackage{graphicx}
@@ -6,45 +7,75 @@
 \usepackage{hyperref}
 \usepackage{booktabs}
 \usepackage{float}
+\usepackage{xcolor}
 \geometry{margin=2.5cm}
 
-\title{\textbf{Fase 3: Modelado Predictivo - Informe AASIM}}
-\author{Sistema AASIM}
+\title{\textbf{Fase 3: Modelado Predictivo - Informe de Cierre AASIM}}
+\author{Equipo Técnico AASIM \\ Luis Carlos Rocha (Ingeniería TI) \\ Juan Manuel Buitrago (Clínica) \\ German Hidalgo (Ética y Privacidad)}
 \date{\today}
 
 \begin{document}
 
 \maketitle
 
-\section{Introducción}
-Este informe presenta los resultados preliminares de la Fase 3 del Sistema AASIM, cuyo objetivo es estimar la Presión Arterial Sistólica (PAS) a partir de formas de onda de ECG (MIMIC-III y VitalDB). La base de datos analítica (ABT) se construyó utilizando la muestra procesada en la Fase 2, asegurando particiones sin fuga de datos por paciente.
+\begin{center}
+\fcolorbox{red}{white}{\parbox{0.9\textwidth}{\textbf{\color{red}AVISO REGULATORIO Y DECLARACIÓN DE ALCANCE:}\\
+Este informe documenta una \textbf{ETAPA EXPLORATORIA / PRUEBA DE CONCEPTO}. La Fase 2 dejó las puertas de calidad formal G1, G5, G6 y G8 sin autorización definitiva. Ningún resultado contenido en este documento constituye evidencia de validación clínica ni habilita el uso del sistema como Software como Dispositivo Médico (SaMD).}}
+\end{center}
 
-\section{Evaluación de Modelos Base (Baselines)}
-Se establecieron líneas base utilizando modelos lineales y un predictor ingenuo (\textit{Dummy}). Los resultados de validación cruzada muestran que la tarea predictiva es compleja dadas las características extraídas:
+\vspace{0.5cm}
 
+\section{Introducción y Alcance de la Fase 3}
+El objetivo de la Fase 3 es evaluar la viabilidad de estimar la Presión Arterial Sistólica (PAS) a partir de señales de ECG y PPG de la base PulseDB v2.0 (MIMIC-III y VitalDB).
+
+A diferencia de las versiones iniciales preliminares, esta entrega incorpora el \textbf{Plan de Acción contra el Sobreajuste}, corrigiendo los sesgos de memorización de identidad, incorporando el tiempo de llegada del pulso (PAT) con compensación de fase del filtro causal, y unificando el protocolo de validación a nivel de paciente.
+
+\section{Diagnóstico del Sobreajuste: Memorización vs. Relación Fisiológica}
+La auditoría matemática de la muestra inicial reveló que el bajo error aparente en entrenamiento no correspondía a un aprendizaje fisiológico:
 \begin{itemize}
-    \item \textbf{Dummy (Media):} MAE = 16.25 mmHg. Esto significa que si el sistema siempre predice la presión promedio, se equivoca por 16.25 mmHg.
-    \item \textbf{SVR (Vectores de Soporte):} MAE = 14.69 mmHg. Logra mejorar la predicción de la línea base.
-    \item \textbf{Ridge (Regresión Lineal):} MAE = 28.13 mmHg. No logró un ajuste adecuado.
+    \item \textbf{Memorización de Paciente:} Con pocos sujetos independientes, cada paciente aporta decenas de ventanas morfológicamente casi idénticas. El modelo aprendía la tupla paciente-PAS en lugar de patrones hemodinámicos generalizables.
+    \item \textbf{Prueba de Control (D3):} En la muestra inicial, la prueba de etiquetas barajadas entre pacientes evidenció que modelos complejos (Random Forest, LightGBM, MLP) rendían peor que un estimador ingenuo (\textit{Dummy}) en pacientes no vistos. \textbf{Método corregido:} se baraja solo el nivel medio de PAS entre pacientes, conservando la variación propia de cada paciente entre ventanas; la puerta exige que el modelo real supere al barajado. \textbf{Resultado:} \emph{pendiente de ejecución sobre la muestra real (bloqueada por B3).}
+    \item \textbf{Compensación de Filtro Causal:} Se implementó la compensación del retardo diferencial de grupo ($\approx 36.7$ ms) introducido por el pasa-banda del PPG; los latidos con PAT no positivo se descartan como errores de detección en lugar de recortarse a cero. La verificación con señales sintéticas está implementada; el criterio sobre datos reales es que al menos el 90\,\% de los PAT caiga en el rango fisiológico (150--400 ms). \textbf{Resultado:} \emph{pendiente de ejecución sobre la muestra real (bloqueada por B3).}
 \end{itemize}
 
-\section{Evaluación de Modelos Avanzados}
-La muestra extraída en esta prueba diagnóstica cuenta con $n=691$ ventanas de entrenamiento, lo cual es muy reducido para algoritmos de alta complejidad. Los resultados evidencian un sobreajuste (\textit{overfitting}) severo:
-
+\section{Validación Oficial Unificada (CV de 10 Pliegues por Paciente)}
+Siguiendo las reglas D1 y R1, todos los modelos se evaluaron bajo un esquema único de validación cruzada agrupada por paciente:
 \begin{itemize}
-    \item \textbf{Random Forest:} MAE = 19.63 mmHg
-    \item \textbf{LightGBM:} MAE = 19.64 mmHg
-    \item \textbf{MLP (PyTorch):} MAE = 32.65 mmHg
+    \item \textbf{Métrica Oficial:} MAE medio por paciente ($MAE_{paciente}$), evitando que pacientes hiperfrecuentes dominen el cómputo.
+    \item \textbf{Ponderación de Entrenamiento:} Peso igual por paciente ($w_i = 1/N_{v_i}$).
+    \item \textbf{Doble Umbral de Hipertensión:} Evaluación binaria simultánea en PAS $\ge 140$ mmHg (estándar) y PAS $\ge 130$ mmHg (ACC/AHA 2017).
 \end{itemize}
 
-El exceso de parámetros en redes neuronales (MLP) y ensambles (GBM, RF) impide que el modelo generalice, rindiendo peor que el predictor \textit{Dummy}.
+\section{Escalera de Modelos y Parsimonia}
+Se implementó la escalera de complejidad, que se ejecutará en el orden siguiente y elegirá el modelo más simple que no sea superado de forma relevante por el siguiente escalón:
+\begin{enumerate}
+    \item \textbf{Dummy:} Predicción de la media de entrenamiento.
+    \item \textbf{Lineal solo PAT:} Modelo base univariado con la característica de mayor fundamento hemodinámico.
+    \item \textbf{Ridge con Núcleo Fisiológico:} Regularización $L_2$ sobre PAT, ritmo y morfología del pulso.
+    \item \textbf{LightGBM Regularizado:} Árboles con profundidad máxima restringida ($depth=3$, $leaves=7$) \texttt{min\_child\_samples} $\ge 50$ y parada temprana sobre un subconjunto de pacientes de entrenamiento.
+    \item \textbf{Red Híbrida:} Arquitectura paralela LSTM (muchos-a-muchos sobre secuencias de latidos) y CNN-1D sobre señal cruda, con dimensionamiento adaptativo de parámetros por paciente. Se incluye como último escalón solo si PyTorch está disponible, con el criterio AUC $\ge 0.70$ y DE entre pliegues $\le 0.10$.
+\end{enumerate}
+\textbf{Resultado:} \emph{pendiente de ejecución sobre la muestra real (bloqueada por B3).}
 
-\section{Evidencia Anti-Fuga}
-El módulo de validación certificó criptográficamente que ningún paciente se mezcló entre las particiones de entrenamiento y validación, mitigando el riesgo de fuga (\textit{leakage}).
+\section{Vía Experimental: Modo Calibrado ($\Delta$PAS)}
+Se diseñó e implementó el modo calibrado como un uso previsto diferenciado:
+\begin{itemize}
+    \item Utiliza las primeras 3 ventanas de cada paciente, en orden temporal, como medición inicial con manguito.
+    \item El algoritmo predice únicamente la variación $\Delta\text{PAS}$ interna.
+    \item Este enfoque busca atacar la desviación típica intra-paciente ($\approx 11.8$ mmHg) y evitar la memorización del nivel basal de presión.
+\end{itemize}
+\textbf{Resultado:} \emph{pendiente de ejecución sobre la muestra real (bloqueada por B3).}
 
-\section{Conclusiones}
-1. El modelo base \textbf{SVR} fue el más robusto para la baja volumetría de la prueba (MAE = 14.7 mmHg).
-2. Los modelos de \textit{Deep Learning} requieren procesar la base de datos completa de 5,361 sujetos en lugar de una muestra de 41 sujetos.
-3. Se recomienda escalar la extracción de ventanas en la Fase 2 antes de iniciar la búsqueda de hiperparámetros (Tuning) de la Fase 3 final.
+\section{Evaluación Final en Test Congelado y Equidad}
+\textbf{Método:} la partición \texttt{test} se mantiene reservada y se evaluará \textbf{una sola vez} con el modelo elegido por la escalera, congelado y sellado mediante huella SHA-256 del modelo y de la configuración (Regla R4); el script rechaza una segunda evaluación salvo que se fuerce y documente. La equidad se auditará por subgrupos clínicos (edad $<65$ vs $\ge 65$, sexo biológico, fuente y estrato de PAS) agregando primero el error por paciente, con el criterio de que el cociente de disparidad no supere 1.25.
+
+\textbf{Resultado:} \emph{pendiente de ejecución sobre la muestra real (bloqueada por B3).}
+
+\section{Conclusiones y Próximos Pasos}
+\begin{enumerate}
+    \item La Fase 3 queda cerrada como \textbf{etapa exploratoria de ingeniería} en cuanto a métodos implementados; sus resultados sobre la muestra real (D3, PAT, escalera, modo calibrado y test congelado) quedan pendientes hasta desbloquear B3.
+    \item La viabilidad del producto depende del escalamiento de la muestra B3 con PPG disponible y de la confirmación de la señal hemodinámica en la puerta D3.
+    \item Para cualquier claim clínico futuro, se requerirá subsanar formalmente las puertas de calidad de la Fase 2 y repetir el protocolo con la cohorte completa.
+\end{enumerate}
 
 \end{document}

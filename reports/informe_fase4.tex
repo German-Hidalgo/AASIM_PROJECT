@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\geometry{margin=2.3cm}
+
+\newcommand{\dirfase}{results/evaluation/fase4}
+\newcommand{\tabla}[1]{%
+  \IfFileExists{\dirfase/tablas/#1.tex}%
+    {\input{\dirfase/tablas/#1.tex}}%
+    {\begin{center}\textit{Tabla pendiente: \detokenize{#1}}\end{center}}}
+\newcommand{\figura}[3][0.7]{%
+  \IfFileExists{\dirfase/figuras/#2}%
+    {\begin{figure}[H]\centering\includegraphics[width=#1\textwidth]{\dirfase/figuras/#2}\caption{#3}\end{figure}}%
+    {\begin{center}\textit{Figura pendiente: \detokenize{#2}}\end{center}}}
+
+\title{\textbf{Fase 4: Evaluación, empaquetado y validez del modelo de PAS — AASIM}}
+\author{Equipo Técnico AASIM \\ Luis Carlos Rocha (Ingeniería TI) \\ Juan Manuel Buitrago (Clínica) \\ German Hidalgo (Ética y Privacidad)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fcolorbox{red}{white}{\parbox{0.9\textwidth}{\textbf{\color{red}DECLARACIÓN REGULATORIA:}\\
+Prueba de concepto académica. No apto para diagnóstico clínico. Ningún resultado de este
+documento constituye evidencia de validación clínica ni habilita el uso del sistema como
+Software como Dispositivo Médico (SaMD).}}
+\end{center}
+
+\section*{Reglas de la Fase 4}
+\begin{itemize}
+  \item \textbf{R4:} la Fase 4 nunca reentrena, ajusta umbrales, calibra ni elige nada con
+        test. Umbrales, intervalo conformal, $\sigma$ de residuos y calibración se ajustan con
+        las predicciones fuera de pliegue (OOF) de train+val. El test solo se \emph{lee} desde
+        \texttt{predicciones\_test.csv}, que el cierre de la Fase 3 escribe una única vez.
+  \item \textbf{Unidad de análisis = paciente:} métricas principales, intervalos bootstrap
+        (remuestreo de pacientes) y subgrupos se calculan por paciente; las métricas por
+        ventana son secundarias.
+  \item \textbf{Trazabilidad:} cada paso deja un registro append-only con la semilla, los
+        hashes de datos y código, el entorno y el sha256 de sus artefactos.
+  \item \textbf{Anonimato:} solo identificadores \texttt{SUBJ-xxxxx}; celdas con menos de
+        5 pacientes suprimidas.
+\end{itemize}
+
+\section{Reporte de experimentos}
+Se consolidan las corridas del registro, la configuración de la Fase 3, los
+hiperparámetros de cada escalón, el linaje de datos (manifiesto patient-wise, plan de
+muestreo, umbrales de la compuerta SQI y versión de la ABT) y el entorno (versiones y
+\texttt{uv.lock}). La reproducibilidad se prueba reentrenando el escalón seleccionado dos
+veces con la misma semilla sobre los mismos pliegues, y su sensibilidad con cinco semillas.
+\tabla{tabla_experimentos}
+
+\section{Curvas y tablas}
+\subsection{Discriminación (ROC y PR)}
+El puntaje de clasificación es la PAS predicha. La línea base de la curva PR es la
+prevalencia de HTA, no 0{,}5.
+\tabla{tabla_discriminacion}
+\figura[0.48]{roc_140_dev.png}{ROC de HTA $\geq$ 140 mmHg (dev, OOF) con banda entre pliegues.}
+\figura[0.48]{pr_140_dev.png}{Precisión-sensibilidad de HTA $\geq$ 140 mmHg (dev, OOF).}
+\figura[0.48]{roc_140_test.png}{ROC de HTA $\geq$ 140 mmHg en el test congelado.}
+
+\subsection{Curvas de aprendizaje}
+Se varía la fracción de pacientes de entrenamiento con validación cruzada por paciente.
+Si la curva de validación sigue bajando al 100\,\%, el modelo está limitado por datos.
+\IfFileExists{\dirfase/figuras/aprendizaje_2_lineal_pat.png}{\figura{aprendizaje_2_lineal_pat.png}{Curva de aprendizaje.}}{}
+\IfFileExists{\dirfase/figuras/aprendizaje_3_ridge_nucleo.png}{\figura{aprendizaje_3_ridge_nucleo.png}{Curva de aprendizaje.}}{}
+\IfFileExists{\dirfase/figuras/aprendizaje_4_lightgbm_regularizado.png}{\figura{aprendizaje_4_lightgbm_regularizado.png}{Curva de aprendizaje.}}{}
+
+\subsection{Calibración}
+Calibración de la regresión por deciles (si $\hat{y}$ está contraída hacia la media, la
+pendiente de $\hat{y}$ sobre $y$ es $<1$: regresión a la media), Bland--Altman por paciente y calibración de la probabilidad de HTA derivada de la
+regresión, $P(\text{HTA}) = 1 - \Phi\big((u - \hat{y})/\sigma\big)$, con $\sigma$ de los
+residuos OOF.
+\figura[0.48]{calibracion_regresion_dev.png}{Calibración de la regresión (dev, pacientes).}
+\figura[0.6]{bland_altman_paciente_dev.png}{Bland--Altman por paciente (dev).}
+\figura[0.48]{confiabilidad_140_dev.png}{Diagrama de confiabilidad, HTA $\geq$ 140 (dev).}
+
+\subsection{Importancia de variables}
+Permutación por pliegue (aumento del MAE por paciente), por familia de variables y
+comprobación de sentido fisiológico (más PAT implica menos PAS).
+\figura{importancia_permutacion.png}{Importancia por permutación.}
+\figura{importancia_familia.png}{Importancia por familia de variables.}
+
+\section{Modelo empaquetado}
+El artefacto contiene el pipeline y el estimador, los esquemas JSON de entrada y salida,
+los parámetros de inferencia ($\sigma$, $q_{90}$ conformal, cortes congelados), la
+referencia de drift, la model card y un manifiesto con el sha256 de cada archivo. La carga
+se niega si algún hash no coincide. Una ventana se rechaza si falta una variable, si hay
+valores no finitos o si no supera la compuerta de calidad; si una variable cae fuera del
+rango de entrenamiento, se predice con una advertencia.
+\tabla{tabla_empaquetado}
+
+\section{Validez técnica}
+Desempeño por paciente y por ventana con IC bootstrap por paciente, frente al dummy. Las
+normas AAMI/ISO 81060-2 y BHS se usan solo como marco: son normas para dispositivos de
+manguito. La incertidumbre usa conformal split agrupado por paciente sobre los residuos
+OOF; la cobertura se mide en el test congelado.
+\tabla{tabla_desempeno}
+\figura[0.75]{cobertura_test.png}{Cobertura del intervalo del 90\,\% por subgrupo (test).}
+\figura[0.75]{estabilidad_temporal_dev.png}{Estabilidad temporal intra-paciente (dev).}
+\figura[0.6]{calibracion_decaimiento.png}{Decaimiento del modo calibrado.}
+\textbf{Limitación:} PulseDB tiene segmentos de 10\,s y unas 20 ventanas por paciente dentro
+de un mismo registro; la estabilidad medida es de minutos u horas, no de días o semanas.
+
+\section{Validez clínica y operacional}
+Los cortes de decisión (Youden, sensibilidad $\geq 0{,}90$ y costo mínimo) se ajustan con
+OOF, se congelan y se aplican tal cual a test. El análisis de curva de decisión compara el
+modelo con confirmar a todos y a nadie. Los costos son ilustrativos
+(\texttt{config/costos\_fase4.json}).
+\tabla{tabla_umbrales}
+\figura[0.6]{curva_decision_140_dev.png}{Curva de decisión, HTA $\geq$ 140 (dev).}
+\figura[0.6]{curva_decision_140_test.png}{Curva de decisión, HTA $\geq$ 140 (test).}
+\figura[0.6]{costos_sensibilidad_140.png}{Sensibilidad del costo al cociente $C_{FN}/C_{FP}$.}
+
+\section{Explicabilidad y equidad}
+Un error es crítico si $|\text{error}| > 15$ mmHg o si hay un cruce clínico grave
+(real $\geq 140$ y predicha $<120$, o al revés). Se perfila qué distingue a las ventanas
+críticas y qué variables empujan cada error. La equidad se evalúa por paciente; el estrato
+de PAS se informa aparte porque la disparidad por nivel de PAS es esperable en regresión.
+\figura[0.65]{error_vs_pas_dev.png}{Error contra PAS real (dev).}
+\figura[0.75]{smd_criticos.png}{Diferencia de medias estandarizada: críticas vs no críticas.}
+\tabla{tabla_equidad}
+\figura{galeria_val.png}{Galería de las peores ventanas de validación (nunca de test).}
+
+\section{Riesgos}
+Seguridad del artefacto, privacidad (escaneo automático de IDs originales, k-anonimato),
+robustez sobre val (perturbación de variables y de señal) y cambio de dominio
+(UCI $\leftrightarrow$ quirófano, validación adversarial y PSI). La matriz completa con su
+evidencia está en \texttt{riesgos\_fase4.md}.
+\tabla{tabla_riesgos}
+\figura[0.8]{robustez_senal.png}{Degradación con el ruido: rechazo de la compuerta y MAE de las aceptadas.}
+\figura[0.6]{dominio_fuente.png}{Cambio de dominio entre fuentes.}
+\figura[0.7]{psi_features.png}{PSI por variable (línea base de drift).}
+
+\section{Conclusión condicionada}
+La conclusión no se redacta a mano: es el semáforo de \texttt{resumen\_fase4.json}. Un
+criterio en ``pendiente'' significa que su evidencia aún no existe (por ejemplo, porque el
+test no se ha evaluado). Este semáforo es la entrada de la decisión go/no-go de la Fase 5.
+\tabla{tabla_semaforo}
+
+\end{document}

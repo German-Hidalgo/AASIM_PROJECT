@@ -1,0 +1,128 @@
+{
+  "n_train": 7049,
+  "n_val": 1500,
+  "pacientes": {
+    "test": 73,
+    "train": 343,
+    "val": 74
+  },
+  "n_caracteristicas": 35,
+  "mae_dummy_val": 20.962850142643646,
+  "mae_dummy_train": 19.38193706686219,
+  "mlp": {
+    "unidad": "época",
+    "mejor_punto": 3,
+    "mae_val_min": 19.658,
+    "mae_val_final": 21.81,
+    "mae_train_final": 6.212,
+    "brecha_final": 15.598,
+    "mae_dummy_val": 20.963,
+    "mae_dummy_train": 19.382,
+    "estado": "sobreajuste_tardio",
+    "mensaje": "SOBREAJUSTE desde la época 3: la validación llega a 19.7 mmHg y luego empeora hasta 21.8 mientras el entrenamiento sigue bajando (6.2). Detener en la época 3 (parada temprana) o regularizar más."
+  },
+  "lightgbm": {
+    "unidad": "iteración",
+    "mejor_punto": 265,
+    "mae_val_min": 18.571,
+    "mae_val_final": 18.71,
+    "mae_train_final": 8.875,
+    "brecha_final": 9.835,
+    "mae_dummy_val": 20.963,
+    "mae_dummy_train": 19.382,
+    "estado": "varianza_alta",
+    "mensaje": "VARIANZA ALTA: validación 18.7 vs entrenamiento 8.9 mmHg. Generaliza algo, pero hay brecha grande: más pacientes o más regularización."
+  },
+  "tamano_muestra": [
+    {
+      "fraccion": 0.2,
+      "n_pacientes": 69,
+      "n_ventanas": 1466,
+      "modelo": "Ridge",
+      "mae_train": 14.67586912661441,
+      "mae_val": 20.341678020786418,
+      "mae_dummy_val": 20.962850142643646
+    },
+    {
+      "fraccion": 0.2,
+      "n_pacientes": 69,
+      "n_ventanas": 1466,
+      "modelo": "LightGBM",
+      "mae_train": 6.441835640021538,
+      "mae_val": 20.42191728396688,
+      "mae_dummy_val": 20.962850142643646
+    },
+    {
+      "fraccion": 0.4,
+      "n_pacientes": 137,
+      "n_ventanas": 2834,
+      "modelo": "Ridge",
+      "mae_train": 16.825012772703694,
+      "mae_val": 20.44663808212211,
+      "mae_dummy_val": 20.967527336058538
+    },
+    {
+      "fraccion": 0.4,
+      "n_pacientes": 137,
+      "n_ventanas": 2834,
+      "modelo": "LightGBM",
+      "mae_train": 9.332439897674679,
+      "mae_val": 19.745591307576674,
+      "mae_dummy_val": 20.967527336058538
+    },
+    {
+      "fraccion": 0.6,
+      "n_pacientes": 206,
+      "n_ventanas": 4295,
+      "modelo": "Ridge",
+      "mae_train": 17.865094856921957,
+      "mae_val": 20.158737459816834,
+      "mae_dummy_val": 20.97087500992912
+    },
+    {
+      "fraccion": 0.6,
+      "n_pacientes": 206,
+      "n_ventanas": 4295,
+      "modelo": "LightGBM",
+      "mae_train": 11.038018068936783,
+      "mae_val": 18.757789267285247,
+      "mae_dummy_val": 20.97087500992912
+    },
+    {
+      "fraccion": 0.8,
+      "n_pacientes": 274,
+      "n_ventanas": 5650,
+      "modelo": "Ridge",
+      "mae_train": 17.842815578194685,
+      "mae_val": 20.133175936906778,
+      "mae_dummy_val": 20.96447726430924
+    },
+    {
+      "fraccion": 0.8,
+      "n_pacientes": 274,
+      "n_ventanas": 5650,
+      "modelo": "LightGBM",
+      "mae_train": 12.001925169943442,
+      "mae_val": 18.836526891339872,
+      "mae_dummy_val": 20.96447726430924
+    },
+    {
+      "fraccion": 1.0,
+      "n_pacientes": 343,
+      "n_ventanas": 7049,
+      "modelo": "Ridge",
+      "mae_train": 17.564308960591543,
+      "mae_val": 19.812699425637646,
+      "mae_dummy_val": 20.962850142643646
+    },
+    {
+      "fraccion": 1.0,
+      "n_pacientes": 343,
+      "n_ventanas": 7049,
+      "modelo": "LightGBM",
+      "mae_train": 12.296650757874321,
+      "mae_val": 18.665302067742726,
+      "mae_dummy_val": 20.962850142643646
+    }
+  ]
+}

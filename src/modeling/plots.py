@@ -1,14 +1,3 @@
-# =====================================================================
-# FASE 3 | Figuras de evidencia (AASIM)
-# ---------------------------------------------------------------------
-# Genera los gráficos que acompañan los entregables de los bloques 5-8:
-# histogramas por fold, barras de MAE con SD, Bland-Altman, errores por
-# sujeto, barras de ablación, matriz de confusión normalizada y curva de
-# early stopping. Todas las figuras se guardan en
-# ``results/modeling/fase3/figuras``.
-# Responsable: Rocha (ingeniería TI).
-# =====================================================================
-
 from __future__ import annotations
 
 import sys
@@ -51,7 +40,6 @@ def histogramas_por_fold(
     n_splits: int = 5,
     semilla: int = 20260920,
 ) -> Path:
-    """Histogramas superpuestos de la PAS por pliegue (validación agrupada)."""
     from src.modeling.validation import esquema_cv
 
     fig, ax = plt.subplots()
@@ -72,7 +60,6 @@ def histogramas_por_fold(
 
 
 def barras_mae(df_experimentos: pd.DataFrame, cfg: ConfigFase3) -> Path:
-    """Barras de MAE por modelo con barras de error (±SD entre folds)."""
     if "mae" not in df_experimentos.columns or "modelo" not in df_experimentos.columns:
         raise ValueError("Se esperan columnas 'modelo' y 'mae'")
     fig, ax = plt.subplots()
@@ -100,7 +87,6 @@ def bland_altman(
     cfg: ConfigFase3,
     nombre: str = "bland_altman.png",
 ) -> Path:
-    """Gráfico de Bland-Altman: promedio vs diferencia ±1.96σ."""
     y_real = np.asarray(y_real, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
     ok = np.isfinite(y_real) & np.isfinite(y_pred)
@@ -131,7 +117,6 @@ def bland_altman(
 
 
 def errores_por_sujeto(abt: pd.DataFrame, y_pred: np.ndarray, cfg: ConfigFase3) -> Path:
-    """Boxplot del error (pred - real) por sujeto en la partición val."""
     val = abt[abt["split"] == "val"]
     err = np.asarray(y_pred, dtype=float) - val["sbp_mmhg"].to_numpy(dtype=float)
     tabla = pd.DataFrame({"subject_id": val["subject_id"].astype(str), "error": err})
@@ -145,7 +130,6 @@ def errores_por_sujeto(abt: pd.DataFrame, y_pred: np.ndarray, cfg: ConfigFase3) 
 
 
 def barras_ablation(df_ablation: pd.DataFrame, cfg: ConfigFase3) -> Path:
-    """Barras de ablación: MAE por configuración (todas / sin_<grupo>)."""
     if df_ablation.empty or "mae" not in df_ablation.columns:
         raise ValueError("DF de ablación vacío o sin 'mae'")
     fig, ax = plt.subplots()
@@ -158,7 +142,6 @@ def barras_ablation(df_ablation: pd.DataFrame, cfg: ConfigFase3) -> Path:
 
 
 def matriz_confusion(matriz: np.ndarray, clases: list[str], cfg: ConfigFase3) -> Path:
-    """Matriz de confusión normalizada por fila (recall por clase)."""
     fig, ax = plt.subplots()
     m = np.asarray(matriz, dtype=float)
     norm = m / m.sum(axis=1, keepdims=True)
@@ -185,7 +168,6 @@ def matriz_confusion(matriz: np.ndarray, clases: list[str], cfg: ConfigFase3) ->
 def curva_early_stopping(
     historial: np.ndarray, cfg: ConfigFase3, nombre: str = "early_stopping.png"
 ) -> Path:
-    """Curva de error de entrenamiento vs early-stop (historial de LightGBM)."""
     fig, ax = plt.subplots()
     for serie, etiqueta in zip(
         historial, ("entrenamiento", "validación"), strict=False
@@ -206,7 +188,6 @@ def generar_todas(
     matriz: np.ndarray | None = None,
     cfg: ConfigFase3 | None = None,
 ) -> list[Path]:
-    """Genera el set de figuras estándar de la Fase 3 (devolvidas en orden)."""
     cfg = cfg or ConfigFase3()
     rutas: list[Path] = []
     rutas.append(histogramas_por_fold(abt, cfg.target, cfg))
@@ -229,7 +210,6 @@ def generar_todas(
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI: genera las figuras a partir de los CSV guardados por los bloques."""
     import argparse
 
     p = argparse.ArgumentParser(description="FASE 3 - figuras de evidencia")

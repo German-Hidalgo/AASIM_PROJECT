@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AASIM — Estimación de presión arterial</title>
+<style>
+:root {
+  --primary: #2b6cb0; --primary-dark: #1a365d; --success: #38a169; --warning: #dd6b20;
+  --danger: #e53e3e; --bg: #f7fafc; --card-bg: #ffffff; --text: #1a202c;
+  --text-muted: #718096; --border: #e2e8f0;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.55; }
+.header { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: white; padding: 1.3rem 2rem; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+.header h1 { font-size: 1.7rem; margin-bottom: .2rem; }
+.header p { font-size: .85rem; opacity: .85; }
+.disclaimer { background: #fff3cd; border-left: 4px solid #ffc107; padding: .6rem 1rem;
+  font-size: .85rem; color: #856404; text-align: center; font-weight: 600; }
+.container { max-width: 1450px; margin: 0 auto; padding: 1.5rem; }
+.grid-2 { display: grid; grid-template-columns: 360px 1fr; gap: 1.5rem; }
+.grid-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 1000px) { .grid-2, .grid-cards { grid-template-columns: 1fr; } }
+.card { background: var(--card-bg); border-radius: 12px; padding: 1.3rem;
+  box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 1rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; color: var(--primary-dark);
+  margin-bottom: .9rem; padding-bottom: .45rem; border-bottom: 2px solid var(--border); }
+.btn { display: inline-block; padding: .6rem 1.1rem; border: none; border-radius: 8px;
+  font-size: .85rem; font-weight: 600; cursor: pointer; }
+.btn-success { background: var(--success); color: white; } .btn-success:hover { background: #2f855a; }
+.btn-block { display: block; width: 100%; }
+.btn:disabled { opacity: .6; cursor: wait; }
+.drop-zone { border: 2px dashed var(--border); border-radius: 10px; padding: 1.6rem 1rem;
+  text-align: center; cursor: pointer; background: #f9fafb; margin-bottom: .8rem; }
+.drop-zone:hover, .drop-zone.dragover { border-color: var(--primary); background: #ebf4ff; }
+.drop-zone p { font-size: .85rem; color: var(--text-muted); }
+.drop-zone .icon { font-size: 2.2rem; }
+input[type="file"] { display: none; }
+.campos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; font-size: .76rem; margin-bottom: .8rem; }
+.campos label { color: var(--text-muted); display: block; }
+.campos input, .campos select { width: 100%; padding: .35rem; border: 1px solid var(--border); border-radius: 6px; }
+.modo-card h3 { font-size: .95rem; color: var(--primary-dark); margin-bottom: .4rem; }
+.pas-big { font-size: 2.8rem; font-weight: 800; line-height: 1.1; }
+.unit { font-size: .9rem; color: var(--text-muted); }
+.intervalo { font-size: .82rem; color: var(--text-muted); margin-bottom: .5rem; }
+.probbar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin: .4rem 0 .2rem; font-size: .72rem; color: white; font-weight: 600; }
+.probbar div { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+.p-norm { background: var(--success); } .p-elev { background: var(--warning); } .p-hta { background: var(--danger); }
+.leyenda { font-size: .7rem; color: var(--text-muted); }
+.badge { display: inline-block; padding: .15rem .55rem; border-radius: 12px; font-size: .75rem; font-weight: 700; }
+.b-Normotenso { background: #c6f6d5; color: #22543d; }
+.b-Elevada { background: #fefcbf; color: #744210; }
+.b-Hipertensión { background: #fed7d7; color: #742a2a; }
+.aviso { background: #fffaf0; border-left: 3px solid var(--warning); padding: .4rem .6rem; font-size: .76rem; color: #7b341e; margin-top: .5rem; }
+.nodisp { color: var(--text-muted); font-style: italic; padding: 1.2rem 0; text-align: center; }
+.slider-row { display: flex; align-items: center; gap: .8rem; font-size: .85rem; }
+.slider-row input { flex: 1; }
+.metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .6rem; }
+.metric-item { background: #f7fafc; padding: .5rem; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.metric-item .val { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); }
+.metric-item .lbl { font-size: .68rem; color: var(--text-muted); }
+table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+th { background: var(--primary); color: white; padding: .45rem; text-align: center; }
+td { padding: .42rem; border-bottom: 1px solid var(--border); text-align: center; }
+.bar-row { display: flex; align-items: center; margin-bottom: .35rem; }
+.bar-label { width: 210px; font-size: .72rem; color: var(--text-muted); text-align: right; padding-right: .5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { flex: 1; height: 20px; background: #edf2f7; border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; display: flex; align-items: center; padding-left: .4rem; font-size: .68rem; color: white; font-weight: 600; }
+.bar-fill.pos { background: linear-gradient(90deg, #4299e1, #2b6cb0); }
+.bar-fill.neg { background: linear-gradient(90deg, #fc8181, #e53e3e); }
+canvas.signal { width: 100%; height: 150px; border: 1px solid var(--border); border-radius: 8px; background: #1a202c; margin-bottom: .5rem; }
+canvas.linea { width: 100%; height: 260px; border: 1px solid var(--border); border-radius: 8px; background: white; }
+.tab-bar { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--border); margin-bottom: 1rem; }
+.tab-btn { padding: .5rem 1rem; cursor: pointer; font-size: .82rem; font-weight: 600; border: none; background: none; color: var(--text-muted); border-bottom: 3px solid transparent; }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-content { display: none; } .tab-content.active { display: block; }
+.section-title { font-size: .88rem; font-weight: 700; color: var(--primary-dark); margin: .9rem 0 .4rem; }
+.info-row { display: flex; justify-content: space-between; padding: .25rem 0; font-size: .8rem; border-bottom: 1px solid #f0f0f0; }
+.info-row .k { color: var(--text-muted); } .info-row .v { font-weight: 600; }
+.frase { font-size: .8rem; background: #ebf8ff; padding: .45rem .6rem; border-radius: 6px; margin-top: .4rem; }
+.loading { display: none; text-align: center; padding: 1.5rem; } .loading.show { display: block; }
+.spinner { width: 36px; height: 36px; border: 4px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto .6rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.figs img { width: 100%; border-radius: 6px; border: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🫀 AASIM — Estimación de presión arterial sistólica</h1>
+  <p>ECG + PPG → PAS (mmHg) · PulseDB · dos modelos validados lado a lado</p>
+</div>
+<div class="disclaimer">⚠️ Prueba de concepto académica. No apto para diagnóstico clínico.</div>
+<div class="container"><div class="grid-2">
+
+<div>
+  <div class="card">
+    <div class="card-title">📂 Carga de datos</div>
+    <div class="campos">
+      <div><label>Edad (años)</label><input id="f-edad" type="number" step="1" placeholder="—"></div>
+      <div><label>Sexo</label><select id="f-sexo"><option value="">—</option><option>M</option><option>F</option></select></div>
+      <div><label>PAS de manguito</label><input id="f-pas" type="number" step="1" placeholder="mmHg"></div>
+    </div>
+    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="icon">📁</div>
+      <p><strong>Arrastre un archivo aquí</strong> o haga clic</p>
+      <p style="font-size:.72rem;">.csv · .json · .npz · .mat (máx. 20 MB)</p>
+    </div>
+    <input type="file" id="fileInput" accept=".csv,.json,.npz,.mat" onchange="handleFile(this)">
+    <div id="file-info" style="display:none; font-size:.78rem; margin-bottom:.7rem; padding:.5rem; background:#f7fafc; border-radius:6px;"></div>
+    <button class="btn btn-success btn-block" onclick="cargarEjemplo()" id="btn-ejemplo">🧪 Paciente de ejemplo (validación)</button>
+    <p class="leyenda" style="margin-top:.5rem;">La edad y el sexo se usan si el archivo no los trae. La PAS de manguito es la de calibración del modo calibrado si el archivo no trae <code>sbp_mmhg</code> en sus 3 primeras ventanas. Nada se guarda.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🛡️ Fiabilidad de cada modelo</div>
+    <div id="fiabilidad"><em>Cargando modelos…</em></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📡 Estado del sistema</div>
+    <div id="estado-info"><em>Conectando…</em></div>
+  </div>
+</div>
+
+<div>
+  <div class="loading" id="loading"><div class="spinner"></div><p>Procesando y calculando…</p></div>
+  <div id="avisos"></div>
+
+  <div id="resultado" style="display:none;">
+    <div class="card">
+      <div class="slider-row">
+        <span>Ventana</span>
+        <input type="range" id="slider" min="0" max="0" value="0" oninput="mostrarVentana(+this.value)">
+        <strong id="slider-lbl">1 / 1</strong>
+      </div>
+      <div class="metric-grid" id="fisio"></div>
+    </div>
+
+    <div class="grid-cards">
+      <div class="card modo-card" id="card-cal"></div>
+      <div class="card modo-card" id="card-pob"></div>
+    </div>
+
+    <div class="card" id="card-vivo" style="display:none;">
+      <div class="card-title">✅ Evaluación en vivo (PAS real del archivo)</div>
+      <div id="vivo"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📉 PAS por ventana</div>
+      <canvas class="linea" id="canvas-linea"></canvas>
+      <p class="leyenda">Azul: calibrado · Naranja: sin calibrar · Negro: PAS real · Líneas discontinuas en 130 y 140 mmHg.</p>
+    </div>
+  </div>
+
+  <div class="card" id="detalle" style="display:none;">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="tab-expl" onclick="showTab('tab-expl', this)">📊 Explicabilidad</button>
+      <button class="tab-btn" data-tab="tab-senales" onclick="showTab('tab-senales', this)">📈 Señales ECG/PPG</button>
+      <button class="tab-btn" data-tab="tab-figuras" onclick="showTab('tab-figuras', this)">🏆 Figuras del proyecto</button>
+    </div>
+    <div class="tab-content active" id="tab-expl">
+      <div class="grid-cards">
+        <div><div class="section-title">Calibrado (Δ respecto de la calibración)</div><div id="expl-cal"></div></div>
+        <div><div class="section-title">Sin calibrar</div><div id="expl-pob"></div></div>
+      </div>
+      <p class="leyenda" style="margin-top:.5rem;">Contribuciones locales de LightGBM (pred_contrib) de la ventana elegida. Azul sube la PAS; rojo la baja.</p>
+    </div>
+    <div class="tab-content" id="tab-senales">
+      <div class="section-title">ECG filtrado (10 s, 125 Hz)</div>
+      <canvas class="signal" id="canvas-ecg"></canvas>
+      <div class="section-title">PPG filtrado</div>
+      <canvas class="signal" id="canvas-ppg"></canvas>
+      <p class="leyenda" id="senal-leyenda">🔴 Ondas R · 🟢 picos sistólicos · 🟡 pies del PPG · franja: PAT R→pie (incluye el retardo del monitor).</p>
+    </div>
+    <div class="tab-content" id="tab-figuras"><div id="figuras"></div></div>
+  </div>
+</div>
+</div></div>
+
+<script>
+let datos = null;
+let estado = null;
+let idx = 0;
+
+function fmt(v, d = 1) { return (v === null || v === undefined || !isFinite(v)) ? '—' : Number(v).toFixed(d); }
+function pct(v) { return (v === null || v === undefined) ? '—' : (100 * v).toFixed(0) + ' %'; }
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  (btn || document.querySelector(`.tab-btn[data-tab="${id}"]`)).classList.add('active');
+  if (id === 'tab-senales') dibujarSenales();
+}
+
+const dropZone = document.getElementById('dropZone');
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files.length) enviarArchivo(e.dataTransfer.files[0]); });
+function handleFile(input) { if (input.files.length) enviarArchivo(input.files[0]); input.value = ''; }
+
+async function enviarArchivo(file) {
+  const info = document.getElementById('file-info');
+  info.style.display = 'block';
+  info.innerHTML = `📄 <strong>${esc(file.name)}</strong> (${(file.size/1024).toFixed(1)} KB) — procesando…`;
+  if (file.size > 20 * 1024 * 1024) { info.innerHTML = '❌ El archivo supera 20 MB.'; return; }
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('edad', document.getElementById('f-edad').value);
+  fd.append('sexo', document.getElementById('f-sexo').value);
+  fd.append('pas_manguito', document.getElementById('f-pas').value);
+  cargando(true);
+  try {
+    const res = await fetch('/api/cargar-archivo', { method: 'POST', body: fd });
+    const d = await res.json();
+    if (d.error) { info.innerHTML = `❌ ${esc(d.error)}`; return; }
+    info.innerHTML = `✅ <strong>${esc(file.name)}</strong> — ${d.n_ventanas} ventana(s)`;
+    mostrar(d);
+  } catch (e) { info.innerHTML = `❌ ${esc(e.message)}`; }
+  finally { cargando(false); }
+}
+
+async function cargarEjemplo() {
+  const btn = document.getElementById('btn-ejemplo');
+  btn.disabled = true; cargando(true);
+  try {
+    const res = await fetch('/api/ejemplo');
+    const d = await res.json();
+    if (d.error) { alert(d.error); return; }
+    const info = document.getElementById('file-info');
+    info.style.display = 'block';
+    info.innerHTML = `🧪 Paciente <strong>${esc(d.paciente_id)}</strong> (validación) — ${d.n_ventanas} ventanas. ${esc(d.nota || '')}`;
+    mostrar(d);
+  } catch (e) { alert(e.message); }
+  finally { btn.disabled = false; cargando(false); }
+}
+
+function cargando(s) { document.getElementById('loading').classList.toggle('show', s); }
+
+function mostrar(d) {
+  datos = d;
+  document.getElementById('resultado').style.display = 'block';
+  document.getElementById('detalle').style.display = 'block';
+  const av = (d.avisos || []).map(a => `<div class="aviso">⚠️ ${esc(a)}</div>`).join('');
+  document.getElementById('avisos').innerHTML = av ? `<div class="card">${av}</div>` : '';
+  const s = document.getElementById('slider');
+  s.max = Math.max(0, d.n_ventanas - 1);
+  const inicial = (d.calibrado && d.calibrado.disponible && d.n_ventanas > 3) ? 3 : 0;
+  s.value = inicial;
+  mostrarVivo();
+  dibujarLinea();
+  mostrarVentana(inicial);
+}
+
+function tarjeta(titulo, r, extra, pie) {
+  if (!r) return `<h3>${titulo}</h3><div class="nodisp">${extra}</div>${pie || ''}`;
+  const p = r.probabilidades;
+  const seg = (v, cls, lbl) => `<div class="${cls}" style="width:${(100*v).toFixed(1)}%" title="${lbl} ${(100*v).toFixed(1)} %">${v > .12 ? (100*v).toFixed(0)+' %' : ''}</div>`;
+  return `<h3>${titulo}</h3>
+    <div><span class="pas-big">${fmt(r.pas)}</span> <span class="unit">mmHg</span></div>
+    <div class="intervalo">Intervalo 90 %: ${fmt(r.intervalo_90[0])} – ${fmt(r.intervalo_90[1])} mmHg</div>
+    <span class="badge b-${r.categoria}">${r.categoria}</span>${extra || ''}
+    <div class="probbar">${seg(p.normotenso,'p-norm','<130')}${seg(p.elevada,'p-elev','130–139')}${seg(p.hipertension,'p-hta','≥140')}</div>
+    <div class="leyenda">P(&lt;130) ${pct(p.normotenso)} · P(130–139) ${pct(p.elevada)} · P(≥140) ${pct(p.hipertension)} — probabilidad ${r.probabilidades_tipo}</div>
+    ${pie || ''}`;
+}
+
+function mostrarVentana(i) {
+  if (!datos) return;
+  idx = i;
+  document.getElementById('slider-lbl').textContent = `${i + 1} / ${datos.n_ventanas}`;
+  const cal = datos.calibrado;
+  let rc = null, msg = '';
+  if (!cal.disponible) msg = `Modo calibrado: ${esc(cal.mensaje)}.`;
+  else if (i < 3) msg = `Ventana de calibración (${i + 1}/3). PAS base: ${fmt(cal.pas_base)} mmHg (${esc(cal.origen_base)}).`;
+  else rc = cal.por_ventana[i];
+  const delta = rc ? ` <span style="font-size:.8rem;">ΔPAS vs base: <strong>${rc.delta_vs_base >= 0 ? '+' : ''}${fmt(rc.delta_vs_base)}</strong> mmHg (base ${fmt(cal.pas_base)})</span>` : msg;
+  document.getElementById('card-cal').innerHTML = tarjeta('🎯 Calibrado (LightGBM ΔPAS, k = 3)', rc, delta);
+  const rp = datos.sin_calibrar[i];
+  document.getElementById('card-pob').innerHTML = tarjeta('📊 Sin calibrar (LightGBM, escalón 4)', rp, '',
+    `<div class="aviso">${esc(datos.aviso_sin_calibrar)}</div>`);
+  const f = datos.metricas_fisiologicas[i] || {};
+  const real = datos.pas_real ? datos.pas_real[i] : null;
+  const items = Object.entries(f).map(([k, v]) => `<div class="metric-item"><div class="val">${fmt(v, k.startsWith('PAT v') ? 0 : 1)}</div><div class="lbl">${esc(k)}</div></div>`);
+  if (real !== null && real !== undefined) items.unshift(`<div class="metric-item"><div class="val">${fmt(real)}</div><div class="lbl">PAS real (mmHg)</div></div>`);
+  document.getElementById('fisio').innerHTML = items.join('');
+  barras('expl-cal', rc ? rc.contribuciones : null);
+  barras('expl-pob', rp ? rp.contribuciones : null);
+  dibujarLinea();
+  if (document.getElementById('tab-senales').classList.contains('active')) dibujarSenales();
+}
+
+function barras(id, contrib) {
+  const el = document.getElementById(id);
+  if (!contrib || !contrib.length) { el.innerHTML = '<p class="leyenda">No disponible para esta ventana.</p>'; return; }
+  const max = Math.max(...contrib.map(c => Math.abs(c.contribucion)), 1e-3);
+  el.innerHTML = contrib.map(c => `<div class="bar-row"><div class="bar-label" title="${esc(c.variable)}">${esc(c.nombre)}</div>
+    <div class="bar-track"><div class="bar-fill ${c.contribucion >= 0 ? 'pos' : 'neg'}" style="width:${(100*Math.abs(c.contribucion)/max).toFixed(0)}%">${c.contribucion >= 0 ? '+' : ''}${c.contribucion.toFixed(2)}</div></div></div>`).join('');
+}
+
+function mostrarVivo() {
+  const card = document.getElementById('card-vivo');
+  const v = datos.evaluacion_vivo;
+  if (!v || !Object.keys(v).length) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  const nombres = { calibrado: 'Calibrado', sin_calibrar: 'Sin calibrar' };
+  let h = '<table><tr><th>Modo</th><th>MAE (mmHg)</th><th>Categoría correcta</th><th>Dentro del intervalo 90 %</th></tr>';
+  for (const [m, r] of Object.entries(v)) {
+    h += `<tr><td>${nombres[m] || m}</td><td>${fmt(r.mae)}</td><td>${pct(r.pct_categoria_correcta)}</td><td>${r.n_dentro_intervalo_90} / ${r.n_ventanas}</td></tr>`;
+  }
+  document.getElementById('vivo').innerHTML = h + '</table><p class="leyenda" style="margin-top:.4rem;">En el calibrado no se evalúan las 3 ventanas de calibración.</p>';
+}
+
+function dibujarLinea() {
+  const c = document.getElementById('canvas-linea');
+  if (!datos || !c.offsetWidth) return;
+  const ctx = c.getContext('2d');
+  const w = c.width = c.offsetWidth * 2, h = c.height = 520;
+  ctx.clearRect(0, 0, w, h);
+  const n = datos.n_ventanas;
+  const cal = datos.calibrado.disponible ? datos.calibrado.por_ventana.map(r => r ? r.pas : null) : [];
+  const pob = datos.sin_calibrar.map(r => r.pas);
+  const real = datos.pas_real || [];
+  const todos = [...cal, ...pob, ...real, 125, 145].filter(v => v !== null && isFinite(v));
+  const lo = Math.min(...todos) - 5, hi = Math.max(...todos) + 5;
+  const pl = 70, pr = 20, pt = 20, pb = 50;
+  const X = i => pl + (n > 1 ? i / (n - 1) : .5) * (w - pl - pr);
+  const Y = v => pt + (1 - (v - lo) / (hi - lo)) * (h - pt - pb);
+  ctx.font = '22px sans-serif'; ctx.fillStyle = '#718096';
+  for (const ref of [130, 140]) {
+    ctx.strokeStyle = ref === 140 ? '#e53e3e' : '#dd6b20'; ctx.setLineDash([10, 8]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(pl, Y(ref)); ctx.lineTo(w - pr, Y(ref)); ctx.stroke();
+    ctx.fillText(String(ref), 10, Y(ref) + 7);
+  }
+  ctx.setLineDash([]);
+  ctx.strokeStyle = '#cbd5e0'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(X(idx), pt); ctx.lineTo(X(idx), h - pb); ctx.stroke();
+  const serie = (vals, color, ancho) => {
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = ancho; ctx.beginPath();
+    let empezado = false;
+    vals.forEach((v, i) => { if (v === null || !isFinite(v)) { empezado = false; return; }
+      empezado ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)); empezado = true; });
+    ctx.stroke();
+    vals.forEach((v, i) => { if (v !== null && isFinite(v)) { ctx.beginPath(); ctx.arc(X(i), Y(v), 5, 0, 7); ctx.fill(); } });
+  };
+  serie(real, '#1a202c', 3); serie(pob, '#dd6b20', 3); serie(cal, '#2b6cb0', 4);
+  ctx.fillStyle = '#718096';
+  for (let i = 0; i < n; i += Math.max(1, Math.ceil(n / 12))) ctx.fillText(String(i + 1), X(i) - 6, h - 15);
+}
+
+function dibujarSenales() {
+  const s = datos && datos.senales ? datos.senales[idx] : null;
+  const ley = document.getElementById('senal-leyenda');
+  if (!s) {
+    ['canvas-ecg', 'canvas-ppg'].forEach(id => { const c = document.getElementById(id); c.getContext('2d').clearRect(0, 0, c.width, c.height); });
+    ley.textContent = 'Este archivo no trae señales crudas para esta ventana (solo características).';
+    return;
+  }
+  ley.textContent = `🔴 Ondas R · 🟢 picos sistólicos · 🟡 pies del PPG · franja: ${s.etiqueta_pat}.`;
+  dibujar('canvas-ecg', s.ecg, '#4299e1', [[s.r, '#e53e3e']], s.pares, false);
+  if (s.ppg) dibujar('canvas-ppg', s.ppg, '#48bb78', [[s.picos, '#38a169'], [s.pies, '#ecc94b']], s.pares, true);
+}
+
+function dibujar(id, data, color, marcas, pares, etiqueta) {
+  const c = document.getElementById(id);
+  if (!c || !data) return;
+  const ctx = c.getContext('2d');
+  const w = c.width = (c.offsetWidth || 600) * 2, h = c.height = 300;
+  ctx.fillStyle = '#1a202c'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#2d3748'; ctx.lineWidth = .5;
+  for (let i = 0; i < 10; i++) { const x = i / 10 * w; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  let min = Infinity, max = -Infinity;
+  for (const v of data) { if (v < min) min = v; if (v > max) max = v; }
+  const range = max - min || 1, pad = 26;
+  const toX = i => i / data.length * w, toY = v => h - pad - (v - min) / range * (h - 2 * pad);
+  if (pares && pares.length) {
+    ctx.fillStyle = 'rgba(236, 201, 75, 0.16)';
+    for (const p of pares) ctx.fillRect(toX(p.r_idx), 0, Math.max(2, toX(p.pie_idx) - toX(p.r_idx)), h - 22);
+    if (etiqueta) {
+      const m = pares.reduce((a, b) => a + b.pat_ms, 0) / pares.length;
+      ctx.fillStyle = '#ecc94b'; ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(`PAT R→pie media: ${m.toFixed(0)} ms (${pares.length} latidos, incluye el retardo del monitor)`, 16, 26);
+    }
+  }
+  ctx.strokeStyle = color; ctx.lineWidth = 1.8; ctx.beginPath();
+  data.forEach((v, i) => i ? ctx.lineTo(toX(i), toY(v)) : ctx.moveTo(toX(i), toY(v)));
+  ctx.stroke();
+  for (const [idxs, col] of marcas) {
+    ctx.fillStyle = col;
+    for (const k of idxs || []) { if (k < 0 || k >= data.length) continue; ctx.beginPath(); ctx.arc(toX(k), toY(data[k]), 5, 0, 7); ctx.fill(); }
+  }
+  ctx.fillStyle = '#a0aec0'; ctx.font = '18px sans-serif';
+  for (let s = 0; s <= 10; s += 2) ctx.fillText(s + 's', s / 10 * w + 4, h - 4);
+}
+
+function fiab(nombre, f, test) {
+  const frase = f.vpp !== null ? `De cada 10 alertas de HTA, ~${Math.round(10 * f.vpp)} son correctas (VPP).` : '';
+  let h = `<div class="section-title">${nombre}</div>
+    <table><tr><th></th><th>Validación</th>${test ? '<th>Test cerrado</th>' : ''}</tr>
+    <tr><td>AUC (ventana)</td><td>${fmt(f.auc, 3)}</td>${test ? `<td>${fmt(test.ventana.auc, 3)}</td>` : ''}</tr>
+    <tr><td>Sensibilidad</td><td>${pct(f.sensibilidad)}</td>${test ? `<td>${pct(test.ventana.sensibilidad)}</td>` : ''}</tr>
+    <tr><td>Especificidad</td><td>${pct(f.especificidad)}</td>${test ? `<td>${pct(test.ventana.especificidad)}</td>` : ''}</tr>
+    <tr><td>VPP</td><td>${pct(f.vpp)}</td>${test ? `<td>${pct(test.ventana.vpp)}</td>` : ''}</tr>
+    <tr><td>VPN</td><td>${pct(f.vpn)}</td>${test ? '<td>—</td>' : ''}</tr></table>
+    <div class="frase">${frase}</div>`;
+  return h;
+}
+
+async function loadEstado() {
+  try {
+    const res = await fetch('/api/estado');
+    estado = await res.json();
+    const el = document.getElementById('estado-info');
+    if (estado.estado !== 'operativo') {
+      el.innerHTML = estado.estado === 'error' ? `<span style="color:var(--danger);">❌ ${esc(estado.error)}</span>` : '<em>⏳ Cargando modelos…</em>';
+      if (estado.estado === 'cargando') setTimeout(loadEstado, 2000);
+      return;
+    }
+    const d = estado.datos, inc = estado.incertidumbre_val;
+    el.innerHTML = `
+      <div class="info-row"><span class="k">Estado</span><span class="v" style="color:var(--success);">● Operativo</span></div>
+      <div class="info-row"><span class="k">Pacientes / ventanas</span><span class="v">${d.n_pacientes} / ${d.n_ventanas}</span></div>
+      <div class="info-row"><span class="k">Variables (calibrado / sin calibrar)</span><span class="v">${d.n_columnas_calibrado} / ${d.n_columnas_sin_calibrar}</span></div>
+      <div class="info-row"><span class="k">Intervalo 90 % calibrado</span><span class="v">± ${fmt(inc.calibrado.q90)} mmHg</span></div>
+      <div class="info-row"><span class="k">Intervalo 90 % sin calibrar</span><span class="v">± ${fmt(inc.sin_calibrar.q90)} mmHg</span></div>`;
+    document.getElementById('fiabilidad').innerHTML =
+      fiab('🎯 Calibrado', estado.fiabilidad_val.calibrado, estado.test_calibrado) +
+      fiab('📊 Sin calibrar', estado.fiabilidad_val.sin_calibrar, null) +
+      `<div class="aviso">${esc(estado.aviso_sin_calibrar)}</div>`;
+  } catch (e) {
+    document.getElementById('estado-info').innerHTML = '<span style="color:var(--danger);">❌ Error de conexión</span>';
+  }
+}
+
+async function loadFiguras() {
+  try {
+    const grupos = await (await fetch('/api/figuras')).json();
+    const titulos = { calibrado_test: 'Modo calibrado · test cerrado (cierre)', fase4: 'Fase 4', fase5: 'Fase 5' };
+    let h = '';
+    for (const [g, figs] of Object.entries(grupos)) {
+      if (!figs.length) continue;
+      h += `<div class="section-title">${titulos[g] || g}</div><div class="figs">` +
+        figs.map(f => `<a href="/api/figuras/${g}/${encodeURIComponent(f)}" target="_blank"><img loading="lazy" src="/api/figuras/${g}/${encodeURIComponent(f)}" alt="${esc(f)}" title="${esc(f)}"></a>`).join('') + '</div>';
+    }
+    document.getElementById('figuras').innerHTML = h || '<p class="leyenda">No hay figuras.</p>';
+  } catch (e) {  }
+}
+
+window.addEventListener('resize', () => { if (datos) { dibujarLinea(); dibujarSenales(); } });
+loadEstado();
+loadFiguras();
+</script>
+</body>
+</html>

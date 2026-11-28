@@ -1,0 +1,8 @@
+............................................................             [100%]
+=============================== warnings summary ===============================
+tests/test_etapa5_cv_hibrida.py::test_metricas_clf_perfectas_y_auc_indefinido
+  /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+    warnings.warn("y_pred contains classes not in y_true")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+60 passed, 1 warning in 30.98s

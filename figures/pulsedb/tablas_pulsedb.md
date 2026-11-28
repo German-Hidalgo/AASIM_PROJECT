@@ -32,37 +32,37 @@ PAD >= 100 mmHg   33197              0.0065             0.05   False
 ### Retardo ABP (ms) por fuente
 | fuente | count | mean | std | min | 5% | 25% | 50% | 75% | 95% | max |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MIMIC | 1054.0 | 168.0 | 259.0 | -792.0 | -443.0 | 240.0 | 280.0 | 296.0 | 336.0 | 376.0 |
-| VitalDB | 988.0 | -25.0 | 410.0 | -776.0 | -552.0 | -336.0 | -176.0 | 464.0 | 496.0 | 528.0 |
+| MIMIC | 6184.0 | 154.0 | 277.0 | -896.0 | -464.0 | 248.0 | 280.0 | 304.0 | 344.0 | 464.0 |
+| VitalDB | 5870.0 | 21.0 | 422.0 | -832.0 | -544.0 | -344.0 | -152.0 | 472.0 | 512.0 | 600.0 |
 
 ### Medianas de los SQI por fuente
 | fuente | bsqi | ksqi | psqi | ssqi |
 | --- | --- | --- | --- | --- |
-| MIMIC | 1.0 | 13.3 | 0.52 | 2.61 |
-| VitalDB | 1.0 | 13.66 | 0.5 | 2.78 |
+| MIMIC | 1.0 | 11.59 | 0.75 | 1.84 |
+| VitalDB | 1.0 | 12.33 | 0.8 | 2.31 |
 
 ### Rechazo por subgrupo
 | dimensión | subgrupo | sujetos | ventanas | rechazo (%) | pSQI mediana |
 | --- | --- | --- | --- | --- | --- |
-| fuente | MIMIC | 21 | 1054 | 41.7 | 0.524 |
-| fuente | VitalDB | 20 | 989 | 49.9 | 0.501 |
-| sexo | F | 19 | 883 | 39.9 | 0.525 |
-| sexo | M | 22 | 1160 | 50.1 | 0.5 |
-| edad | 18-64 | 29 | 1434 | 35.0 | 0.534 |
-| edad | 65 o más | 12 | 609 | 70.8 | 0.415 |
-| estrato PAS | <= 100 | 29 | 426 | 41.8 | 0.521 |
-| estrato PAS | 101-139 | 39 | 1309 | 45.0 | 0.514 |
-| estrato PAS | 140-159 | 24 | 199 | 46.7 | 0.509 |
-| estrato PAS | >= 160 | 7 | 108 | 66.7 | 0.29 |
+| fuente | MIMIC | 250 | 6184 | 18.6 | 0.75 |
+| fuente | VitalDB | 250 | 5870 | 14.7 | 0.799 |
+| sexo | F | 220 | 5295 | 15.1 | 0.778 |
+| sexo | M | 280 | 6759 | 18.0 | 0.78 |
+| edad | 18-64 | 278 | 6333 | 10.8 | 0.779 |
+| edad | 65 o más | 222 | 5721 | 23.4 | 0.778 |
+| estrato PAS | <= 100 | 232 | 2118 | 21.5 | 0.773 |
+| estrato PAS | 101-139 | 456 | 6610 | 14.9 | 0.785 |
+| estrato PAS | 140-159 | 288 | 2402 | 16.1 | 0.772 |
+| estrato PAS | >= 160 | 149 | 924 | 20.9 | 0.756 |
 
 ### Mayores correlaciones de Spearman (ventanas aceptadas)
 | característica | rho_PAS | rho_PAD |
 | --- | --- | --- |
-| feat_glcm_qrs_homogeneity | 0.372 | 0.176 |
-| feat_glcm_qrs_contrast | -0.369 | -0.188 |
-| feat_r_amplitude_mv | 0.008 | 0.328 |
-| feat_hrv_hf_ms2 | 0.291 | 0.001 |
-| feat_hrv_apen | -0.283 | -0.034 |
-| feat_qrs_duration_ms | -0.065 | -0.282 |
-| feat_s_depth_mv | -0.278 | 0.088 |
-| feat_hrv_sd1_ms | 0.244 | -0.07 |
+| feat_pat_pendiente_media_ms | 0.181 | 0.099 |
+| feat_pat_pico_media_ms | 0.18 | 0.09 |
+| feat_ppg_curtosis | -0.171 | -0.034 |
+| feat_qt_interval_ms | -0.092 | -0.135 |
+| feat_wpd_h_01 | 0.023 | 0.125 |
+| feat_s_depth_mv | -0.032 | 0.122 |
+| feat_ecg_cruces_cero | 0.118 | 0.063 |
+| feat_ecg_cruces_cero_por_s | 0.118 | 0.063 |

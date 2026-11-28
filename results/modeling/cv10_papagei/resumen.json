@@ -1,0 +1,638 @@
+{
+  "medias": [
+    {
+      "tarea": "binaria",
+      "modelo": "Dummy-mayoritaria",
+      "variante": "con_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.5,
+      "auc_de": 0.0,
+      "auc_paciente_media": 0.49838709677419357,
+      "auc_paciente_de": 0.005100447838981253,
+      "precision_media": 0.0,
+      "precision_de": 0.0,
+      "recall_media": 0.0,
+      "recall_de": 0.0,
+      "f1_media": 0.0,
+      "f1_de": 0.0,
+      "exactitud_balanceada_media": 0.5,
+      "exactitud_balanceada_de": 0.0
+    },
+    {
+      "tarea": "binaria",
+      "modelo": "Dummy-mayoritaria",
+      "variante": "sin_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.5,
+      "auc_de": 0.0,
+      "auc_paciente_media": 0.49838709677419357,
+      "auc_paciente_de": 0.005100447838981253,
+      "precision_media": 0.0,
+      "precision_de": 0.0,
+      "recall_media": 0.0,
+      "recall_de": 0.0,
+      "f1_media": 0.0,
+      "f1_de": 0.0,
+      "exactitud_balanceada_media": 0.5,
+      "exactitud_balanceada_de": 0.0
+    },
+    {
+      "tarea": "binaria",
+      "modelo": "LightGBM-clf",
+      "variante": "con_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.670967678172343,
+      "auc_de": 0.071004415435511,
+      "auc_paciente_media": 0.6370894428152493,
+      "auc_paciente_de": 0.10953177877735369,
+      "precision_media": 0.3819304758065817,
+      "precision_de": 0.06954580021782321,
+      "recall_media": 0.5896572012981247,
+      "recall_de": 0.11320886045328876,
+      "f1_media": 0.46067996112379506,
+      "f1_de": 0.07778167432030128,
+      "exactitud_balanceada_media": 0.6161548705017941,
+      "exactitud_balanceada_de": 0.058985002889443985
+    },
+    {
+      "tarea": "binaria",
+      "modelo": "LightGBM-clf",
+      "variante": "sin_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.651452935258152,
+      "auc_de": 0.06685269890745747,
+      "auc_paciente_media": 0.617284946236559,
+      "auc_paciente_de": 0.09834205214378491,
+      "precision_media": 0.3745647948157125,
+      "precision_de": 0.06655100987529074,
+      "recall_media": 0.5592689663701387,
+      "recall_de": 0.13309704082090643,
+      "f1_media": 0.445031938398542,
+      "f1_de": 0.08109476201263478,
+      "exactitud_balanceada_media": 0.6068208703761286,
+      "exactitud_balanceada_de": 0.06207395543394713
+    },
+    {
+      "tarea": "binaria",
+      "modelo": "RegresionLogistica",
+      "variante": "con_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.6495747182312328,
+      "auc_de": 0.06046594073369564,
+      "auc_paciente_media": 0.6174894102313458,
+      "auc_paciente_de": 0.10770484689595027,
+      "precision_media": 0.36378531273625214,
+      "precision_de": 0.06070263154006906,
+      "recall_media": 0.6334088346016017,
+      "recall_de": 0.07936116882959218,
+      "f1_media": 0.46011143418483813,
+      "f1_de": 0.062128056305970555,
+      "exactitud_balanceada_media": 0.6087237788693347,
+      "exactitud_balanceada_de": 0.0501018914875974
+    },
+    {
+      "tarea": "binaria",
+      "modelo": "RegresionLogistica",
+      "variante": "sin_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.6326295080052439,
+      "auc_de": 0.06943189444898956,
+      "auc_paciente_media": 0.5927207559465624,
+      "auc_paciente_de": 0.10847938520206454,
+      "precision_media": 0.3525699844730114,
+      "precision_de": 0.05563271935647638,
+      "recall_media": 0.5913761302676079,
+      "recall_de": 0.0827927411848645,
+      "f1_media": 0.4395640435422873,
+      "f1_de": 0.05755177448410474,
+      "exactitud_balanceada_media": 0.5916783161361392,
+      "exactitud_balanceada_de": 0.048441525350746896
+    },
+    {
+      "tarea": "binaria_130",
+      "modelo": "Dummy-mayoritaria",
+      "variante": "con_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.5,
+      "auc_de": 0.0,
+      "auc_paciente_media": 0.5241364211236333,
+      "auc_paciente_de": 0.042821375582166345,
+      "precision_media": 0.0,
+      "precision_de": 0.0,
+      "recall_media": 0.0,
+      "recall_de": 0.0,
+      "f1_media": 0.0,
+      "f1_de": 0.0,
+      "exactitud_balanceada_media": 0.5,
+      "exactitud_balanceada_de": 0.0
+    },
+    {
+      "tarea": "binaria_130",
+      "modelo": "Dummy-mayoritaria",
+      "variante": "sin_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.5,
+      "auc_de": 0.0,
+      "auc_paciente_media": 0.5241364211236333,
+      "auc_paciente_de": 0.042821375582166345,
+      "precision_media": 0.0,
+      "precision_de": 0.0,
+      "recall_media": 0.0,
+      "recall_de": 0.0,
+      "f1_media": 0.0,
+      "f1_de": 0.0,
+      "exactitud_balanceada_media": 0.5,
+      "exactitud_balanceada_de": 0.0
+    },
+    {
+      "tarea": "binaria_130",
+      "modelo": "LightGBM-clf",
+      "variante": "con_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.651121243390244,
+      "auc_de": 0.05807640072321681,
+      "auc_paciente_media": 0.6432937173236171,
+      "auc_paciente_de": 0.07498187540874365,
+      "precision_media": 0.5137240380145242,
+      "precision_de": 0.07831734260874886,
+      "recall_media": 0.6323877075375864,
+      "recall_de": 0.08340107065883655,
+      "f1_media": 0.5647681663374553,
+      "f1_de": 0.07182720083496544,
+      "exactitud_balanceada_media": 0.607560054243099,
+      "exactitud_balanceada_de": 0.05425607011173224
+    },
+    {
+      "tarea": "binaria_130",
+      "modelo": "LightGBM-clf",
+      "variante": "sin_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.6356788938662337,
+      "auc_de": 0.05558508155688188,
+      "auc_paciente_media": 0.6293077680895355,
+      "auc_paciente_de": 0.07507483135479176,
+      "precision_media": 0.5072694402434316,
+      "precision_de": 0.0659980439234102,
+      "recall_media": 0.6067629837245728,
+      "recall_de": 0.0911930833653268,
+      "f1_media": 0.5496901960235182,
+      "f1_de": 0.06377089569076491,
+      "exactitud_balanceada_media": 0.59774584934957,
+      "exactitud_balanceada_de": 0.04104008388572712
+    },
+    {
+      "tarea": "binaria_130",
+      "modelo": "RegresionLogistica",
+      "variante": "con_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.6503275144217512,
+      "auc_de": 0.04954510969192133,
+      "auc_paciente_media": 0.6406335199103405,
+      "auc_paciente_de": 0.07313859983573838,
+      "precision_media": 0.5109487307704899,
+      "precision_de": 0.06316952956737411,
+      "recall_media": 0.6451278815906176,
+      "recall_de": 0.06865318101449121,
+      "f1_media": 0.5685529658783083,
+      "f1_de": 0.057343370017676074,
+      "exactitud_balanceada_media": 0.6092967892325164,
+      "exactitud_balanceada_de": 0.04050962707866267
+    },
+    {
+      "tarea": "binaria_130",
+      "modelo": "RegresionLogistica",
+      "variante": "sin_papagei",
+      "n_pliegues": 10,
+      "auc_media": 0.6333695778088598,
+      "auc_de": 0.060147562335775825,
+      "auc_paciente_media": 0.6227582643229601,
+      "auc_paciente_de": 0.08971136194848243,
+      "precision_media": 0.5069523398956042,
+      "precision_de": 0.05895672825764777,
+      "recall_media": 0.6039874868525515,
+      "recall_de": 0.07488565212773761,
+      "f1_media": 0.5493645318710305,
+      "f1_de": 0.058145612418643244,
+      "exactitud_balanceada_media": 0.5980431318476019,
+      "exactitud_balanceada_de": 0.04420650810304381
+    }
+  ],
+  "diferencias_pareadas": [
+    {
+      "tarea": "binaria",
+      "modelo": "Dummy-mayoritaria",
+      "auc": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      },
+      "auc_paciente": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      },
+      "precision": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      },
+      "f1": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      },
+      "exactitud_balanceada": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "tarea": "binaria",
+      "modelo": "LightGBM-clf",
+      "auc": {
+        "media": 0.019514742914191186,
+        "de": 0.016938582931372605,
+        "n_pliegues": 10,
+        "n_positivos": 9,
+        "ic95_t": [
+          0.007397610636876967,
+          0.031631875191505406
+        ]
+      },
+      "auc_paciente": {
+        "media": 0.019804496578690146,
+        "de": 0.02664451207923973,
+        "n_pliegues": 10,
+        "n_positivos": 7,
+        "ic95_t": [
+          0.0007441608565872115,
+          0.03886483230079308
+        ]
+      },
+      "precision": {
+        "media": 0.007365680990869245,
+        "de": 0.02516458829867182,
+        "n_pliegues": 10,
+        "n_positivos": 6,
+        "ic95_t": [
+          -0.010635981034494223,
+          0.02536734301623271
+        ]
+      },
+      "recall": {
+        "media": 0.030388234927985997,
+        "de": 0.05773574618104258,
+        "n_pliegues": 10,
+        "n_positivos": 6,
+        "ic95_t": [
+          -0.010913429823992248,
+          0.07168989967996424
+        ]
+      },
+      "f1": {
+        "media": 0.015648022725253084,
+        "de": 0.03618885377196188,
+        "n_pliegues": 10,
+        "n_positivos": 6,
+        "ic95_t": [
+          -0.010239923739682386,
+          0.04153596919018855
+        ]
+      },
+      "exactitud_balanceada": {
+        "media": 0.009334000125665386,
+        "de": 0.028968864874431857,
+        "n_pliegues": 10,
+        "n_positivos": 6,
+        "ic95_t": [
+          -0.011389077420390456,
+          0.03005707767172123
+        ]
+      }
+    },
+    {
+      "tarea": "binaria",
+      "modelo": "RegresionLogistica",
+      "auc": {
+        "media": 0.016945210225988938,
+        "de": 0.02607890526810192,
+        "n_pliegues": 10,
+        "n_positivos": 7,
+        "ic95_t": [
+          -0.0017105147577025186,
+          0.0356009352096804
+        ]
+      },
+      "auc_paciente": {
+        "media": 0.024768654284783264,
+        "de": 0.04185505308335855,
+        "n_pliegues": 10,
+        "n_positivos": 8,
+        "ic95_t": [
+          -0.005172646988166038,
+          0.054709955557732566
+        ]
+      },
+      "precision": {
+        "media": 0.011215328263240764,
+        "de": 0.017359349848583065,
+        "n_pliegues": 10,
+        "n_positivos": 6,
+        "ic95_t": [
+          -0.0012028025341039427,
+          0.02363345906058547
+        ]
+      },
+      "recall": {
+        "media": 0.042032704333993684,
+        "de": 0.05082969069439824,
+        "n_pliegues": 10,
+        "n_positivos": 8,
+        "ic95_t": [
+          0.005671334067403076,
+          0.07839407460058428
+        ]
+      },
+      "f1": {
+        "media": 0.020547390642550883,
+        "de": 0.022619558848722982,
+        "n_pliegues": 10,
+        "n_positivos": 9,
+        "ic95_t": [
+          0.00436633301010704,
+          0.036728448274994725
+        ]
+      },
+      "exactitud_balanceada": {
+        "media": 0.017045462733195606,
+        "de": 0.019496355511043603,
+        "n_pliegues": 10,
+        "n_positivos": 8,
+        "ic95_t": [
+          0.003098610177111336,
+          0.030992315289279877
+        ]
+      }
+    },
+    {
+      "tarea": "binaria_130",
+      "modelo": "Dummy-mayoritaria",
+      "auc": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      },
+      "auc_paciente": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      },
+      "precision": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      },
+      "f1": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      },
+      "exactitud_balanceada": {
+        "media": 0.0,
+        "de": 0.0,
+        "n_pliegues": 10,
+        "n_positivos": 0,
+        "ic95_t": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "tarea": "binaria_130",
+      "modelo": "LightGBM-clf",
+      "auc": {
+        "media": 0.015442349524010423,
+        "de": 0.016552527996192463,
+        "n_pliegues": 10,
+        "n_positivos": 9,
+        "ic95_t": [
+          0.0036013843106613777,
+          0.027283314737359468
+        ]
+      },
+      "auc_paciente": {
+        "media": 0.013985949234081507,
+        "de": 0.027584211552977786,
+        "n_pliegues": 10,
+        "n_positivos": 7,
+        "ic95_t": [
+          -0.005746606996096944,
+          0.03371850546425996
+        ]
+      },
+      "precision": {
+        "media": 0.006454597771092668,
+        "de": 0.02378637757909867,
+        "n_pliegues": 10,
+        "n_positivos": 6,
+        "ic95_t": [
+          -0.010561151698141345,
+          0.02347034724032668
+        ]
+      },
+      "recall": {
+        "media": 0.0256247238130136,
+        "de": 0.03023282095526523,
+        "n_pliegues": 10,
+        "n_positivos": 9,
+        "ic95_t": [
+          0.003997466555689992,
+          0.04725198107033721
+        ]
+      },
+      "f1": {
+        "media": 0.015077970313937112,
+        "de": 0.02317701910552597,
+        "n_pliegues": 10,
+        "n_positivos": 7,
+        "ic95_t": [
+          -0.0015018703630149295,
+          0.03165781099088916
+        ]
+      },
+      "exactitud_balanceada": {
+        "media": 0.009814204893529077,
+        "de": 0.022826420363834882,
+        "n_pliegues": 10,
+        "n_positivos": 7,
+        "ic95_t": [
+          -0.006514832552329618,
+          0.026143242339387772
+        ]
+      }
+    },
+    {
+      "tarea": "binaria_130",
+      "modelo": "RegresionLogistica",
+      "auc": {
+        "media": 0.016957936612891446,
+        "de": 0.026090929000715014,
+        "n_pliegues": 10,
+        "n_positivos": 8,
+        "ic95_t": [
+          -0.0017063896309603317,
+          0.03562226285674322
+        ]
+      },
+      "auc_paciente": {
+        "media": 0.017875255587380328,
+        "de": 0.05418515096372838,
+        "n_pliegues": 10,
+        "n_positivos": 6,
+        "ic95_t": [
+          -0.020886466355585786,
+          0.05663697753034644
+        ]
+      },
+      "precision": {
+        "media": 0.003996390874885675,
+        "de": 0.021949711831599408,
+        "n_pliegues": 10,
+        "n_positivos": 4,
+        "ic95_t": [
+          -0.011705487067914968,
+          0.01969826881768632
+        ]
+      },
+      "recall": {
+        "media": 0.041140394738066036,
+        "de": 0.04133062500599091,
+        "n_pliegues": 10,
+        "n_positivos": 8,
+        "ic95_t": [
+          0.011574246711946592,
+          0.07070654276418548
+        ]
+      },
+      "f1": {
+        "media": 0.01918843400727769,
+        "de": 0.024695125700084235,
+        "n_pliegues": 10,
+        "n_positivos": 8,
+        "ic95_t": [
+          0.001522605293908786,
+          0.0368542627206466
+        ]
+      },
+      "exactitud_balanceada": {
+        "media": 0.011253657384914573,
+        "de": 0.02220776312747008,
+        "n_pliegues": 10,
+        "n_positivos": 7,
+        "ic95_t": [
+          -0.004632819334481838,
+          0.027140134104310983
+        ]
+      }
+    }
+  ],
+  "ic_delta_auc_paciente_binaria": {
+    "LightGBM-clf": {
+      "diferencia": 0.020231718677223953,
+      "ic_inf": 0.0016864441178747692,
+      "ic_sup": 0.039520247277256275,
+      "n_bootstrap_validos": 2000,
+      "n_pacientes": 417
+    },
+    "RegresionLogistica": {
+      "diferencia": 0.03321495109455064,
+      "ic_inf": 0.0021243426667213127,
+      "ic_sup": 0.0636396716348392,
+      "n_bootstrap_validos": 2000,
+      "n_pacientes": 417
+    }
+  },
+  "papagei_mejora_clasificacion": true,
+  "alcanza_auc_0_70": false,
+  "criterios": {
+    "papagei_mejora_clasificacion": "ic_inf ΔAUC paciente LightGBM-clf binaria > 0 y media de ΔAUC ventana por pliegue > 0",
+    "alcanza_auc_0_70": "AUC ventana medio de LightGBM-clf binaria con_papagei >= 0.70"
+  },
+  "n_pliegues": 10,
+  "semilla": 20260920,
+  "n_pacientes": 417,
+  "n_ventanas": 8549,
+  "n_columnas": {
+    "sin_papagei": 35,
+    "con_papagei": 67
+  },
+  "n_componentes_pca": 32,
+  "limitacion": "PaPaGei se preentrenó sin etiquetas con VitalDB, MIMIC-III y MESA; pudo ver señales de estos pacientes, pero nunca su presión"
+}

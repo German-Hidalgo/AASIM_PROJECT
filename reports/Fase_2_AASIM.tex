@@ -73,7 +73,7 @@ El análisis exploratorio y la inspección individual de ventanas ratifican la i
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{ecg_abp_sample.png}
-\caption{Forma de onda sincronizada de 10~segundos (1250 muestras a $f_s = 125\text{ Hz}$) para el paciente \texttt{p000160.mat} (Ventana \#0, \texttt{IncludeFlag} = 1). Panel superior: Electrocardiograma normalizado y filtrado (\texttt{ECG\_F}) con complejos QRS nítidos. Panel inferior: Curva continua de presión arterial invasiva (\texttt{ABP\_F}) y niveles promedio de $\text{SBP} = 121.0\text{ mmHg}$ y $\text{DBP} = 63.0\text{ mmHg}$.}
+\caption{Forma de onda sincronizada de 10~segundos (1250 muestras a $f_s = 125\text{ Hz}$) para el paciente un paciente de ejemplo (ID seudonimizado) (Ventana \#0, \texttt{IncludeFlag} = 1). Panel superior: Electrocardiograma normalizado y filtrado (\texttt{ECG\_F}) con complejos QRS nítidos. Panel inferior: Curva continua de presión arterial invasiva (\texttt{ABP\_F}) y niveles promedio de $\text{SBP} = 121.0\text{ mmHg}$ y $\text{DBP} = 63.0\text{ mmHg}$.}
 \label{fig:ecg_abp_sample}
 \end{figure}
 
@@ -114,7 +114,7 @@ Al plantear arquitecturas de aprendizaje profundo supervisado sobre datos contin
 
 \subsection{Fuga de Datos por Sujeto (\textit{Subject-level Data Leakage})}
 \begin{itemize}
-    \item \textbf{Mecanismo del riesgo:} Un mismo paciente aporta entre decenas y cientos de ventanas de $10\text{ s}$ (por ejemplo, el sujeto \texttt{p000160.mat} cuenta con 82 ventanas validadas). Si se aplica una división aleatoria estándar de muestras (\textit{random train-test split}), fragmentos del mismo sujeto convivirán en entrenamiento y test.
+    \item \textbf{Mecanismo del riesgo:} Un mismo paciente aporta entre decenas y cientos de ventanas de $10\text{ s}$ (por ejemplo, un sujeto de ejemplo cuenta con 82 ventanas validadas). Si se aplica una división aleatoria estándar de muestras (\textit{random train-test split}), fragmentos del mismo sujeto convivirán en entrenamiento y test.
     \item \textbf{Impacto:} La red memoriza las constantes biométricas y la morfología basal del QRS específica del individuo, en lugar de aprender el mapeo biomecánico de rigidez arterial. Esto genera un sobreajuste severo que infla falsamente el coeficiente $R^2$, colapsando ante nuevos sujetos.
     \item \textbf{Mitigación:} Partición obligatoria agrupada por paciente (\textit{Patient-wise Split} o \texttt{GroupKFold} sobre \texttt{SubjectID}).
 \end{itemize}

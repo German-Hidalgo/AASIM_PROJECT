@@ -1,0 +1,19 @@
+{
+  "declaracion_regulatoria": "Prueba de concepto académica. No apto para diagnóstico clínico.",
+  "decision_propuesta": "NO_GO",
+  "estado_firma": "PROPUESTA",
+  "decision_final": null,
+  "despliegue": "no habilitado",
+  "n_estratos_problema": 2,
+  "eventos_raros": {
+    "dev": {
+      "pas_mayor_160": "ok",
+      "pas_mayor_180": "insuficiente",
+      "pas_menor_90": "ok"
+    }
+  },
+  "resumen_fase4": {
+    "ruta": "/home/luisrocha/Escritorio/AASIM_PROYECTO/results/evaluation/fase4/resumen_fase4.json",
+    "sha256": "3bd1ebf46edd61dfc8f76b5a31861e298317381ef0dbbc999afc031931c1b190"
+  }
+}

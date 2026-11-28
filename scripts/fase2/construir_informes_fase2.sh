@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Compila los tres informes de la Fase 2 (Markdown -> PDF) en build/reports.
-# Uso, desde la raíz del repositorio:  bash scripts/fase2/construir_informes_fase2.sh
 set -euo pipefail
 
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

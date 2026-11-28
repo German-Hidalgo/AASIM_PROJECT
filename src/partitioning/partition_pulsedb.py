@@ -1,19 +1,3 @@
-"""Partición anti-fuga del corpus PulseDB v2.0 (Fase 2, AASIM).
-
-Aplica sobre el catálogo de sujetos adultos las particiones definidas en
-``src/partitioning/split_dataset.py``:
-
-* Patient-Wise 70/15/15 estratificada por fuente, grupo de edad, sexo y estrato de PAS
-  mediana del sujeto, con aserción criptográfica de intersección vacía y manifiesto sellado.
-* Leave-one-site-out entre las dos fuentes (MIMIC y VitalDB). Con solo dos centros no es
-  posible una partición site-wise 70/15/15 (exige tres o más); se documenta como limitación.
-
-Los manifiestos usan los identificadores opacos ``SUBJ-xxxxx`` del catálogo, no los nombres
-originales de PulseDB.
-
-Responsable: Rocha (ingeniería TI); revisión de privacidad: Hidalgo.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -40,7 +24,6 @@ ETIQUETAS_EDAD = ["18-39", "40-64", "65+"]
 
 
 def preparar_sujetos(dir_cat: Path) -> pd.DataFrame:
-    """Tabla de sujetos adultos con las columnas de estratificación y ``site_id``."""
     suj = pd.read_csv(dir_cat / "sujetos.csv")
     lab = pd.read_csv(
         dir_cat / "etiquetas_segmentos.csv.gz", usecols=["subject_id", "sbp_mmhg"]
@@ -82,7 +65,6 @@ def _resumen(m: SplitManifest, suj: pd.DataFrame) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Genera manifiestos, certificados y resumen."""
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--catalogo", type=Path, default=Path("data/processed/pulsedb_catalogo")

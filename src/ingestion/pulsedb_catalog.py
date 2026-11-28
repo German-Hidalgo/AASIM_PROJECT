@@ -1,19 +1,3 @@
-"""Catálogo de metadatos y etiquetas de PulseDB v2.0 para la Fase 2 del sistema AASIM.
-
-Lee únicamente los archivos ``Info_Files/PulseDB_Info.mat`` (metadatos por sujeto y presión
-de referencia por segmento) sin abrir las formas de onda de ``Segment_Files``. Con ello se
-obtiene, a bajo costo, la información necesaria para el Data Quality Report: distribución de
-PAS/PAD, cuotas de la norma ANSI/AAMI/ISO 81060-2, composición demográfica y balance entre
-las dos fuentes (MIMIC y VitalDB).
-
-Privacidad (RNF1): el nombre original de cada sujeto (``p000160_0``) y las marcas temporales
-de caso (fechas desplazadas) no se exportan al catálogo analítico. El catálogo usa
-identificadores opacos ``SUBJ-xxxxx`` asignados por permutación aleatoria; la tabla de
-correspondencia se escribe aparte, en un archivo de acceso restringido.
-
-Autores: Rocha (ingeniería TI) e Hidalgo (privacidad).
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -37,12 +21,10 @@ CAMPOS_ESCALARES: tuple[str, ...] = (
 
 
 def _cadena(a: np.ndarray) -> str:
-    """Decodifica una cadena MATLAB (uint16) a ``str``."""
     return "".join(chr(int(c)) for c in np.asarray(a).ravel())
 
 
 def _escalar(h: h5py.File, ref: Any) -> float:
-    """Lee un escalar numérico referenciado; devuelve NaN si el dato no existe."""
     a = np.asarray(h[ref], dtype=float).ravel()
     return float(a[0]) if a.size else float("nan")
 
@@ -55,25 +37,6 @@ def catalogar(
     cada: int = 100,
     semilla: int | None = None,
 ) -> None:
-    """Extrae el catálogo por sujeto y por segmento.
-
-    Parameters
-    ----------
-    ruta_info:
-        Ruta a ``PulseDB_Info.mat``.
-    salida:
-        Directorio de salida (se crea si no existe).
-    ruta_corr:
-        Archivo de la tabla de correspondencia (acceso restringido, fuera del catálogo).
-    max_sujetos:
-        Límite opcional de sujetos, útil para pruebas.
-    cada:
-        Frecuencia (en sujetos) de escritura del avance por consola.
-    semilla:
-        Semilla de la permutación de identificadores. Por defecto es aleatoria (los
-        identificadores no son reproducibles, por privacidad); fíjela solo para
-        regenerar exactamente un catálogo previo.
-    """
     salida.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     filas_sujeto: list[dict[str, Any]] = []
@@ -84,7 +47,6 @@ def catalogar(
         n = info["Subj_Age"].shape[1]
         if max_sujetos is not None:
             n = min(n, max_sujetos)
-        # Identificadores opacos por permutación aleatoria (sin relación con el orden original).
         rng = np.random.default_rng(
             secrets.randbits(64) if semilla is None else semilla
         )
@@ -130,7 +92,6 @@ def catalogar(
         w.writeheader()
         w.writerows(filas_sujeto)
 
-    # Tabla de correspondencia: acceso restringido (protocolo de custodia, RNF1).
     ruta_corr.parent.mkdir(parents=True, exist_ok=True)
     with open(ruta_corr, "w", newline="") as f:
         w = csv.writer(f)
@@ -142,7 +103,6 @@ def catalogar(
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Punto de entrada de línea de comandos."""
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--info", type=Path, required=True, help="Ruta a PulseDB_Info.mat")
     p.add_argument("--out", type=Path, default=Path("data/processed/pulsedb_catalogo"))

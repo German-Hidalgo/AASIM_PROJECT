@@ -1,0 +1,73 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\usetheme{Madrid}
+
+\newcommand{\dirfase}{results/evaluation/fase5}
+\newcommand{\figuraosino}[2][0.75]{%
+  \IfFileExists{\dirfase/figuras/#2}%
+    {\centering\includegraphics[width=#1\textwidth,height=0.7\textheight,keepaspectratio]{\dirfase/figuras/#2}}%
+    {\centering\textit{Figura pendiente: \detokenize{#2}}}}
+\newcommand{\tablaosino}[1]{%
+  \IfFileExists{\dirfase/tablas/#1.tex}%
+    {{\tiny\input{\dirfase/tablas/#1.tex}}}%
+    {\centering\textit{Tabla pendiente: \detokenize{#1}}}}
+
+\title{Fase 5: Decisión go/no-go y despliegue controlado}
+\subtitle{Sistema AASIM — estimación de PAS desde ECG + PPG}
+\author{Rocha · Buitrago · Hidalgo}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \begin{center}\small\textcolor{red}{Prueba de concepto académica. No apto para diagnóstico clínico.}\end{center}
+\end{frame}
+
+\begin{frame}{Reglas de la Fase 5}
+  \begin{itemize}
+    \item \textbf{R4:} nada se ajusta con test; cortes, $q_{90}$ y $\sigma$ congelados.
+    \item Decisión \textbf{propuesta por el código} y \textbf{firmada por tres personas}.
+    \item Techo regulatorio: sandbox de investigación (modo sombra), nunca uso clínico.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Decisión go/no-go}
+  \tablaosino{tabla_go_no_go}
+\end{frame}
+
+\begin{frame}{Evaluación estratificada}
+  \begin{columns}
+    \column{0.5\textwidth}\figuraosino[0.95]{forest_mae_dev.png}
+    \column{0.5\textwidth}\figuraosino[0.95]{dev_vs_test_estratos.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Clasificación}
+  \begin{columns}
+    \column{0.5\textwidth}\figuraosino[0.95]{matriz_3clases_test.png}
+    \column{0.5\textwidth}\figuraosino[0.95]{roc_estratos_fuente_test.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Eventos raros: lift y gain}
+  \tablaosino{tabla_lift_gain}
+\end{frame}
+
+\begin{frame}{Plan de mitigación}
+  \tablaosino{tabla_mitigacion}
+\end{frame}
+
+\begin{frame}{Monitoreo en sandbox}
+  \begin{columns}
+    \column{0.5\textwidth}\figuraosino[0.95]{monitoreo_psi.png}
+    \column{0.5\textwidth}\figuraosino[0.95]{monitoreo_mae.png}
+  \end{columns}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,143 @@
+........................................................................ [ 26%]
+.......F................................................................ [ 53%]
+........................................................................ [ 80%]
+....................................................                     [100%]
+=================================== FAILURES ===================================
+________________ test_extremo_a_extremo_igual_que_por_features _________________
+
+artefacto = (PosixPath('/tmp/pytest-of-luisrocha/pytest-1/test_extremo_a_extremo_igual_q0/modelos/1.0.0'), ModeloEscalon(id_escalo... 0.95   8.0   0.7
+119  SUBJ-00054   val          7  MIMIC  ...     0.229727  0.95   8.0   0.7
+
+[120 rows x 17 columns])
+tmp_path = PosixPath('/tmp/pytest-of-luisrocha/pytest-1/test_extremo_a_extremo_igual_q0')
+
+    def test_extremo_a_extremo_igual_que_por_features(artefacto, tmp_path) -> None:
+        """Las features de ``features_de_ventana`` coinciden con las del muestreador y
+        el modo de extremo a extremo predice lo mismo que el modo por features."""
+        pytest.importorskip("h5py")
+        import h5py
+        import synthetic_pulsedb as sp
+    
+        from src.ingestion import pulsedb_sample as ps
+        from src.serving.inferencia import features_de_ventana
+    
+        sp.escribir_sujeto(tmp_path / "p1.mat", 6, seed=3)
+        fila = pd.Series({"subject_id": "SUBJ-00001", "source": "MIMIC", "biological_sex": "M", "Subj_Age": 50.0})
+        encabezado = ps.columnas_salida()
+        with open(tmp_path / "v.csv", "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(encabezado)
+            ps.procesar_sujeto(tmp_path / "p1.mat", fila, 6, np.random.default_rng(0), w,
+                               encabezado[len(ps.COLUMNAS_BASE):], tmp_path / "npy", None, factor_intentos=1)
+        entrenamiento = pd.read_csv(tmp_path / "v.csv")
+        cols = ["feat_pat_pico_media_ms", "feat_pat_pendiente_media_ms", "feat_ecg_picos_lpm",
+                "feat_ppg_curtosis", "feat_ecg_rms"]
+        ecgs, ppgs = [], []
+        with h5py.File(tmp_path / "p1.mat", "r") as h:
+            g = h["Subj_Wins"]
+            for _, r in entrenamiento.iterrows():
+                j = int(r["win_index"])
+                ecg = ps._leer(h, g, "ECG_Raw", j).ravel().astype(np.float64)
+                ppg = ps._leer(h, g, "PPG_Raw", j).ravel().astype(np.float64)
+                ecgs.append(ecg)
+                ppgs.append(ppg)
+                inf = features_de_ventana(ecg, ppg, 125.0)
+                assert int(inf["quality_flag"]) == int(r["quality_flag"])
+>               esperado = r[cols].to_numpy(dtype=float)
+                           ^^^^^^^
+
+tests/test_fase4_serving.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/pandas/core/series.py:991: in __getitem__
+    return self._get_with(key)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/pandas/core/series.py:1003: in _get_with
+    return self.loc[key]
+           ^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/pandas/core/indexing.py:1207: in __getitem__
+    return self._getitem_axis(maybe_callable, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/pandas/core/indexing.py:1438: in _getitem_axis
+    return self._getitem_iterable(key, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/pandas/core/indexing.py:1378: in _getitem_iterable
+    keyarr, indexer = self._get_listlike_indexer(key, axis)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/pandas/core/indexing.py:1576: in _get_listlike_indexer
+    keyarr, indexer = ax._get_indexer_strict(key, axis_name)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/pandas/core/indexes/base.py:6302: in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Index(['subject_id', 'source', 'biological_sex', 'age', 'win_index',
+       'sbp_mmhg', 'dbp_mmhg', 'label_reason_code...at_pie_media_ms',
+       'feat_pat_pie_sd_ms', 'feat_pat_n_latidos', 'feat_pat_valida'],
+      dtype='str', length=124)
+key = Index(['feat_pat_pico_media_ms', 'feat_pat_pendiente_media_ms',
+       'feat_ecg_picos_lpm', 'feat_ppg_curtosis', 'feat_ecg_rms'],
+      dtype='str')
+indexer = array([ -1,  -1,  98, 118,  94]), axis_name = 'index'
+
+    def _raise_if_missing(self, key, indexer, axis_name: str_t) -> None:
+        """
+        Check that indexer can be used to return a result.
+    
+        e.g. at least one element was found,
+        unless the list of keys was actually empty.
+    
+        Parameters
+        ----------
+        key : list-like
+            Targeted labels (only used to show correct error message).
+        indexer: array-like of booleans
+            Indices corresponding to the key,
+            (with -1 indicating not found).
+        axis_name : str
+    
+        Raises
+        ------
+        KeyError
+            If at least one key was requested but none was found.
+        """
+        if len(key) == 0:
+            return
+    
+        # Count missing values
+        missing_mask = indexer < 0
+        nmissing = missing_mask.sum()
+    
+        if nmissing:
+            if nmissing == len(indexer):
+                raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+    
+            not_found = list(ensure_index(key)[missing_mask.nonzero()[0]].unique())
+>           raise KeyError(f"{not_found} not in index")
+E           KeyError: "['feat_pat_pico_media_ms', 'feat_pat_pendiente_media_ms'] not in index"
+
+.venv/lib/python3.13/site-packages/pandas/core/indexes/base.py:6355: KeyError
+=============================== warnings summary ===============================
+tests/test_etapa5_cv_hibrida.py::test_metricas_clf_perfectas_y_auc_indefinido
+tests/test_paso4_correcciones.py::test_baselines_clasificacion_sin_error_float
+tests/test_paso4_correcciones.py::test_baselines_clasificacion_sin_error_float
+  /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+    warnings.warn("y_pred contains classes not in y_true")
+
+tests/test_fase4_explicabilidad.py::test_contribuciones_lightgbm_suman_la_prediccion
+tests/test_pasos7_8.py::test_evaluar_escalera_ejecucion
+tests/test_pasos7_8.py::test_evaluar_escalera_ejecucion
+tests/test_pasos7_8.py::test_evaluar_escalera_ejecucion
+tests/test_pasos7_8.py::test_escalera_devuelve_oof_completas
+tests/test_pasos7_8.py::test_escalera_devuelve_oof_completas
+tests/test_pasos7_8.py::test_escalera_devuelve_oof_completas
+  /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+    eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+
+tests/test_paso4_correcciones.py::test_baselines_clasificacion_sin_error_float
+  /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_fase4_serving.py::test_extremo_a_extremo_igual_que_por_features
+1 failed, 267 passed, 11 warnings in 48.15s

@@ -1,0 +1,43 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Evaluación estratificada por paciente (estratos con $<$5 pacientes suprimidos)}
+\label{tab:estratificacion}
+\begin{tabular}{lllrlrrl}
+\toprule
+Conj. & Variable & Estrato & n pac. & MAE [IC 95\%] & Sesgo & Cobert. & Estado \\
+\midrule
+dev & sexo & F & 185 & 18.76 [17.38, 20.18] & 0.11 & 0.90 & ok \\
+dev & sexo & M & 232 & 18.54 [17.24, 20.12] & 0.41 & 0.90 & ok \\
+dev & edad & 40-60 & 142 & 18.00 [16.55, 19.55] & -0.44 & 0.92 & ok \\
+dev & edad & 60-75 & 146 & 18.77 [17.25, 20.41] & 0.45 & 0.90 & ok \\
+dev & edad & <40 & 46 & 17.27 [14.29, 20.66] & 3.45 & 0.90 & ok \\
+dev & edad & $\geq$75 & 83 & 20.25 [17.51, 22.90] & -0.54 & 0.87 & ok \\
+dev & fuente & MIMIC (UCI) & 205 & 18.78 [17.22, 20.46] & -0.03 & 0.89 & ok \\
+dev & fuente & VitalDB (quirófano) & 212 & 18.50 [17.33, 19.78] & 0.59 & 0.91 & ok \\
+dev & estrato\_pas & 120-140 & 132 & 11.74 [10.86, 12.62] & -4.34 & 0.98 & ok \\
+dev & estrato\_pas & <120 & 184 & 19.72 [18.25, 21.32] & 17.24 & 0.89 & ok \\
+dev & estrato\_pas & $\geq$140 & 101 & 25.69 [23.88, 27.50] & -24.58 & 0.83 & ok \textbf{(peor)} \\
+dev & estado\_hta & HTA & 101 & 25.69 [23.96, 27.52] & -24.58 & 0.83 & ok \textbf{(peor)} \\
+dev & estado\_hta & no HTA & 316 & 16.38 [15.38, 17.48] & 8.23 & 0.93 & ok \\
+dev & frecuencia\_cardiaca & 60-100 & 326 & 18.58 [17.47, 19.70] & -0.34 & 0.91 & ok \\
+dev & frecuencia\_cardiaca & <60 & 38 & 16.39 [13.92, 19.07] & -0.53 & 0.94 & ok \\
+dev & frecuencia\_cardiaca & $\geq$100 & 49 & 21.24 [17.26, 25.41] & 4.63 & 0.80 & ok \\
+dev & ppg\_completo & <1 & 34 & 20.90 [17.22, 24.72] & -4.62 & 0.87 & ok \\
+dev & ppg\_completo & =1 & 383 & 18.44 [17.39, 19.39] & 0.72 & 0.91 & ok \\
+dev & fuente×sexo & MIMIC (UCI) | F & 84 & 17.67 [15.42, 20.07] & 1.02 & 0.91 & ok \\
+dev & fuente×sexo & MIMIC (UCI) | M & 121 & 19.54 [17.31, 21.88] & -0.77 & 0.88 & ok \\
+dev & fuente×sexo & VitalDB (quirófano) | F & 101 & 19.66 [17.74, 21.53] & -0.64 & 0.90 & ok \\
+dev & fuente×sexo & VitalDB (quirófano) | M & 111 & 17.45 [16.10, 18.91] & 1.70 & 0.93 & ok \\
+dev & fuente×edad & MIMIC (UCI) | 40-60 & 66 & 17.50 [15.16, 20.01] & -2.36 & 0.91 & ok \\
+dev & fuente×edad & MIMIC (UCI) | 60-75 & 66 & 19.03 [16.60, 21.81] & -0.03 & 0.90 & ok \\
+dev & fuente×edad & MIMIC (UCI) | <40 & 21 & 17.67 [12.40, 23.02] & 6.38 & 0.87 & ok \\
+dev & fuente×edad & MIMIC (UCI) | $\geq$75 & 52 & 20.52 [17.04, 24.47] & 0.32 & 0.85 & ok \\
+dev & fuente×edad & VitalDB (quirófano) | 40-60 & 76 & 18.44 [16.60, 20.37] & 1.23 & 0.93 & ok \\
+dev & fuente×edad & VitalDB (quirófano) | 60-75 & 80 & 18.55 [16.60, 20.65] & 0.84 & 0.90 & ok \\
+dev & fuente×edad & VitalDB (quirófano) | <40 & 25 & 16.94 [13.32, 20.60] & 0.99 & 0.93 & ok \\
+dev & fuente×edad & VitalDB (quirófano) | $\geq$75 & 31 & 19.80 [16.89, 22.98] & -1.99 & 0.89 & ok \\
+test & \textit{pendiente} & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,9 @@
+{
+  "brecha_al_sujeto_mmhg": -6.925,
+  "mae_rf_label_shuffle": 19.402669921717145,
+  "mae_rf_split_aleatorio": 11.802808118155713,
+  "mae_rf_split_sujeto": 18.727768825823812,
+  "n_sujetos_train": 292,
+  "n_sujetos_val": 51,
+  "shuffle_vs_dummy": 19.403
+}

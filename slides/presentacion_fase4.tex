@@ -1,0 +1,93 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\usetheme{Madrid}
+
+\newcommand{\dirfase}{results/evaluation/fase4}
+\newcommand{\figura}[2][0.75]{%
+  \IfFileExists{\dirfase/figuras/#2}%
+    {\centering\includegraphics[width=#1\textwidth,height=0.7\textheight,keepaspectratio]{\dirfase/figuras/#2}}%
+    {\centering\textit{Figura pendiente: \detokenize{#2}}}}
+\newcommand{\tabla}[1]{%
+  \IfFileExists{\dirfase/tablas/#1.tex}%
+    {{\tiny\input{\dirfase/tablas/#1.tex}}}%
+    {\centering\textit{Tabla pendiente: \detokenize{#1}}}}
+
+\title{Fase 4: Evaluación, empaquetado y validez}
+\subtitle{Sistema AASIM — estimación de PAS desde ECG + PPG}
+\author{Rocha · Buitrago · Hidalgo}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \begin{center}\small\textcolor{red}{Prueba de concepto académica. No apto para diagnóstico clínico.}\end{center}
+\end{frame}
+
+\begin{frame}{Reglas de la Fase 4}
+  \begin{itemize}
+    \item \textbf{R4:} nada se ajusta con test; todo sale de las predicciones OOF.
+    \item Unidad de análisis: el \textbf{paciente} (bootstrap de pacientes).
+    \item Registro append-only con hashes de código, datos y artefactos.
+    \item Ningún número escrito a mano: tablas generadas desde los JSON.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Semáforo (entrada del go/no-go de la Fase 5)}
+  \tabla{tabla_semaforo}
+\end{frame}
+
+\begin{frame}{Discriminación de HTA}
+  \begin{columns}
+    \column{0.5\textwidth}\figura[0.95]{roc_140_dev.png}
+    \column{0.5\textwidth}\figura[0.95]{pr_140_dev.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Desempeño e incertidumbre}
+  \tabla{tabla_desempeno}
+\end{frame}
+
+\begin{frame}{Calibración y regresión a la media}
+  \begin{columns}
+    \column{0.5\textwidth}\figura[0.95]{calibracion_regresion_dev.png}
+    \column{0.5\textwidth}\figura[0.95]{bland_altman_paciente_dev.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Umbrales y curva de decisión}
+  \begin{columns}
+    \column{0.5\textwidth}\figura[0.95]{curva_decision_140_dev.png}
+    \column{0.5\textwidth}\figura[0.95]{costos_sensibilidad_140.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Equidad por subgrupos}
+  \figura[0.9]{equidad_dev.png}
+\end{frame}
+
+\begin{frame}{Errores críticos}
+  \begin{columns}
+    \column{0.5\textwidth}\figura[0.95]{error_vs_pas_dev.png}
+    \column{0.5\textwidth}\figura[0.95]{smd_criticos.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Robustez y cambio de dominio}
+  \begin{columns}
+    \column{0.5\textwidth}\figura[0.95]{robustez_senal.png}
+    \column{0.5\textwidth}\figura[0.95]{dominio_fuente.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Riesgos}
+  \tabla{tabla_riesgos}
+\end{frame}
+
+\end{document}

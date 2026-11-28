@@ -1,260 +1,3459 @@
 {
   "cache": {
-    "n_pacientes": 33,
-    "n_ventanas": 1110,
+    "n_pacientes": 490,
+    "n_ventanas": 10037,
     "por_particion": [
       {
-        "n_pacientes": 5,
-        "n_ventanas": 173,
+        "n_pacientes": 73,
+        "n_ventanas": 1488,
         "split": "test"
       },
       {
-        "n_pacientes": 21,
-        "n_ventanas": 691,
+        "n_pacientes": 343,
+        "n_ventanas": 7049,
         "split": "train"
       },
       {
-        "n_pacientes": 7,
-        "n_ventanas": 246,
+        "n_pacientes": 74,
+        "n_ventanas": 1500,
         "split": "val"
       }
     ],
     "tipo": "abt_derivada",
     "ventanas_por_paciente_max": 60,
-    "ventanas_por_paciente_media": 33.63636363636363,
+    "ventanas_por_paciente_media": 20.483673469387757,
     "ventanas_por_paciente_min": 1
   },
   "pacientes": [
     {
       "fuentes": "MIMIC",
-      "n_ventanas": 41,
+      "n_ventanas": 20,
       "particion": "test",
-      "sbp_media": 137.4,
-      "subject_id": "SUBJ-01927"
+      "sbp_media": 129.0,
+      "subject_id": "SUBJ-00112"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 52,
+      "n_ventanas": 20,
       "particion": "test",
-      "sbp_media": 120.6,
-      "subject_id": "SUBJ-02584"
+      "sbp_media": 105.1,
+      "subject_id": "SUBJ-00154"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 12,
+      "n_ventanas": 20,
       "particion": "test",
-      "sbp_media": 119.4,
-      "subject_id": "SUBJ-03896"
+      "sbp_media": 96.9,
+      "subject_id": "SUBJ-00203"
     },
     {
       "fuentes": "MIMIC",
-      "n_ventanas": 44,
+      "n_ventanas": 20,
       "particion": "test",
-      "sbp_media": 161.3,
-      "subject_id": "SUBJ-03976"
-    },
-    {
-      "fuentes": "MIMIC",
-      "n_ventanas": 24,
-      "particion": "test",
-      "sbp_media": 100.1,
-      "subject_id": "SUBJ-04764"
+      "sbp_media": 132.0,
+      "subject_id": "SUBJ-00221"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 10,
-      "particion": "train",
-      "sbp_media": 109.3,
-      "subject_id": "SUBJ-00013"
-    },
-    {
-      "fuentes": "MIMIC",
-      "n_ventanas": 42,
-      "particion": "train",
-      "sbp_media": 97.6,
-      "subject_id": "SUBJ-00640"
-    },
-    {
-      "fuentes": "VitalDB",
-      "n_ventanas": 34,
-      "particion": "train",
-      "sbp_media": 104.3,
-      "subject_id": "SUBJ-00816"
-    },
-    {
-      "fuentes": "MIMIC",
-      "n_ventanas": 48,
-      "particion": "train",
-      "sbp_media": 113.3,
-      "subject_id": "SUBJ-00917"
-    },
-    {
-      "fuentes": "VitalDB",
-      "n_ventanas": 50,
-      "particion": "train",
-      "sbp_media": 114.1,
-      "subject_id": "SUBJ-00933"
-    },
-    {
-      "fuentes": "MIMIC",
-      "n_ventanas": 59,
-      "particion": "train",
+      "n_ventanas": 20,
+      "particion": "test",
       "sbp_media": 112.7,
-      "subject_id": "SUBJ-01256"
+      "subject_id": "SUBJ-00338"
     },
     {
       "fuentes": "MIMIC",
-      "n_ventanas": 58,
-      "particion": "train",
-      "sbp_media": 103.3,
-      "subject_id": "SUBJ-01370"
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 94.3,
+      "subject_id": "SUBJ-00359"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 154.4,
+      "subject_id": "SUBJ-00366"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 96.2,
+      "subject_id": "SUBJ-00403"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 119.9,
+      "subject_id": "SUBJ-00585"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 148.8,
+      "subject_id": "SUBJ-00649"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 93.6,
+      "subject_id": "SUBJ-00701"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 59,
-      "particion": "train",
-      "sbp_media": 142.5,
-      "subject_id": "SUBJ-01449"
-    },
-    {
-      "fuentes": "MIMIC",
-      "n_ventanas": 12,
-      "particion": "train",
-      "sbp_media": 112.5,
-      "subject_id": "SUBJ-01878"
+      "n_ventanas": 25,
+      "particion": "test",
+      "sbp_media": 102.5,
+      "subject_id": "SUBJ-00803"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 14,
-      "particion": "train",
-      "sbp_media": 136.9,
-      "subject_id": "SUBJ-02229"
+      "n_ventanas": 26,
+      "particion": "test",
+      "sbp_media": 89.7,
+      "subject_id": "SUBJ-00844"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 134.5,
+      "subject_id": "SUBJ-00925"
     },
     {
       "fuentes": "MIMIC",
-      "n_ventanas": 60,
-      "particion": "train",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 142.6,
+      "subject_id": "SUBJ-00942"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 145.2,
+      "subject_id": "SUBJ-01064"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 145.1,
+      "subject_id": "SUBJ-01112"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 139.4,
+      "subject_id": "SUBJ-01181"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 29,
+      "particion": "test",
+      "sbp_media": 138.5,
+      "subject_id": "SUBJ-01281"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "test",
       "sbp_media": 115.6,
-      "subject_id": "SUBJ-02265"
+      "subject_id": "SUBJ-01305"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 57,
-      "particion": "train",
-      "sbp_media": 126.6,
-      "subject_id": "SUBJ-02311"
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 135.9,
+      "subject_id": "SUBJ-01306"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 3,
-      "particion": "train",
-      "sbp_media": 140.8,
-      "subject_id": "SUBJ-02322"
-    },
-    {
-      "fuentes": "MIMIC",
-      "n_ventanas": 55,
-      "particion": "train",
-      "sbp_media": 113.7,
-      "subject_id": "SUBJ-02544"
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 126.0,
+      "subject_id": "SUBJ-01466"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 6,
-      "particion": "train",
-      "sbp_media": 118.6,
-      "subject_id": "SUBJ-02575"
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 104.3,
+      "subject_id": "SUBJ-01503"
     },
     {
-      "fuentes": "MIMIC",
-      "n_ventanas": 60,
-      "particion": "train",
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
       "sbp_media": 134.9,
-      "subject_id": "SUBJ-03134"
+      "subject_id": "SUBJ-01524"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 27,
+      "particion": "test",
+      "sbp_media": 97.9,
+      "subject_id": "SUBJ-01675"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 22,
+      "particion": "test",
+      "sbp_media": 103.6,
+      "subject_id": "SUBJ-01810"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 141.5,
+      "subject_id": "SUBJ-01820"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 137.8,
+      "subject_id": "SUBJ-01841"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 158.6,
+      "subject_id": "SUBJ-01871"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 121.9,
+      "subject_id": "SUBJ-02059"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 106.0,
+      "subject_id": "SUBJ-02109"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 159.9,
+      "subject_id": "SUBJ-02127"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 103.4,
+      "subject_id": "SUBJ-02186"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 153.1,
+      "subject_id": "SUBJ-02202"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 106.8,
+      "subject_id": "SUBJ-02248"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 125.5,
+      "subject_id": "SUBJ-02393"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 139.6,
+      "subject_id": "SUBJ-02538"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 132.2,
+      "subject_id": "SUBJ-02542"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 162.3,
+      "subject_id": "SUBJ-02555"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 110.7,
+      "subject_id": "SUBJ-02565"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 114.3,
+      "subject_id": "SUBJ-02573"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 136.3,
+      "subject_id": "SUBJ-02681"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "test",
+      "sbp_media": 117.1,
+      "subject_id": "SUBJ-02695"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 51,
+      "particion": "test",
+      "sbp_media": 124.2,
+      "subject_id": "SUBJ-02696"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 123.5,
+      "subject_id": "SUBJ-02702"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 113.4,
+      "subject_id": "SUBJ-02855"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 133.2,
+      "subject_id": "SUBJ-02988"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 123.8,
+      "subject_id": "SUBJ-02994"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 118.0,
+      "subject_id": "SUBJ-03242"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 119.0,
+      "subject_id": "SUBJ-03260"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 14,
+      "particion": "test",
+      "sbp_media": 141.6,
+      "subject_id": "SUBJ-03353"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 153.2,
+      "subject_id": "SUBJ-03443"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 155.2,
+      "subject_id": "SUBJ-03463"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 136.6,
+      "subject_id": "SUBJ-03473"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 183.6,
+      "subject_id": "SUBJ-03492"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 110.0,
+      "subject_id": "SUBJ-03638"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 83.1,
+      "subject_id": "SUBJ-03727"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 5,
+      "particion": "test",
+      "sbp_media": 99.9,
+      "subject_id": "SUBJ-03862"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 118.9,
+      "subject_id": "SUBJ-03881"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 150.0,
+      "subject_id": "SUBJ-04026"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 22,
+      "particion": "test",
+      "sbp_media": 96.3,
+      "subject_id": "SUBJ-04192"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 125.4,
+      "subject_id": "SUBJ-04481"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 158.1,
+      "subject_id": "SUBJ-04666"
     },
     {
       "fuentes": "VitalDB",
       "n_ventanas": 1,
+      "particion": "test",
+      "sbp_media": 140.6,
+      "subject_id": "SUBJ-04737"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 142.9,
+      "subject_id": "SUBJ-04785"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 24,
+      "particion": "test",
+      "sbp_media": 111.8,
+      "subject_id": "SUBJ-04792"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 135.1,
+      "subject_id": "SUBJ-04808"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 151.2,
+      "subject_id": "SUBJ-04888"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 107.3,
+      "subject_id": "SUBJ-05137"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 153.5,
+      "subject_id": "SUBJ-05147"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 111.9,
+      "subject_id": "SUBJ-05178"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 105.4,
+      "subject_id": "SUBJ-05263"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "test",
+      "sbp_media": 121.0,
+      "subject_id": "SUBJ-05296"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
       "particion": "train",
-      "sbp_media": 137.6,
-      "subject_id": "SUBJ-03309"
+      "sbp_media": 155.8,
+      "subject_id": "SUBJ-00004"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 95.6,
+      "subject_id": "SUBJ-00030"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 34,
+      "particion": "train",
+      "sbp_media": 95.2,
+      "subject_id": "SUBJ-00041"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 121.7,
+      "subject_id": "SUBJ-00053"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 124.4,
+      "subject_id": "SUBJ-00069"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 146.0,
+      "subject_id": "SUBJ-00080"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 141.5,
+      "subject_id": "SUBJ-00120"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 106.1,
+      "subject_id": "SUBJ-00133"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 115.8,
+      "subject_id": "SUBJ-00140"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 136.3,
+      "subject_id": "SUBJ-00181"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 102.6,
+      "subject_id": "SUBJ-00182"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 150.1,
+      "subject_id": "SUBJ-00185"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 108.2,
+      "subject_id": "SUBJ-00196"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 110.4,
+      "subject_id": "SUBJ-00202"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 23,
+      "particion": "train",
+      "sbp_media": 109.0,
+      "subject_id": "SUBJ-00205"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 144.8,
+      "subject_id": "SUBJ-00207"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 22,
+      "particion": "train",
+      "sbp_media": 105.3,
+      "subject_id": "SUBJ-00214"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 130.4,
+      "subject_id": "SUBJ-00243"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 23,
+      "particion": "train",
+      "sbp_media": 94.2,
+      "subject_id": "SUBJ-00281"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 128.8,
+      "subject_id": "SUBJ-00283"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 25,
+      "particion": "train",
+      "sbp_media": 126.0,
+      "subject_id": "SUBJ-00285"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 119.5,
+      "subject_id": "SUBJ-00302"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 99.2,
+      "subject_id": "SUBJ-00314"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 19,
+      "particion": "train",
+      "sbp_media": 107.8,
+      "subject_id": "SUBJ-00323"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 127.0,
+      "subject_id": "SUBJ-00340"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 120.7,
+      "subject_id": "SUBJ-00342"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 115.2,
+      "subject_id": "SUBJ-00354"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 105.3,
+      "subject_id": "SUBJ-00361"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 129.2,
+      "subject_id": "SUBJ-00407"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 5,
+      "particion": "train",
+      "sbp_media": 113.9,
+      "subject_id": "SUBJ-00411"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 133.2,
+      "subject_id": "SUBJ-00420"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 85.6,
+      "subject_id": "SUBJ-00462"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 103.6,
+      "subject_id": "SUBJ-00466"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 115.9,
+      "subject_id": "SUBJ-00515"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 105.4,
+      "subject_id": "SUBJ-00518"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 122.4,
+      "subject_id": "SUBJ-00525"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 115.5,
+      "subject_id": "SUBJ-00537"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 104.5,
+      "subject_id": "SUBJ-00555"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 131.8,
+      "subject_id": "SUBJ-00559"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 147.2,
+      "subject_id": "SUBJ-00564"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 118.7,
+      "subject_id": "SUBJ-00566"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 151.7,
+      "subject_id": "SUBJ-00595"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 31,
+      "particion": "train",
+      "sbp_media": 102.8,
+      "subject_id": "SUBJ-00616"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 133.4,
+      "subject_id": "SUBJ-00617"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 155.2,
+      "subject_id": "SUBJ-00637"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 130.1,
+      "subject_id": "SUBJ-00660"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 142.3,
+      "subject_id": "SUBJ-00663"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 138.7,
+      "subject_id": "SUBJ-00692"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 120.9,
+      "subject_id": "SUBJ-00728"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 115.2,
+      "subject_id": "SUBJ-00738"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 144.7,
+      "subject_id": "SUBJ-00740"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 126.9,
+      "subject_id": "SUBJ-00764"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 97.9,
+      "subject_id": "SUBJ-00770"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 6,
+      "particion": "train",
+      "sbp_media": 126.8,
+      "subject_id": "SUBJ-00771"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 148.5,
+      "subject_id": "SUBJ-00795"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 115.0,
+      "subject_id": "SUBJ-00813"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 131.6,
+      "subject_id": "SUBJ-00825"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 135.0,
+      "subject_id": "SUBJ-00838"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 138.8,
+      "subject_id": "SUBJ-00867"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 137.2,
+      "subject_id": "SUBJ-00879"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 110.3,
+      "subject_id": "SUBJ-00902"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 22,
+      "particion": "train",
+      "sbp_media": 107.8,
+      "subject_id": "SUBJ-00919"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 107.8,
+      "subject_id": "SUBJ-00931"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 108.5,
+      "subject_id": "SUBJ-00952"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 130.9,
+      "subject_id": "SUBJ-00978"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 106.3,
+      "subject_id": "SUBJ-01015"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 163.5,
+      "subject_id": "SUBJ-01031"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 111.2,
+      "subject_id": "SUBJ-01033"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 111.9,
+      "subject_id": "SUBJ-01038"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 152.3,
+      "subject_id": "SUBJ-01065"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 134.0,
+      "subject_id": "SUBJ-01077"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 137.3,
+      "subject_id": "SUBJ-01084"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 23,
+      "particion": "train",
+      "sbp_media": 88.1,
+      "subject_id": "SUBJ-01096"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 131.3,
+      "subject_id": "SUBJ-01103"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 91.2,
+      "subject_id": "SUBJ-01115"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 105.7,
+      "subject_id": "SUBJ-01132"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 110.2,
+      "subject_id": "SUBJ-01151"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 110.1,
+      "subject_id": "SUBJ-01165"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 139.4,
+      "subject_id": "SUBJ-01168"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 1,
+      "particion": "train",
+      "sbp_media": 67.5,
+      "subject_id": "SUBJ-01172"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 147.9,
+      "subject_id": "SUBJ-01200"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 93.2,
+      "subject_id": "SUBJ-01212"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 121.8,
+      "subject_id": "SUBJ-01255"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 126.8,
+      "subject_id": "SUBJ-01266"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 101.0,
+      "subject_id": "SUBJ-01286"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 101.7,
+      "subject_id": "SUBJ-01295"
     },
     {
       "fuentes": "MIMIC",
       "n_ventanas": 6,
       "particion": "train",
-      "sbp_media": 149.1,
-      "subject_id": "SUBJ-03339"
+      "sbp_media": 161.3,
+      "subject_id": "SUBJ-01316"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 2,
+      "n_ventanas": 20,
       "particion": "train",
-      "sbp_media": 96.1,
-      "subject_id": "SUBJ-03606"
+      "sbp_media": 113.7,
+      "subject_id": "SUBJ-01354"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 2,
+      "n_ventanas": 20,
       "particion": "train",
       "sbp_media": 97.4,
-      "subject_id": "SUBJ-03900"
+      "subject_id": "SUBJ-01410"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 138.9,
+      "subject_id": "SUBJ-01414"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 140.3,
+      "subject_id": "SUBJ-01446"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 53,
+      "n_ventanas": 20,
       "particion": "train",
-      "sbp_media": 100.7,
-      "subject_id": "SUBJ-05195"
+      "sbp_media": 150.0,
+      "subject_id": "SUBJ-01449"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 133.1,
+      "subject_id": "SUBJ-01464"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 152.2,
+      "subject_id": "SUBJ-01498"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 129.1,
+      "subject_id": "SUBJ-01505"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 22,
+      "particion": "train",
+      "sbp_media": 110.7,
+      "subject_id": "SUBJ-01510"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 137.8,
+      "subject_id": "SUBJ-01522"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 119.7,
+      "subject_id": "SUBJ-01529"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 136.9,
+      "subject_id": "SUBJ-01553"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 169.1,
+      "subject_id": "SUBJ-01576"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 123.0,
+      "subject_id": "SUBJ-01601"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 92.5,
+      "subject_id": "SUBJ-01602"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 27,
+      "particion": "train",
+      "sbp_media": 77.1,
+      "subject_id": "SUBJ-01612"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 126.0,
+      "subject_id": "SUBJ-01616"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 147.5,
+      "subject_id": "SUBJ-01621"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 108.5,
+      "subject_id": "SUBJ-01633"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 145.1,
+      "subject_id": "SUBJ-01634"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 147.1,
+      "subject_id": "SUBJ-01654"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 113.5,
+      "subject_id": "SUBJ-01669"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 100.0,
+      "subject_id": "SUBJ-01672"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 117.0,
+      "subject_id": "SUBJ-01686"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 127.1,
+      "subject_id": "SUBJ-01697"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 129.5,
+      "subject_id": "SUBJ-01700"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 144.8,
+      "subject_id": "SUBJ-01741"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 167.0,
+      "subject_id": "SUBJ-01751"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 141.8,
+      "subject_id": "SUBJ-01775"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 145.2,
+      "subject_id": "SUBJ-01814"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 149.7,
+      "subject_id": "SUBJ-01838"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 106.7,
+      "subject_id": "SUBJ-01857"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 124.3,
+      "subject_id": "SUBJ-01895"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 142.0,
+      "subject_id": "SUBJ-01919"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 138.2,
+      "subject_id": "SUBJ-01966"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 30,
+      "particion": "train",
+      "sbp_media": 76.9,
+      "subject_id": "SUBJ-01976"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 142.4,
+      "subject_id": "SUBJ-02000"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 127.8,
+      "subject_id": "SUBJ-02047"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 60,
+      "particion": "train",
+      "sbp_media": 145.8,
+      "subject_id": "SUBJ-02073"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 106.2,
+      "subject_id": "SUBJ-02078"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 105.1,
+      "subject_id": "SUBJ-02081"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 110.9,
+      "subject_id": "SUBJ-02090"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 109.4,
+      "subject_id": "SUBJ-02132"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 137.8,
+      "subject_id": "SUBJ-02141"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 25,
+      "particion": "train",
+      "sbp_media": 120.3,
+      "subject_id": "SUBJ-02149"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 17,
+      "particion": "train",
+      "sbp_media": 138.6,
+      "subject_id": "SUBJ-02181"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 132.8,
+      "subject_id": "SUBJ-02185"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 155.2,
+      "subject_id": "SUBJ-02187"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 108.3,
+      "subject_id": "SUBJ-02207"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 105.6,
+      "subject_id": "SUBJ-02218"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 15,
+      "particion": "train",
+      "sbp_media": 141.8,
+      "subject_id": "SUBJ-02256"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 113.6,
+      "subject_id": "SUBJ-02282"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 132.5,
+      "subject_id": "SUBJ-02288"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 16,
+      "particion": "train",
+      "sbp_media": 143.4,
+      "subject_id": "SUBJ-02298"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 143.7,
+      "subject_id": "SUBJ-02316"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 22,
+      "particion": "train",
+      "sbp_media": 104.4,
+      "subject_id": "SUBJ-02320"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 131.1,
+      "subject_id": "SUBJ-02330"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 113.3,
+      "subject_id": "SUBJ-02335"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 103.6,
+      "subject_id": "SUBJ-02344"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 152.9,
+      "subject_id": "SUBJ-02355"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 123.4,
+      "subject_id": "SUBJ-02358"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 129.2,
+      "subject_id": "SUBJ-02366"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 137.6,
+      "subject_id": "SUBJ-02372"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 152.0,
+      "subject_id": "SUBJ-02373"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 143.8,
+      "subject_id": "SUBJ-02394"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 104.5,
+      "subject_id": "SUBJ-02395"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 123.2,
+      "subject_id": "SUBJ-02422"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 27,
+      "particion": "train",
+      "sbp_media": 120.9,
+      "subject_id": "SUBJ-02423"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 127.7,
+      "subject_id": "SUBJ-02435"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 120.5,
+      "subject_id": "SUBJ-02443"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 93.7,
+      "subject_id": "SUBJ-02444"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 119.4,
+      "subject_id": "SUBJ-02468"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 113.7,
+      "subject_id": "SUBJ-02475"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 135.7,
+      "subject_id": "SUBJ-02509"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 132.8,
+      "subject_id": "SUBJ-02550"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 98.5,
+      "subject_id": "SUBJ-02561"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 97.5,
+      "subject_id": "SUBJ-02569"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 149.0,
+      "subject_id": "SUBJ-02579"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 136.5,
+      "subject_id": "SUBJ-02590"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 105.1,
+      "subject_id": "SUBJ-02627"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 98.9,
+      "subject_id": "SUBJ-02673"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 124.8,
+      "subject_id": "SUBJ-02698"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 151.6,
+      "subject_id": "SUBJ-02707"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 165.3,
+      "subject_id": "SUBJ-02718"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 12,
+      "particion": "train",
+      "sbp_media": 113.7,
+      "subject_id": "SUBJ-02729"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 109.9,
+      "subject_id": "SUBJ-02762"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 122.0,
+      "subject_id": "SUBJ-02772"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 143.6,
+      "subject_id": "SUBJ-02785"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 111.3,
+      "subject_id": "SUBJ-02787"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 119.8,
+      "subject_id": "SUBJ-02820"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 138.2,
+      "subject_id": "SUBJ-02848"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 133.1,
+      "subject_id": "SUBJ-02904"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 152.8,
+      "subject_id": "SUBJ-02911"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 114.9,
+      "subject_id": "SUBJ-02914"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 111.9,
+      "subject_id": "SUBJ-02917"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 152.0,
+      "subject_id": "SUBJ-02921"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 112.7,
+      "subject_id": "SUBJ-02965"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 159.4,
+      "subject_id": "SUBJ-02969"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 143.6,
+      "subject_id": "SUBJ-02983"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 100.2,
+      "subject_id": "SUBJ-03007"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 126.0,
+      "subject_id": "SUBJ-03011"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 153.8,
+      "subject_id": "SUBJ-03048"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 16,
+      "particion": "train",
+      "sbp_media": 108.1,
+      "subject_id": "SUBJ-03066"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 136.6,
+      "subject_id": "SUBJ-03069"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 130.8,
+      "subject_id": "SUBJ-03072"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 99.7,
+      "subject_id": "SUBJ-03077"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 132.5,
+      "subject_id": "SUBJ-03083"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 118.6,
+      "subject_id": "SUBJ-03117"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 149.2,
+      "subject_id": "SUBJ-03124"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 154.4,
+      "subject_id": "SUBJ-03141"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 119.4,
+      "subject_id": "SUBJ-03145"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 115.2,
+      "subject_id": "SUBJ-03149"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 154.0,
+      "subject_id": "SUBJ-03156"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 38,
+      "particion": "train",
+      "sbp_media": 125.4,
+      "subject_id": "SUBJ-03212"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 60,
+      "particion": "train",
+      "sbp_media": 118.1,
+      "subject_id": "SUBJ-03223"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 102.5,
+      "subject_id": "SUBJ-03243"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 137.0,
+      "subject_id": "SUBJ-03244"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 128.3,
+      "subject_id": "SUBJ-03257"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 117.3,
+      "subject_id": "SUBJ-03273"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 126.4,
+      "subject_id": "SUBJ-03288"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 135.9,
+      "subject_id": "SUBJ-03332"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 14,
+      "particion": "train",
+      "sbp_media": 97.5,
+      "subject_id": "SUBJ-03350"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 150.7,
+      "subject_id": "SUBJ-03352"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 96.7,
+      "subject_id": "SUBJ-03371"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 106.4,
+      "subject_id": "SUBJ-03379"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 24,
+      "particion": "train",
+      "sbp_media": 108.1,
+      "subject_id": "SUBJ-03380"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 131.7,
+      "subject_id": "SUBJ-03389"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 164.2,
+      "subject_id": "SUBJ-03403"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 98.7,
+      "subject_id": "SUBJ-03408"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 152.5,
+      "subject_id": "SUBJ-03438"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 27,
+      "particion": "train",
+      "sbp_media": 103.6,
+      "subject_id": "SUBJ-03462"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 100.1,
+      "subject_id": "SUBJ-03523"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 146.9,
+      "subject_id": "SUBJ-03530"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 139.5,
+      "subject_id": "SUBJ-03538"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 117.5,
+      "subject_id": "SUBJ-03567"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 147.8,
+      "subject_id": "SUBJ-03571"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 1,
+      "particion": "train",
+      "sbp_media": 106.3,
+      "subject_id": "SUBJ-03616"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 17,
+      "particion": "train",
+      "sbp_media": 116.7,
+      "subject_id": "SUBJ-03629"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 131.0,
+      "subject_id": "SUBJ-03631"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 139.9,
+      "subject_id": "SUBJ-03634"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 106.1,
+      "subject_id": "SUBJ-03648"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 121.2,
+      "subject_id": "SUBJ-03660"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 127.4,
+      "subject_id": "SUBJ-03663"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 113.6,
+      "subject_id": "SUBJ-03687"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 110.9,
+      "subject_id": "SUBJ-03712"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 121.4,
+      "subject_id": "SUBJ-03716"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 120.0,
+      "subject_id": "SUBJ-03732"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 150.8,
+      "subject_id": "SUBJ-03765"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 108.4,
+      "subject_id": "SUBJ-03814"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 126.8,
+      "subject_id": "SUBJ-03815"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 144.8,
+      "subject_id": "SUBJ-03825"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 96.5,
+      "subject_id": "SUBJ-03833"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 112.2,
+      "subject_id": "SUBJ-03877"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 138.6,
+      "subject_id": "SUBJ-03894"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 144.8,
+      "subject_id": "SUBJ-03917"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 86.9,
+      "subject_id": "SUBJ-03943"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 122.9,
+      "subject_id": "SUBJ-03978"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 154.0,
+      "subject_id": "SUBJ-03984"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 24,
+      "particion": "train",
+      "sbp_media": 87.1,
+      "subject_id": "SUBJ-03998"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 13,
+      "particion": "train",
+      "sbp_media": 137.5,
+      "subject_id": "SUBJ-04021"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 119.7,
+      "subject_id": "SUBJ-04030"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 122.7,
+      "subject_id": "SUBJ-04038"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 107.1,
+      "subject_id": "SUBJ-04050"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 140.8,
+      "subject_id": "SUBJ-04053"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 154.1,
+      "subject_id": "SUBJ-04107"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 113.7,
+      "subject_id": "SUBJ-04120"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 110.8,
+      "subject_id": "SUBJ-04125"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 108.6,
+      "subject_id": "SUBJ-04131"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 110.1,
+      "subject_id": "SUBJ-04143"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 162.5,
+      "subject_id": "SUBJ-04145"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 23,
+      "particion": "train",
+      "sbp_media": 159.3,
+      "subject_id": "SUBJ-04149"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 123.4,
+      "subject_id": "SUBJ-04160"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 145.1,
+      "subject_id": "SUBJ-04171"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 134.5,
+      "subject_id": "SUBJ-04173"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 118.8,
+      "subject_id": "SUBJ-04183"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 136.2,
+      "subject_id": "SUBJ-04190"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 158.7,
+      "subject_id": "SUBJ-04203"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 118.8,
+      "subject_id": "SUBJ-04209"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 119.8,
+      "subject_id": "SUBJ-04213"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 108.4,
+      "subject_id": "SUBJ-04270"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 157.2,
+      "subject_id": "SUBJ-04277"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 30,
+      "particion": "train",
+      "sbp_media": 109.0,
+      "subject_id": "SUBJ-04296"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 142.3,
+      "subject_id": "SUBJ-04301"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 105.8,
+      "subject_id": "SUBJ-04310"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 114.0,
+      "subject_id": "SUBJ-04329"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 144.5,
+      "subject_id": "SUBJ-04332"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 153.6,
+      "subject_id": "SUBJ-04343"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 26,
+      "particion": "train",
+      "sbp_media": 121.2,
+      "subject_id": "SUBJ-04350"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 86.8,
+      "subject_id": "SUBJ-04353"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 130.5,
+      "subject_id": "SUBJ-04367"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 107.3,
+      "subject_id": "SUBJ-04402"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 23,
+      "particion": "train",
+      "sbp_media": 143.1,
+      "subject_id": "SUBJ-04410"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 132.1,
+      "subject_id": "SUBJ-04436"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 104.6,
+      "subject_id": "SUBJ-04441"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 128.7,
+      "subject_id": "SUBJ-04454"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 33,
+      "particion": "train",
+      "sbp_media": 85.6,
+      "subject_id": "SUBJ-04455"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 146.0,
+      "subject_id": "SUBJ-04467"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 138.9,
+      "subject_id": "SUBJ-04472"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 112.7,
+      "subject_id": "SUBJ-04520"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 11,
+      "particion": "train",
+      "sbp_media": 122.5,
+      "subject_id": "SUBJ-04533"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 120.0,
+      "subject_id": "SUBJ-04546"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 115.8,
+      "subject_id": "SUBJ-04580"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 130.5,
+      "subject_id": "SUBJ-04639"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 151.0,
+      "subject_id": "SUBJ-04654"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 101.2,
+      "subject_id": "SUBJ-04668"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 143.8,
+      "subject_id": "SUBJ-04685"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 162.9,
+      "subject_id": "SUBJ-04690"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 109.6,
+      "subject_id": "SUBJ-04691"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 118.6,
+      "subject_id": "SUBJ-04706"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 115.1,
+      "subject_id": "SUBJ-04710"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 134.5,
+      "subject_id": "SUBJ-04720"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 109.6,
+      "subject_id": "SUBJ-04747"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 141.4,
+      "subject_id": "SUBJ-04749"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 119.8,
+      "subject_id": "SUBJ-04752"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 159.5,
+      "subject_id": "SUBJ-04758"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 158.4,
+      "subject_id": "SUBJ-04789"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 60,
+      "particion": "train",
+      "sbp_media": 109.0,
+      "subject_id": "SUBJ-04802"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 130.5,
+      "subject_id": "SUBJ-04818"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 137.9,
+      "subject_id": "SUBJ-04825"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 114.5,
+      "subject_id": "SUBJ-04836"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 59,
+      "particion": "train",
+      "sbp_media": 98.5,
+      "subject_id": "SUBJ-04850"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 104.7,
+      "subject_id": "SUBJ-04852"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 158.1,
+      "subject_id": "SUBJ-04857"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 19,
+      "particion": "train",
+      "sbp_media": 124.6,
+      "subject_id": "SUBJ-04890"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 121.1,
+      "subject_id": "SUBJ-04939"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 139.5,
+      "subject_id": "SUBJ-04949"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 90.7,
+      "subject_id": "SUBJ-04958"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 101.4,
+      "subject_id": "SUBJ-04974"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 122.3,
+      "subject_id": "SUBJ-05003"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 139.6,
+      "subject_id": "SUBJ-05046"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 104.5,
+      "subject_id": "SUBJ-05048"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 86.5,
+      "subject_id": "SUBJ-05051"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 96.0,
+      "subject_id": "SUBJ-05056"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 88.6,
+      "subject_id": "SUBJ-05060"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 152.4,
+      "subject_id": "SUBJ-05099"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 162.7,
+      "subject_id": "SUBJ-05122"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 105.8,
+      "subject_id": "SUBJ-05159"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 119.5,
+      "subject_id": "SUBJ-05161"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 136.4,
+      "subject_id": "SUBJ-05174"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 150.6,
+      "subject_id": "SUBJ-05177"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 125.1,
+      "subject_id": "SUBJ-05179"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 124.1,
+      "subject_id": "SUBJ-05189"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 107.1,
+      "subject_id": "SUBJ-05192"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 115.2,
+      "subject_id": "SUBJ-05196"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 115.6,
+      "subject_id": "SUBJ-05197"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 124.1,
+      "subject_id": "SUBJ-05208"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 132.8,
+      "subject_id": "SUBJ-05212"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 91.8,
+      "subject_id": "SUBJ-05234"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 139.5,
+      "subject_id": "SUBJ-05257"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 133.3,
+      "subject_id": "SUBJ-05271"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 127.7,
+      "subject_id": "SUBJ-05273"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 154.8,
+      "subject_id": "SUBJ-05310"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 123.4,
+      "subject_id": "SUBJ-05335"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "train",
+      "sbp_media": 98.7,
+      "subject_id": "SUBJ-05342"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 143.4,
+      "subject_id": "SUBJ-05355"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "train",
+      "sbp_media": 137.2,
+      "subject_id": "SUBJ-05359"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 116.4,
+      "subject_id": "SUBJ-00082"
     },
     {
       "fuentes": "MIMIC",
       "n_ventanas": 20,
       "particion": "val",
-      "sbp_media": 114.6,
-      "subject_id": "SUBJ-00276"
-    },
-    {
-      "fuentes": "VitalDB",
-      "n_ventanas": 29,
-      "particion": "val",
-      "sbp_media": 106.2,
-      "subject_id": "SUBJ-01405"
-    },
-    {
-      "fuentes": "VitalDB",
-      "n_ventanas": 54,
-      "particion": "val",
-      "sbp_media": 101.7,
-      "subject_id": "SUBJ-01707"
+      "sbp_media": 109.8,
+      "subject_id": "SUBJ-00131"
     },
     {
       "fuentes": "MIMIC",
-      "n_ventanas": 15,
+      "n_ventanas": 22,
       "particion": "val",
-      "sbp_media": 116.2,
-      "subject_id": "SUBJ-02376"
+      "sbp_media": 112.2,
+      "subject_id": "SUBJ-00149"
     },
     {
       "fuentes": "MIMIC",
-      "n_ventanas": 12,
+      "n_ventanas": 20,
       "particion": "val",
-      "sbp_media": 128.2,
-      "subject_id": "SUBJ-03579"
+      "sbp_media": 130.7,
+      "subject_id": "SUBJ-00346"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 1,
+      "particion": "val",
+      "sbp_media": 135.6,
+      "subject_id": "SUBJ-00387"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 144.1,
+      "subject_id": "SUBJ-00400"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 124.3,
+      "subject_id": "SUBJ-00406"
     },
     {
       "fuentes": "VitalDB",
-      "n_ventanas": 57,
+      "n_ventanas": 20,
       "particion": "val",
-      "sbp_media": 108.3,
-      "subject_id": "SUBJ-03867"
+      "sbp_media": 111.6,
+      "subject_id": "SUBJ-00584"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 104.3,
+      "subject_id": "SUBJ-00661"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 111.3,
+      "subject_id": "SUBJ-00743"
     },
     {
       "fuentes": "MIMIC",
-      "n_ventanas": 59,
+      "n_ventanas": 22,
       "particion": "val",
-      "sbp_media": 94.7,
-      "subject_id": "SUBJ-04905"
+      "sbp_media": 84.9,
+      "subject_id": "SUBJ-00747"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 133.2,
+      "subject_id": "SUBJ-00777"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 24,
+      "particion": "val",
+      "sbp_media": 132.8,
+      "subject_id": "SUBJ-00808"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 139.5,
+      "subject_id": "SUBJ-01032"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 145.0,
+      "subject_id": "SUBJ-01265"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 109.8,
+      "subject_id": "SUBJ-01311"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 110.0,
+      "subject_id": "SUBJ-01418"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 139.7,
+      "subject_id": "SUBJ-01450"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 145.6,
+      "subject_id": "SUBJ-01605"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 116.0,
+      "subject_id": "SUBJ-01644"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 139.7,
+      "subject_id": "SUBJ-01745"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 21,
+      "particion": "val",
+      "sbp_media": 114.8,
+      "subject_id": "SUBJ-01874"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 93.7,
+      "subject_id": "SUBJ-02057"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 121.5,
+      "subject_id": "SUBJ-02254"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 152.3,
+      "subject_id": "SUBJ-02283"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 23,
+      "particion": "val",
+      "sbp_media": 116.7,
+      "subject_id": "SUBJ-02294"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 112.0,
+      "subject_id": "SUBJ-02378"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 136.7,
+      "subject_id": "SUBJ-02479"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 119.2,
+      "subject_id": "SUBJ-02516"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 105.3,
+      "subject_id": "SUBJ-02574"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 144.1,
+      "subject_id": "SUBJ-02642"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 135.0,
+      "subject_id": "SUBJ-02746"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 106.5,
+      "subject_id": "SUBJ-02759"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 143.8,
+      "subject_id": "SUBJ-02806"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 152.2,
+      "subject_id": "SUBJ-02853"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 22,
+      "particion": "val",
+      "sbp_media": 93.1,
+      "subject_id": "SUBJ-02920"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 27,
+      "particion": "val",
+      "sbp_media": 99.4,
+      "subject_id": "SUBJ-02940"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 149.9,
+      "subject_id": "SUBJ-03078"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 32,
+      "particion": "val",
+      "sbp_media": 80.4,
+      "subject_id": "SUBJ-03241"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 101.8,
+      "subject_id": "SUBJ-03262"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 142.3,
+      "subject_id": "SUBJ-03345"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 111.9,
+      "subject_id": "SUBJ-03407"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 128.9,
+      "subject_id": "SUBJ-03478"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 168.7,
+      "subject_id": "SUBJ-03484"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 116.1,
+      "subject_id": "SUBJ-03529"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 120.2,
+      "subject_id": "SUBJ-03549"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 113.0,
+      "subject_id": "SUBJ-03554"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 148.6,
+      "subject_id": "SUBJ-03573"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 22,
+      "particion": "val",
+      "sbp_media": 107.9,
+      "subject_id": "SUBJ-03901"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 195.9,
+      "subject_id": "SUBJ-03929"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 139.6,
+      "subject_id": "SUBJ-03986"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 109.1,
+      "subject_id": "SUBJ-04004"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 174.3,
+      "subject_id": "SUBJ-04100"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 167.5,
+      "subject_id": "SUBJ-04194"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 114.5,
+      "subject_id": "SUBJ-04456"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 116.1,
+      "subject_id": "SUBJ-04527"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 152.8,
+      "subject_id": "SUBJ-04560"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 131.0,
+      "subject_id": "SUBJ-04574"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 133.9,
+      "subject_id": "SUBJ-04584"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 126.5,
+      "subject_id": "SUBJ-04676"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 110.0,
+      "subject_id": "SUBJ-04755"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 104.3,
+      "subject_id": "SUBJ-04767"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 150.6,
+      "subject_id": "SUBJ-04774"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 108.6,
+      "subject_id": "SUBJ-04784"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 147.9,
+      "subject_id": "SUBJ-04822"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 22,
+      "particion": "val",
+      "sbp_media": 108.6,
+      "subject_id": "SUBJ-04876"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 129.4,
+      "subject_id": "SUBJ-04917"
+    },
+    {
+      "fuentes": "MIMIC",
+      "n_ventanas": 21,
+      "particion": "val",
+      "sbp_media": 126.4,
+      "subject_id": "SUBJ-04978"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 153.7,
+      "subject_id": "SUBJ-05080"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 103.7,
+      "subject_id": "SUBJ-05214"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 123.1,
+      "subject_id": "SUBJ-05261"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 135.3,
+      "subject_id": "SUBJ-05321"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 21,
+      "particion": "val",
+      "sbp_media": 85.6,
+      "subject_id": "SUBJ-05334"
+    },
+    {
+      "fuentes": "VitalDB",
+      "n_ventanas": 20,
+      "particion": "val",
+      "sbp_media": 150.8,
+      "subject_id": "SUBJ-05361"
     }
   ]
 }

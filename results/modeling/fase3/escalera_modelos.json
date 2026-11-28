@@ -1,0 +1,150 @@
+{
+  "n_pliegues": 5,
+  "semilla": 20260920,
+  "target": "sbp_mmhg",
+  "n_pacientes": 417,
+  "n_ventanas_dev": 8549,
+  "mae_dummy_referencia": 19.577,
+  "criterio_auc": {
+    "auc_min": 0.7,
+    "auc_de_max": 0.1
+  },
+  "modelo_seleccionado_optimo": "Ninguno_cumplio_criterio_seguir_revisando_datos",
+  "modelo_seleccionado": null,
+  "escalera": [
+    {
+      "id": "1_dummy",
+      "nombre": "Dummy (media)",
+      "n_features": 96,
+      "mae_train_paciente": 19.561,
+      "mae_val_paciente": 19.577,
+      "mae_val_paciente_por_pliegue": [
+        19.531,
+        19.454,
+        20.976,
+        19.874,
+        18.048
+      ],
+      "mae_val_paciente_de": 1.049,
+      "brecha_val_train_pct": 0.1,
+      "auc_media": 0.5,
+      "auc_de": 0.0,
+      "hiperparametros": {
+        "estrategia": "media"
+      },
+      "mejora_vs_dummy_pct": 0.0,
+      "cumple_auc": false,
+      "cumple_criterios": false
+    },
+    {
+      "id": "2_lineal_pat",
+      "nombre": "Lineal solo PAT",
+      "n_features": 5,
+      "mae_train_paciente": 19.418,
+      "mae_val_paciente": 19.458,
+      "mae_val_paciente_por_pliegue": [
+        19.351,
+        19.469,
+        20.897,
+        19.689,
+        17.884
+      ],
+      "mae_val_paciente_de": 1.074,
+      "brecha_val_train_pct": 0.2,
+      "auc_media": 0.537,
+      "auc_de": 0.015,
+      "hiperparametros": {
+        "alpha": 10.0,
+        "peso": "1/n_ventanas por paciente"
+      },
+      "mejora_vs_dummy_pct": 0.6,
+      "cumple_auc": false,
+      "cumple_criterios": false
+    },
+    {
+      "id": "3_ridge_nucleo",
+      "nombre": "Ridge Núcleo Fisiológico",
+      "n_features": 8,
+      "mae_train_paciente": 18.694,
+      "mae_val_paciente": 18.796,
+      "mae_val_paciente_por_pliegue": [
+        18.898,
+        18.407,
+        20.058,
+        19.627,
+        16.991
+      ],
+      "mae_val_paciente_de": 1.194,
+      "brecha_val_train_pct": 0.5,
+      "auc_media": 0.633,
+      "auc_de": 0.07,
+      "hiperparametros": {
+        "alpha": 10.0,
+        "peso": "1/n_ventanas por paciente"
+      },
+      "mejora_vs_dummy_pct": 4.0,
+      "cumple_auc": false,
+      "cumple_criterios": false
+    },
+    {
+      "id": "4_lightgbm_regularizado",
+      "nombre": "LightGBM Regularizado",
+      "n_features": 96,
+      "mae_train_paciente": 16.934,
+      "mae_val_paciente": 18.535,
+      "mae_val_paciente_por_pliegue": [
+        18.811,
+        18.626,
+        19.756,
+        18.831,
+        16.65
+      ],
+      "mae_val_paciente_de": 1.142,
+      "brecha_val_train_pct": 9.5,
+      "auc_media": 0.634,
+      "auc_de": 0.057,
+      "hiperparametros": {
+        "n_estimators": 1000,
+        "learning_rate": 0.03,
+        "num_leaves": 7,
+        "max_depth": 3,
+        "min_child_samples": 50,
+        "subsample": 0.7,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 2.0,
+        "verbose": -1,
+        "paciencia_early_stopping": 50,
+        "fraccion_pacientes_early_stopping": 0.2
+      },
+      "mejora_vs_dummy_pct": 5.3,
+      "cumple_auc": false,
+      "cumple_criterios": false
+    },
+    {
+      "id": "5_red_hibrida",
+      "nombre": "Red Híbrida LSTM ‖ Conv1D",
+      "n_features": 5,
+      "mae_train_paciente": 17.067,
+      "mae_val_paciente": 18.771,
+      "mae_val_paciente_por_pliegue": [
+        18.772,
+        18.991,
+        19.771,
+        19.723,
+        16.599
+      ],
+      "mae_val_paciente_de": 1.292,
+      "brecha_val_train_pct": 10.0,
+      "auc_media": 0.627,
+      "auc_de": 0.066,
+      "hiperparametros": {
+        "ver": "red_hibrida.ConfigHibrida (dimensionada por pacientes)"
+      },
+      "mejora_vs_dummy_pct": 4.1,
+      "cumple_auc": false,
+      "cumple_criterios": false
+    }
+  ],
+  "predicciones_oof_csv": "predicciones_oof.csv"
+}

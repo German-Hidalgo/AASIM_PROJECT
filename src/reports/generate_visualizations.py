@@ -1,44 +1,3 @@
-"""Visualizaciones clínicas y tablas estadísticas del Data Quality Report.
-
-Proyecto AASIM - Fase 2.
-
-Responsables
-------------
-* Implementación: Luis Carlos Rocha (Ingeniería TI).
-* Criterios de lectura clínica de los histogramas y de Bland-Altman: Juan
-  Manuel Buitrago (Validación Clínica).
-* Lectura de rechazo de señal y equidad por sujeto: German Alberto Hidalgo
-  (Ética y Pacientes).
-
-Figuras (se guardan en ``figures/`` en PNG de 200 ppp y en SVG)
------------------------------------------------------------------------
-1. ``histograma_pas_pad``: densidad de PAS y PAD con las cuotas críticas de
-   distribución poblacional de ANSI/AAMI/ISO 81060-2.
-2. ``bland_altman_referencia``: diferencia intra-dispositivo frente a la media
-   (Riesgo R3), con sesgo, límites de concordancia al 95 % y prueba de
-   heterocedasticidad.
-3. ``psd_aceptadas_vs_rechazadas``: densidad espectral de potencia de ventanas
-   aceptadas frente a rechazadas por la compuerta RF4, con marcas de 0.5 Hz
-   (deriva) y 50/60 Hz (red).
-4. ``correlacion_spearman``: matriz de correlación no paramétrica entre las
-   características de ECG y PAS/PAD.
-5. ``rechazo_longitudinal``: porcentaje de ventanas descartadas por sujeto a
-   lo largo de la grabación, con alerta al superar el 30 %.
-
-Modo de verificación funcional
-------------------------------
-``--synthetic-demo`` genera las figuras 1-3 con datos sintéticos etiquetados
-con la marca de agua "DATOS SINTÉTICOS - VERIFICACIÓN FUNCIONAL". Esas figuras
-sirven únicamente para comprobar el formato y la lógica del script; no
-constituyen evidencia clínica ni sustituyen a las figuras del corpus real.
-
-Uso::
-
-    python -m src.reports.generate_visualizations --synthetic-demo
-    python -m src.reports.generate_visualizations \\
-        --labels-csv data/processed/labels.csv --out figures
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -57,7 +16,6 @@ from scipy import signal, stats
 
 FloatArray = NDArray[np.float64]
 
-# Paleta de referencia (modo claro): azul = aceptado, naranja = rechazado.
 C_OK = "#2a78d6"
 C_BAD = "#eb6834"
 C_INK = "#0b0b0b"
@@ -69,22 +27,15 @@ DPI = 200
 WATERMARK = "DATOS SINTÉTICOS - VERIFICACIÓN FUNCIONAL"
 
 
-# --------------------------------------------------------------------------
-# Cuotas de distribución poblacional (ANSI/AAMI/ISO 81060-2)
-# --------------------------------------------------------------------------
 @dataclass(frozen=True)
 class Quota:
-    """Cuota mínima de lecturas de referencia en un rango crítico."""
-
     label: str
-    variable: str  # "sbp" | "dbp"
-    direction: str  # "le" | "ge"
+    variable: str
+    direction: str
     limit: float
     min_fraction: float = 0.05
 
 
-#: Rangos críticos parametrizados. Los valores numéricos deben contrastarse con
-#: el texto vigente de la norma licenciada antes de la firma del DQR.
 ISO_QUOTAS: tuple[Quota, ...] = (
     Quota("PAS <= 100 mmHg", "sbp", "le", 100.0),
     Quota("PAS >= 160 mmHg", "sbp", "ge", 160.0),
@@ -96,16 +47,6 @@ ISO_QUOTAS: tuple[Quota, ...] = (
 def iso_distribution_check(
     sbp: FloatArray, dbp: FloatArray, quotas: tuple[Quota, ...] = ISO_QUOTAS
 ) -> pd.DataFrame:
-    """Evalúa las cuotas de distribución de las etiquetas de referencia.
-
-    Args:
-        sbp: PAS de referencia admisibles (mmHg).
-        dbp: PAD de referencia admisibles (mmHg).
-        quotas: Rangos críticos y fracción mínima exigida.
-
-    Returns:
-        Tabla con la fracción observada, la mínima exigida y el veredicto.
-    """
     data = {"sbp": np.asarray(sbp, dtype=float), "dbp": np.asarray(dbp, dtype=float)}
     rows = []
     for q in quotas:
@@ -130,12 +71,6 @@ def iso_distribution_check(
 
 
 def label_statistics_table(sbp: FloatArray, dbp: FloatArray) -> pd.DataFrame:
-    """Estadísticos univariados de PAS, PAD, PP y PAM (tabla del DQR).
-
-    Incluye media, desviación estándar (ddof=1), P5, P25, P50, P75, P95, mínimo,
-    máximo, asimetría y curtosis (exceso). La PAM se aproxima como
-    ``PAD + (PAS - PAD) / 3``.
-    """
     s, d = np.asarray(sbp, dtype=float), np.asarray(dbp, dtype=float)
     series = {"PAS": s, "PAD": d, "PP": s - d, "PAM": d + (s - d) / 3.0}
     rows = {}
@@ -158,9 +93,6 @@ def label_statistics_table(sbp: FloatArray, dbp: FloatArray) -> pd.DataFrame:
     return pd.DataFrame(rows).T
 
 
-# --------------------------------------------------------------------------
-# Estilo
-# --------------------------------------------------------------------------
 def _style_axes(ax: plt.Axes) -> None:
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
@@ -195,9 +127,6 @@ def _save(fig: plt.Figure, out_dir: Path, stem: str, watermark: bool) -> list[Pa
     return paths
 
 
-# --------------------------------------------------------------------------
-# Figura 1: histogramas de PAS/PAD con cuotas ISO 81060-2
-# --------------------------------------------------------------------------
 def plot_bp_histograms(
     sbp: FloatArray,
     dbp: FloatArray,
@@ -205,12 +134,6 @@ def plot_bp_histograms(
     watermark: bool = False,
     stem: str = "histograma_pas_pad",
 ) -> list[Path]:
-    """Histogramas de PAS y PAD con zonas críticas y veredicto de cuota.
-
-    Cada panel resalta las colas exigidas por la norma y rotula, con texto, la
-    fracción observada y si cumple el mínimo (5 %); el veredicto nunca se
-    comunica solo por color.
-    """
     check = iso_distribution_check(sbp, dbp)
     fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.9), sharey=False)
     for ax, (var, data, xlab) in zip(
@@ -258,15 +181,7 @@ def _fmt_p(p: float) -> str:
     return "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
 
 
-# --------------------------------------------------------------------------
-# Figura 2: Bland-Altman
-# --------------------------------------------------------------------------
 def bland_altman_statistics(a: FloatArray, b: FloatArray) -> dict[str, float]:
-    """Sesgo, límites de concordancia al 95 % y heterocedasticidad.
-
-    La heterocedasticidad se evalúa regresando ``|diferencia|`` sobre la media
-    de cada par; una pendiente significativa indica error proporcional.
-    """
     a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
     diff, mean = a - b, (a + b) / 2.0
     bias, sd = float(diff.mean()), float(diff.std(ddof=1))
@@ -292,7 +207,6 @@ def plot_bland_altman(
     watermark: bool = False,
     stem: str = "bland_altman_referencia",
 ) -> tuple[list[Path], dict[str, float]]:
-    """Diagrama de Bland-Altman de lecturas pareadas del comparador (R3)."""
     st = bland_altman_statistics(a, b)
     diff, mean = np.asarray(a) - np.asarray(b), (np.asarray(a) + np.asarray(b)) / 2.0
     fig, ax = plt.subplots(figsize=(6.6, 4.2))
@@ -347,9 +261,6 @@ def plot_bland_altman(
     return _save(fig, out_dir, stem, watermark), st
 
 
-# --------------------------------------------------------------------------
-# Figura 3: PSD aceptadas vs rechazadas
-# --------------------------------------------------------------------------
 def _mean_psd(
     segments: FloatArray, fs: float
 ) -> tuple[FloatArray, FloatArray, FloatArray, FloatArray]:
@@ -373,21 +284,6 @@ def plot_psd_comparison(
     watermark: bool = False,
     stem: str = "psd_aceptadas_vs_rechazadas",
 ) -> list[Path]:
-    """PSD mediana (rango intercuartílico sombreado) de ventanas aceptadas y rechazadas.
-
-    Permite verificar visualmente la atenuación del notch en la frecuencia de
-    red, la supresión de la deriva bajo 0.5 Hz y el corte a 45 Hz, así como el
-    perfil espectral que desencadena el rechazo (pSQI).
-
-    Args:
-        accepted: Matriz ``(n_ventanas, n_muestras)`` con ``quality_flag = 0``.
-        rejected: Matriz con ``quality_flag = 1``.
-        fs: Frecuencia de muestreo (Hz).
-        out_dir: Directorio de salida.
-        mains_hz: Frecuencia de red a marcar (50 o 60 Hz).
-        watermark: Agrega marca de agua de datos sintéticos.
-        stem: Nombre base del archivo.
-    """
     fig, ax = plt.subplots(figsize=(7.4, 4.3))
     for data, color, name in (
         (accepted, C_OK, "Aceptadas (quality_flag = 0)"),
@@ -426,9 +322,6 @@ def plot_psd_comparison(
     return _save(fig, out_dir, stem, watermark)
 
 
-# --------------------------------------------------------------------------
-# Figuras 4 y 5 (requieren tablas del corpus real)
-# --------------------------------------------------------------------------
 def plot_spearman_heatmap(
     features: pd.DataFrame,
     sbp: FloatArray,
@@ -437,7 +330,6 @@ def plot_spearman_heatmap(
     stem: str = "correlacion_spearman",
     watermark: bool = False,
 ) -> list[Path]:
-    """Mapa de calor de correlación de Spearman entre características y PAS/PAD."""
     cols = list(features.columns)
     table = np.zeros((len(cols), 2))
     for i, c in enumerate(cols):
@@ -473,14 +365,6 @@ def plot_rejection_timeline(
     stem: str = "rechazo_longitudinal",
     watermark: bool = False,
 ) -> list[Path]:
-    """Porcentaje de ventanas descartadas por sujeto a lo largo del tiempo.
-
-    Args:
-        windows: Columnas ``subject_id``, ``t_start_s`` y ``quality_flag``.
-        out_dir: Directorio de salida.
-        bin_s: Ancho del intervalo de agregación (s).
-        alert: Umbral de auditoría individualizada (30 %).
-    """
     w = windows.copy()
     w["bin"] = (w["t_start_s"] // bin_s).astype(int)
     fig, ax = plt.subplots(figsize=(7.4, 4.0))
@@ -526,9 +410,6 @@ def plot_rejection_timeline(
     return _save(fig, out_dir, stem, watermark)
 
 
-# --------------------------------------------------------------------------
-# Figura: visor de una ventana ECG + ABP de PulseDB
-# --------------------------------------------------------------------------
 def plot_ecg_abp_window(
     ecg: FloatArray,
     abp: FloatArray,
@@ -542,41 +423,14 @@ def plot_ecg_abp_window(
     stem: str = "ventana_ecg_abp",
     watermark: bool = False,
 ) -> list[Path]:
-    """Panel doble ECG + presión invasiva para una ventana de PulseDB.
-
-    Migra el visor exploratorio del cuaderno
-    (``src/Pruebas_jupyter/Mi_cuaderno.ipynb``, ``inspeccionar_ventana``) a un
-    módulo de reporte reproducible: en lugar de ``plt.show()`` guarda PNG y SVG
-    en ``out_dir`` con el estilo del DQR.
-
-    Panel superior: ECG crudo con los latidos de la ventana. Panel inferior:
-    ABP continuo con líneas de PAS y PAD de referencia del segmento.
-
-    Args:
-        ecg: ECG crudo (mV).
-        abp: ABP crudo (mmHg).
-        sbp: PAS de referencia del segmento (mmHg).
-        dbp: PAD de referencia del segmento (mmHg).
-        out_dir: Directorio de salida.
-        fs: Frecuencia de muestreo (Hz) para los ejes de tiempo.
-        title: Título del panel; si está vacío se compone uno genérico.
-        include_flag: Bandera de inclusión de PulseDB, solo para rotular; no es
-            la compuerta SQI/RF4 del proyecto.
-        stem: Nombre base del archivo sin extensión.
-        watermark: Superpone la marca de "datos sintéticos" (verificación).
-    """
     raise NotImplementedError(
         "Pendiente: construir el panel ECG/ABP y guardarlo con _save"
     )
 
 
-# --------------------------------------------------------------------------
-# Modo de verificación funcional con datos sintéticos
-# --------------------------------------------------------------------------
 def _synthetic_labels(
     n: int, rng: np.random.Generator
 ) -> tuple[FloatArray, FloatArray]:
-    """Etiquetas sintéticas con colas hipo/hipertensas (cuotas cumplidas)."""
     grp = rng.choice(4, size=n, p=[0.16, 0.44, 0.16, 0.24])
     mu_s = np.array([92.0, 122.0, 150.0, 172.0])[grp]
     mu_d = np.array([56.0, 76.0, 92.0, 104.0])[grp]
@@ -586,7 +440,6 @@ def _synthetic_labels(
 
 
 def run_synthetic_demo(out_dir: Path) -> list[Path]:
-    """Genera las figuras 1-3 con datos sintéticos rotulados como tales."""
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root))
     sys.path.insert(0, str(root / "tests"))
@@ -627,11 +480,7 @@ def run_synthetic_demo(out_dir: Path) -> list[Path]:
     return paths
 
 
-# --------------------------------------------------------------------------
-# CLI
-# --------------------------------------------------------------------------
 def main(argv: list[str] | None = None) -> int:
-    """Punto de entrada de línea de comandos."""
     p = argparse.ArgumentParser(description="Visualizaciones del DQR de AASIM (Fase 2)")
     p.add_argument("--out", type=Path, default=Path("figures"))
     p.add_argument(

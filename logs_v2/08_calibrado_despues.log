@@ -1,0 +1,410 @@
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+{
+  "version": "v2",
+  "split_eval": "val",
+  "k_ventanas_calibracion": 3,
+  "n_pacientes_train": 341,
+  "n_ventanas_train": 6024,
+  "n_pacientes_evaluados": 73,
+  "n_ventanas_evaluadas": 1280,
+  "variacion_intra_paciente_sd_mmhg": 19.84203071482337,
+  "delta_pat_pie_presente": true,
+  "columnas_delta_pat": [
+    "delta_feat_pat_n_latidos",
+    "delta_feat_pat_pie_media_ms",
+    "delta_feat_pat_pie_sd_ms",
+    "delta_feat_pat_valida"
+  ],
+  "n_columnas_delta": {
+    "con_pat": 35,
+    "sin_pat": 31
+  },
+  "alfa_ridge": 100.0,
+  "modelos": {
+    "solo_calibracion": {
+      "mae": 14.613628146112404,
+      "mae_paciente": 14.602120634702771,
+      "me": -1.965633241727123,
+      "sd": 21.397372440601902,
+      "aami_cumple": false,
+      "auc_ventana": 0.8000440162371008,
+      "auc_paciente": 0.8248772504091654,
+      "mejora_mae_vs_solo_calibracion_pct": 0.0
+    },
+    "dummy_calibrado": {
+      "mae": 14.630051987265464,
+      "mae_paciente": 14.620407468729193,
+      "me": -1.5592221179535717,
+      "sd": 21.397372440601902,
+      "aami_cumple": false,
+      "auc_ventana": 0.8000440162371008,
+      "auc_paciente": 0.8248772504091654,
+      "mejora_mae_vs_solo_calibracion_pct": -0.11238715662426982
+    },
+    "ridge_calibrado_con_pat": {
+      "mae": 13.579979079298994,
+      "mae_paciente": 13.55503131608736,
+      "me": -1.271835236438404,
+      "sd": 19.17899860651108,
+      "aami_cumple": false,
+      "auc_ventana": 0.8319212655962762,
+      "auc_paciente": 0.862520458265139,
+      "mejora_mae_vs_solo_calibracion_pct": 7.073185772065695
+    },
+    "ridge_calibrado_sin_pat": {
+      "mae": 13.510926035931732,
+      "mae_paciente": 13.451960199522322,
+      "me": -1.1602435475779334,
+      "sd": 19.08981568735796,
+      "aami_cumple": false,
+      "auc_ventana": 0.8403361344537815,
+      "auc_paciente": 0.8723404255319149,
+      "mejora_mae_vs_solo_calibracion_pct": 7.545710751330559
+    },
+    "lightgbm_calibrado_con_pat": {
+      "mae": 12.658177319401968,
+      "mae_paciente": 12.64568454780166,
+      "me": -1.0067622981765914,
+      "sd": 17.722337307795563,
+      "aami_cumple": false,
+      "auc_ventana": 0.85829360843961,
+      "auc_paciente": 0.8862520458265141,
+      "mejora_mae_vs_solo_calibracion_pct": 13.381008515880675
+    },
+    "lightgbm_calibrado_sin_pat": {
+      "mae": 13.372652741669796,
+      "mae_paciente": 13.30318968906785,
+      "me": -0.6318365992750038,
+      "sd": 19.091687048225545,
+      "aami_cumple": false,
+      "auc_ventana": 0.8482935796708276,
+      "auc_paciente": 0.8829787234042554,
+      "mejora_mae_vs_solo_calibracion_pct": 8.491904898871667
+    }
+  },
+  "ablacion_pat": {
+    "ridge": {
+      "mae_con_pat": 13.579979079298994,
+      "mae_sin_pat": 13.510926035931732,
+      "aporte_pat_mmhg": -0.06905304336726203,
+      "auc_paciente_con_pat": 0.862520458265139,
+      "auc_paciente_sin_pat": 0.8723404255319149
+    },
+    "lightgbm": {
+      "mae_con_pat": 12.658177319401968,
+      "mae_sin_pat": 13.372652741669796,
+      "aporte_pat_mmhg": 0.714475422267828,
+      "auc_paciente_con_pat": 0.8862520458265141,
+      "auc_paciente_sin_pat": 0.8829787234042554
+    }
+  },
+  "error_por_distancia": [
+    {
+      "distancia": 1,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 10.611092593768985,
+      "mae_dummy_calibrado": 10.705566350649416,
+      "mae_ridge_calibrado_con_pat": 10.282617468053106,
+      "mae_ridge_calibrado_sin_pat": 10.080081160759287,
+      "mae_lightgbm_calibrado_con_pat": 9.720401227673676,
+      "mae_lightgbm_calibrado_sin_pat": 9.960133366459658
+    },
+    {
+      "distancia": 2,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 11.39087394870547,
+      "mae_dummy_calibrado": 11.399164344913972,
+      "mae_ridge_calibrado_con_pat": 11.192145046333009,
+      "mae_ridge_calibrado_sin_pat": 11.469957348568833,
+      "mae_lightgbm_calibrado_con_pat": 10.211012478962173,
+      "mae_lightgbm_calibrado_sin_pat": 10.89566994242389
+    },
+    {
+      "distancia": 3,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 13.125738542544717,
+      "mae_dummy_calibrado": 13.167117159310074,
+      "mae_ridge_calibrado_con_pat": 12.219939721326998,
+      "mae_ridge_calibrado_sin_pat": 12.330396226042529,
+      "mae_lightgbm_calibrado_con_pat": 11.175323896536417,
+      "mae_lightgbm_calibrado_sin_pat": 11.846791355959235
+    },
+    {
+      "distancia": 4,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 14.02326918396749,
+      "mae_dummy_calibrado": 14.012378755668184,
+      "mae_ridge_calibrado_con_pat": 12.655488251791713,
+      "mae_ridge_calibrado_sin_pat": 12.473189288011913,
+      "mae_lightgbm_calibrado_con_pat": 11.417617712492431,
+      "mae_lightgbm_calibrado_sin_pat": 11.9046177696207
+    },
+    {
+      "distancia": 5,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 14.04016059141757,
+      "mae_dummy_calibrado": 14.045916279161153,
+      "mae_ridge_calibrado_con_pat": 12.603465113004107,
+      "mae_ridge_calibrado_sin_pat": 11.650994453360461,
+      "mae_lightgbm_calibrado_con_pat": 12.17637618754094,
+      "mae_lightgbm_calibrado_sin_pat": 12.103495473336002
+    },
+    {
+      "distancia": 6,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 14.584072879977176,
+      "mae_dummy_calibrado": 14.578844589024238,
+      "mae_ridge_calibrado_con_pat": 13.282777550798343,
+      "mae_ridge_calibrado_sin_pat": 13.458394332583099,
+      "mae_lightgbm_calibrado_con_pat": 12.607397439708278,
+      "mae_lightgbm_calibrado_sin_pat": 12.847679237350736
+    },
+    {
+      "distancia": 7,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 14.451207036550986,
+      "mae_dummy_calibrado": 14.495677184157941,
+      "mae_ridge_calibrado_con_pat": 12.929501738499072,
+      "mae_ridge_calibrado_sin_pat": 13.119411756872402,
+      "mae_lightgbm_calibrado_con_pat": 12.024855717809443,
+      "mae_lightgbm_calibrado_sin_pat": 12.43005942111538
+    },
+    {
+      "distancia": 8,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 14.653181080457303,
+      "mae_dummy_calibrado": 14.671681426260863,
+      "mae_ridge_calibrado_con_pat": 12.542568368936518,
+      "mae_ridge_calibrado_sin_pat": 12.561248288362762,
+      "mae_lightgbm_calibrado_con_pat": 12.515229388893891,
+      "mae_lightgbm_calibrado_sin_pat": 13.012636890752754
+    },
+    {
+      "distancia": 9,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 13.21913848816992,
+      "mae_dummy_calibrado": 13.213571212501789,
+      "mae_ridge_calibrado_con_pat": 12.351723661000594,
+      "mae_ridge_calibrado_sin_pat": 12.427110123048774,
+      "mae_lightgbm_calibrado_con_pat": 11.54316305382831,
+      "mae_lightgbm_calibrado_sin_pat": 11.903806469513885
+    },
+    {
+      "distancia": 10,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 15.028007910912587,
+      "mae_dummy_calibrado": 15.00639785680761,
+      "mae_ridge_calibrado_con_pat": 14.171605760901139,
+      "mae_ridge_calibrado_sin_pat": 14.029033686962944,
+      "mae_lightgbm_calibrado_con_pat": 14.20338033917014,
+      "mae_lightgbm_calibrado_sin_pat": 14.825342135956019
+    },
+    {
+      "distancia": 11,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 16.400571134883656,
+      "mae_dummy_calibrado": 16.422376987665288,
+      "mae_ridge_calibrado_con_pat": 15.307474071121652,
+      "mae_ridge_calibrado_sin_pat": 15.528785463066466,
+      "mae_lightgbm_calibrado_con_pat": 14.22669518032168,
+      "mae_lightgbm_calibrado_sin_pat": 15.483632850614066
+    },
+    {
+      "distancia": 12,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 15.587093114569718,
+      "mae_dummy_calibrado": 15.581525838901591,
+      "mae_ridge_calibrado_con_pat": 14.46245038588678,
+      "mae_ridge_calibrado_sin_pat": 14.740895507078505,
+      "mae_lightgbm_calibrado_con_pat": 12.972597169869239,
+      "mae_lightgbm_calibrado_sin_pat": 14.370168591745294
+    },
+    {
+      "distancia": 13,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 15.004985044341824,
+      "mae_dummy_calibrado": 15.043955974018738,
+      "mae_ridge_calibrado_con_pat": 14.058010951041796,
+      "mae_ridge_calibrado_sin_pat": 13.980211468268063,
+      "mae_lightgbm_calibrado_con_pat": 13.38016375229706,
+      "mae_lightgbm_calibrado_sin_pat": 14.375810647422353
+    },
+    {
+      "distancia": 14,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 16.84204233158187,
+      "mae_dummy_calibrado": 16.88101326125878,
+      "mae_ridge_calibrado_con_pat": 15.036942426072509,
+      "mae_ridge_calibrado_sin_pat": 15.242462571323887,
+      "mae_lightgbm_calibrado_con_pat": 14.297459204157887,
+      "mae_lightgbm_calibrado_sin_pat": 15.26958578525239
+    },
+    {
+      "distancia": 15,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 15.12618072736793,
+      "mae_dummy_calibrado": 15.153346888223275,
+      "mae_ridge_calibrado_con_pat": 13.924792308797487,
+      "mae_ridge_calibrado_sin_pat": 13.6048917184287,
+      "mae_lightgbm_calibrado_con_pat": 12.511428381498954,
+      "mae_lightgbm_calibrado_sin_pat": 13.466921191484309
+    },
+    {
+      "distancia": 16,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 16.39622032583154,
+      "mae_dummy_calibrado": 16.426684161026568,
+      "mae_ridge_calibrado_con_pat": 15.332296168943358,
+      "mae_ridge_calibrado_sin_pat": 15.360694243035315,
+      "mae_lightgbm_calibrado_con_pat": 14.25448702808046,
+      "mae_lightgbm_calibrado_sin_pat": 15.073024527842973
+    },
+    {
+      "distancia": 17,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 16.78161293182849,
+      "mae_dummy_calibrado": 16.79831475883288,
+      "mae_ridge_calibrado_con_pat": 16.028903013555947,
+      "mae_ridge_calibrado_sin_pat": 14.886206293340882,
+      "mae_lightgbm_calibrado_con_pat": 14.429878478676637,
+      "mae_lightgbm_calibrado_sin_pat": 15.376921238841463
+    },
+    {
+      "distancia": 18,
+      "n_ventanas": 12,
+      "mae_solo_calibracion": 18.443157697313527,
+      "mae_dummy_calibrado": 18.51089288460912,
+      "mae_ridge_calibrado_con_pat": 23.89041074818692,
+      "mae_ridge_calibrado_sin_pat": 22.796801392473554,
+      "mae_lightgbm_calibrado_con_pat": 19.16020960583589,
+      "mae_lightgbm_calibrado_sin_pat": 19.9427254379392
+    },
+    {
+      "distancia": 19,
+      "n_ventanas": 9,
+      "mae_solo_calibracion": 17.29102981543228,
+      "mae_dummy_calibrado": 17.245873023901886,
+      "mae_ridge_calibrado_con_pat": 22.0166415243854,
+      "mae_ridge_calibrado_sin_pat": 20.663351711884086,
+      "mae_lightgbm_calibrado_con_pat": 17.984030593380055,
+      "mae_lightgbm_calibrado_sin_pat": 18.505423375019877
+    },
+    {
+      "distancia": 20,
+      "n_ventanas": 4,
+      "mae_solo_calibracion": 15.589004177786226,
+      "mae_dummy_calibrado": 15.38579861589945,
+      "mae_ridge_calibrado_con_pat": 16.446529824734466,
+      "mae_ridge_calibrado_sin_pat": 18.342127497585416,
+      "mae_lightgbm_calibrado_con_pat": 12.463218036869971,
+      "mae_lightgbm_calibrado_sin_pat": 15.80448619184505
+    },
+    {
+      "distancia": 21,
+      "n_ventanas": 3,
+      "mae_solo_calibracion": 21.55793569045245,
+      "mae_dummy_calibrado": 21.422465315861263,
+      "mae_ridge_calibrado_con_pat": 21.837368940261104,
+      "mae_ridge_calibrado_sin_pat": 24.097836545310425,
+      "mae_lightgbm_calibrado_con_pat": 18.335365036013872,
+      "mae_lightgbm_calibrado_sin_pat": 21.805224309256108
+    },
+    {
+      "distancia": 22,
+      "n_ventanas": 2,
+      "mae_solo_calibracion": 22.38008414286206,
+      "mae_dummy_calibrado": 22.38008414286206,
+      "mae_ridge_calibrado_con_pat": 17.61004746370731,
+      "mae_ridge_calibrado_sin_pat": 20.221025757376033,
+      "mae_lightgbm_calibrado_con_pat": 15.661276251385601,
+      "mae_lightgbm_calibrado_sin_pat": 18.803650217210055
+    },
+    {
+      "distancia": 23,
+      "n_ventanas": 2,
+      "mae_solo_calibracion": 8.729814902919024,
+      "mae_dummy_calibrado": 8.323403779145472,
+      "mae_ridge_calibrado_con_pat": 5.940086575893581,
+      "mae_ridge_calibrado_sin_pat": 7.085628767795029,
+      "mae_lightgbm_calibrado_con_pat": 7.420758090194212,
+      "mae_lightgbm_calibrado_sin_pat": 10.254636427724712
+    },
+    {
+      "distancia": 24,
+      "n_ventanas": 2,
+      "mae_solo_calibracion": 16.119502883011798,
+      "mae_dummy_calibrado": 16.119502883011798,
+      "mae_ridge_calibrado_con_pat": 5.249816216014096,
+      "mae_ridge_calibrado_sin_pat": 9.024405555777697,
+      "mae_lightgbm_calibrado_con_pat": 11.14535866295256,
+      "mae_lightgbm_calibrado_sin_pat": 12.096443409818235
+    },
+    {
+      "distancia": 25,
+      "n_ventanas": 1,
+      "mae_solo_calibracion": 9.896205428275522,
+      "mae_dummy_calibrado": 9.48979430450197,
+      "mae_ridge_calibrado_con_pat": 4.021419876496026,
+      "mae_ridge_calibrado_sin_pat": 6.5846408792595525,
+      "mae_lightgbm_calibrado_con_pat": 7.383146062021709,
+      "mae_lightgbm_calibrado_sin_pat": 12.107996164783046
+    },
+    {
+      "distancia": 26,
+      "n_ventanas": 1,
+      "mae_solo_calibracion": 8.914608158153953,
+      "mae_dummy_calibrado": 8.508197034380402,
+      "mae_ridge_calibrado_con_pat": 6.9447617390157745,
+      "mae_ridge_calibrado_sin_pat": 8.392774700572872,
+      "mae_lightgbm_calibrado_con_pat": 7.9313420913547645,
+      "mae_lightgbm_calibrado_sin_pat": 11.48835174567185
+    },
+    {
+      "distancia": 27,
+      "n_ventanas": 1,
+      "mae_solo_calibracion": 4.1069127163707435,
+      "mae_dummy_calibrado": 3.700501592597192,
+      "mae_ridge_calibrado_con_pat": 1.3340735453195691,
+      "mae_ridge_calibrado_sin_pat": 3.9857552201181363,
+      "mae_lightgbm_calibrado_con_pat": 1.8835680653125593,
+      "mae_lightgbm_calibrado_sin_pat": 4.788763773429935
+    },
+    {
+      "distancia": 28,
+      "n_ventanas": 1,
+      "mae_solo_calibracion": 14.198685416854389,
+      "mae_dummy_calibrado": 13.792274293080837,
+      "mae_ridge_calibrado_con_pat": 10.21454214523375,
+      "mae_ridge_calibrado_sin_pat": 13.61803169489967,
+      "mae_lightgbm_calibrado_con_pat": 7.176238561483714,
+      "mae_lightgbm_calibrado_sin_pat": 14.119231786079794
+    },
+    {
+      "distancia": 29,
+      "n_ventanas": 1,
+      "mae_solo_calibracion": 19.52413267544503,
+      "mae_dummy_calibrado": 19.11772155167148,
+      "mae_ridge_calibrado_con_pat": 14.188348425304483,
+      "mae_ridge_calibrado_sin_pat": 16.638834767572206,
+      "mae_lightgbm_calibrado_con_pat": 15.27506564052365,
+      "mae_lightgbm_calibrado_sin_pat": 22.00689904681967
+    }
+  ],
+  "referencia_v110": {
+    "ridge_calibrado": {
+      "mae": 13.52,
+      "auc_ventana": 0.848,
+      "auc_paciente": 0.886
+    },
+    "solo_calibracion": {
+      "mae": 14.61,
+      "auc_ventana": 0.8,
+      "auc_paciente": 0.825
+    }
+  },
+  "abt_version": "vigente"
+}
+[calibrado] Resultados guardados en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3_v2/calibrado/resumen_calibrado.json

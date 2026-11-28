@@ -1,0 +1,191 @@
+{
+  "config": {
+    "oculto_lstm": 16,
+    "capas_lstm": 1,
+    "canales_conv": [
+      8,
+      16
+    ],
+    "dim_fusion": 16,
+    "dropout": 0.25,
+    "peso_latidos": 0.3,
+    "epocas": 150,
+    "paciencia": 20,
+    "criterio_paciencia": "auc",
+    "umbral_hipertension": 140.0,
+    "registrar_capas": true,
+    "lote": 64,
+    "lr": 0.001,
+    "peso_decay": 0.001,
+    "semilla": 20260920
+  },
+  "fracciones": {
+    "entrena": 0.65,
+    "valida": 0.2,
+    "prueba": 0.15
+  },
+  "pacientes": {
+    "entrena": 271,
+    "valida": 84,
+    "prueba": 62
+  },
+  "mae_dummy_val": 19.889264828408393,
+  "criterio_paciencia": "auc",
+  "n_parametros": 2762,
+  "mejor_epoca": 40,
+  "epocas_corridas": 60,
+  "metricas_mejor_epoca": {
+    "perdida_lotes": 1.006,
+    "perdida_train": 0.658,
+    "mae_train": 15.391,
+    "mae_train_por_paciente": 15.221,
+    "auc_train": 0.804,
+    "perdida_val": 0.957,
+    "mae_val": 18.65,
+    "mae_val_por_paciente": 18.987,
+    "auc_val": 0.659,
+    "perdida_prueba": 0.811,
+    "mae_prueba": 17.559,
+    "mae_prueba_por_paciente": 17.46,
+    "auc_prueba": 0.663
+  },
+  "pliegue_prueba_final": {
+    "mae": 17.559,
+    "mae_por_paciente": 17.46,
+    "mae_dummy": 18.709
+  },
+  "diagnostico_capas": {
+    "capas": [
+      {
+        "capa": "lstm.cabeza_latido",
+        "n_parametros": 17,
+        "norma_inicial": 0.4962,
+        "norma_mejor_epoca": 0.7178,
+        "norma_final": 0.8914,
+        "crecimiento_tras_mejor_epoca_pct": 24.2,
+        "crecimiento_total_pct": 79.6,
+        "gradiente_medio": 0.164,
+        "gradiente_final": 0.0647,
+        "estado": "memoriza"
+      },
+      {
+        "capa": "fusion.4",
+        "n_parametros": 17,
+        "norma_inicial": 0.5833,
+        "norma_mejor_epoca": 0.8605,
+        "norma_final": 1.0213,
+        "crecimiento_tras_mejor_epoca_pct": 18.7,
+        "crecimiento_total_pct": 75.1,
+        "gradiente_medio": 0.597,
+        "gradiente_final": 0.223,
+        "estado": "memoriza"
+      },
+      {
+        "capa": "fusion.2",
+        "n_parametros": 528,
+        "norma_inicial": 2.3554,
+        "norma_mejor_epoca": 2.7449,
+        "norma_final": 2.9903,
+        "crecimiento_tras_mejor_epoca_pct": 8.9,
+        "crecimiento_total_pct": 27.0,
+        "gradiente_medio": 0.686,
+        "gradiente_final": 0.558,
+        "estado": "estable"
+      },
+      {
+        "capa": "lstm.lstm",
+        "n_parametros": 1536,
+        "norma_inicial": 5.3678,
+        "norma_mejor_epoca": 4.7353,
+        "norma_final": 5.0397,
+        "crecimiento_tras_mejor_epoca_pct": 6.4,
+        "crecimiento_total_pct": -6.1,
+        "gradiente_medio": 1.19,
+        "gradiente_final": 0.974,
+        "estado": "estable"
+      },
+      {
+        "capa": "conv.bloques.3",
+        "n_parametros": 400,
+        "norma_inicial": 2.3016,
+        "norma_mejor_epoca": 2.2152,
+        "norma_final": 2.3271,
+        "crecimiento_tras_mejor_epoca_pct": 5.1,
+        "crecimiento_total_pct": 1.1,
+        "gradiente_medio": 1.31,
+        "gradiente_final": 2.3,
+        "estado": "estable"
+      },
+      {
+        "capa": "conv.bloques.0",
+        "n_parametros": 120,
+        "norma_inicial": 1.5812,
+        "norma_mejor_epoca": 1.6134,
+        "norma_final": 1.6941,
+        "crecimiento_tras_mejor_epoca_pct": 5.0,
+        "crecimiento_total_pct": 7.1,
+        "gradiente_medio": 1.34,
+        "gradiente_final": 2.13,
+        "estado": "estable"
+      },
+      {
+        "capa": "conv.bloques.4",
+        "n_parametros": 32,
+        "norma_inicial": 3.6608,
+        "norma_mejor_epoca": 1.2265,
+        "norma_final": 1.2847,
+        "crecimiento_tras_mejor_epoca_pct": 4.7,
+        "crecimiento_total_pct": -64.9,
+        "gradiente_medio": 0.898,
+        "gradiente_final": 1.06,
+        "estado": "estable"
+      },
+      {
+        "capa": "conv.bloques.1",
+        "n_parametros": 16,
+        "norma_inicial": 2.8114,
+        "norma_mejor_epoca": 2.3485,
+        "norma_final": 2.3052,
+        "crecimiento_tras_mejor_epoca_pct": -1.8,
+        "crecimiento_total_pct": -18.0,
+        "gradiente_medio": 0.263,
+        "gradiente_final": 0.495,
+        "estado": "estable"
+      },
+      {
+        "capa": "fusion.0",
+        "n_parametros": 64,
+        "norma_inicial": 5.5687,
+        "norma_mejor_epoca": 4.5207,
+        "norma_final": 4.3104,
+        "crecimiento_tras_mejor_epoca_pct": -4.7,
+        "crecimiento_total_pct": -22.6,
+        "gradiente_medio": 0.167,
+        "gradiente_final": 0.14,
+        "estado": "estable"
+      },
+      {
+        "capa": "lstm.norma",
+        "n_parametros": 32,
+        "norma_inicial": 3.8241,
+        "norma_mejor_epoca": 2.0356,
+        "norma_final": 1.8187,
+        "crecimiento_tras_mejor_epoca_pct": -10.7,
+        "crecimiento_total_pct": -52.4,
+        "gradiente_medio": 0.0952,
+        "gradiente_final": 0.125,
+        "estado": "estable"
+      }
+    ],
+    "n_parametros": 2762,
+    "n_pacientes_train": 271,
+    "parametros_por_paciente": 10.2,
+    "capacidad": "razonable",
+    "capas_que_memorizan": [
+      "lstm.cabeza_latido",
+      "fusion.4"
+    ],
+    "capas_inactivas": [],
+    "mensaje": "2,762 parámetros entrenables entre 271 pacientes de entrenamiento = 10 por paciente (capacidad razonable; referencia: 50). Capas que siguen creciendo DESPUÉS de la mejor época (memorizan): lstm.cabeza_latido, fusion.4. Encójalas o súbales dropout/weight decay."
+  }
+}

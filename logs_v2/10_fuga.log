@@ -1,0 +1,4 @@
+[no_fuga] intersecciones: {'test&train': 0, 'test&val': 0, 'train&val': 0}
+[no_fuga] OK=True
+[balance] advertencias fuga objetivo: 0
+[no_fuga] informe guardado en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/no_fuga_y_balance.json

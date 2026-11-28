@@ -1,0 +1,262 @@
+
+== [1/4] Fase 3 · modelado: Bloques 1-8: baselines, avanzados, tuning, clasificación ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.run_fase3 --semilla 20260920 --solo 1,2,3,4,5,6,7,8
+[bloque 1/9] configuración guardada en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/config_fase3.json (0.0s)
+[bloque 2/9] ABT (10037, 45) · 490 pacientes · 10037 ventanas (0.1s)
+[bloque 3/9] pipeline guardado, QC: SBP 124.6±24.0 (0.1s)
+[bloque 4/9] ABT v1.2.0 · sha256 14db4797425e8baf… · splits {'test': 1488, 'train': 7049, 'val': 1500} (0.0s)
+[bloque 5/9] intersecciones OK=True · resto advertencias=0 (0.1s)
+[bloque 6/9] baselines: MAE=Dummy 20.96 / Ridge 19.81 / SVR 20.00 · sujeto 18.43 vs aleatorio 10.68 vs shuffle 19.39 (10.7s)
+Training until validation scores don't improve for 10 rounds
+Early stopping, best iteration is:
+[20]	valid_0's l2: 488.241
+[bloque 7/9] early stopping: 20 árboles
+[bloque 7/9] tuning: alpha=16.8 MAE=18.50
+[bloque 7/9] avanzados + ablación (95.6s)
+[bloque 8/9] clasificación: [0.3727, 0.3486, 0.3633] (20.6s)
+[tracking] 17 registro(s) en el log
+[figuras] histogramas_por_fold.png
+[figuras] mae_por_modelo.png
+[figuras] ablation.png
+[figuras] matriz_confusion.png (LogReg)
+
+== FASE 3 lista (128.5s) ==
+Resultados en: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3
+
+== [2/4] Fase 3 · curvas: Bloque 9: curvas por época y aprendizaje vs validación ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.run_fase3 --semilla 20260920 --solo 9
+[curvas] train 7049 ventanas / 343 pacientes · val 1500 ventanas / 74 pacientes · 35 características · MAE de predecir la media: val 20.96 mmHg
+[curvas] MLP · 300 épocas (train vs val):
+    época    1/300 · MAE train  17.02 · MAE val  20.01 mmHg · pérdida train 0.9098 · val 1.1690
+    época   25/300 · MAE train  10.36 · MAE val  22.07 mmHg · pérdida train 0.3621 · val 1.4241
+    época   50/300 · MAE train   9.19 · MAE val  22.57 mmHg · pérdida train 0.2598 · val 1.5059
+    época   75/300 · MAE train   8.11 · MAE val  22.06 mmHg · pérdida train 0.2134 · val 1.4404
+    época  100/300 · MAE train   7.69 · MAE val  22.69 mmHg · pérdida train 0.1864 · val 1.5444
+    época  125/300 · MAE train   7.07 · MAE val  22.30 mmHg · pérdida train 0.1722 · val 1.5099
+    época  150/300 · MAE train   6.63 · MAE val  22.08 mmHg · pérdida train 0.1592 · val 1.4991
+    época  175/300 · MAE train   6.54 · MAE val  22.35 mmHg · pérdida train 0.1521 · val 1.5410
+    época  200/300 · MAE train   6.51 · MAE val  22.20 mmHg · pérdida train 0.1465 · val 1.4982
+    época  225/300 · MAE train   6.46 · MAE val  22.49 mmHg · pérdida train 0.1379 · val 1.5332
+    época  250/300 · MAE train   6.18 · MAE val  22.08 mmHg · pérdida train 0.1308 · val 1.4597
+    época  275/300 · MAE train   6.61 · MAE val  22.56 mmHg · pérdida train 0.1272 · val 1.5568
+    época  300/300 · MAE train   6.21 · MAE val  21.81 mmHg · pérdida train 0.1243 · val 1.4280
+[curvas] MLP → SOBREAJUSTE desde la época 3: la validación llega a 19.7 mmHg y luego empeora hasta 21.8 mientras el entrenamiento sigue bajando (6.2). Detener en la época 3 (parada temprana) o regularizar más.
+[curvas] LightGBM · 600 iteraciones (train vs val):
+    iteración    1 · MAE train  19.26 · MAE val  20.88 mmHg
+    iteración   50 · MAE train  15.90 · MAE val  19.06 mmHg
+    iteración  100 · MAE train  14.23 · MAE val  18.76 mmHg
+    iteración  200 · MAE train  12.31 · MAE val  18.68 mmHg
+    iteración  400 · MAE train  10.24 · MAE val  18.65 mmHg
+    iteración  600 · MAE train   8.88 · MAE val  18.71 mmHg
+[curvas] LightGBM → VARIANZA ALTA: validación 18.7 vs entrenamiento 8.9 mmHg. Generaliza algo, pero hay brecha grande: más pacientes o más regularización.
+[curvas] Tamaño de muestra (MAE mmHg):
+            mae_train         mae_val       
+modelo       LightGBM  Ridge LightGBM  Ridge
+n_pacientes                                 
+69               6.44  14.68    20.42  20.34
+137              9.33  16.83    19.75  20.45
+206             11.04  17.87    18.76  20.16
+274             12.00  17.84    18.84  20.13
+343             12.30  17.56    18.67  19.81
+[bloque 9/9] curvas de aprendizaje: {'mlp': 'sobreajuste_tardio', 'lightgbm': 'varianza_alta'} (104.6s)
+[tracking] 17 registro(s) en el log
+
+== FASE 3 lista (104.7s) ==
+Resultados en: /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3
+
+== [3/4] Fase 3 · cv: Bloque 10: CV de 10 pliegues por paciente (AUC, F1, ROC) ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.validacion_cruzada --semilla 20260920 --pliegues 10
+[cv] 10 pliegues · 417 pacientes · 8549 ventanas · 35 características · 113 pacientes hipertensos (mediana)
+[cv] pliegue 1/10 listo
+[cv] pliegue 2/10 listo
+[cv] pliegue 3/10 listo
+[cv] pliegue 4/10 listo
+[cv] pliegue 5/10 listo
+[cv] pliegue 6/10 listo
+[cv] pliegue 7/10 listo
+[cv] pliegue 8/10 listo
+[cv] pliegue 9/10 listo
+[cv] pliegue 10/10 listo
+[
+  {
+    "tarea": "binaria",
+    "modelo": "Dummy-mayoritaria",
+    "n_pliegues": 10,
+    "auc_media": 0.5,
+    "auc_de": 0.0,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.0,
+    "precision_de": 0.0,
+    "recall_media": 0.0,
+    "recall_de": 0.0,
+    "f1_media": 0.0,
+    "f1_de": 0.0,
+    "exactitud_media": 0.7297,
+    "exactitud_de": 0.0232,
+    "exactitud_balanceada_media": 0.5,
+    "exactitud_balanceada_de": 0.0
+  },
+  {
+    "tarea": "binaria",
+    "modelo": "LightGBM-clf",
+    "n_pliegues": 10,
+    "auc_media": 0.6696,
+    "auc_de": 0.0681,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.3825,
+    "precision_de": 0.0637,
+    "recall_media": 0.5645,
+    "recall_de": 0.128,
+    "f1_media": 0.4508,
+    "f1_de": 0.0745,
+    "exactitud_media": 0.633,
+    "exactitud_de": 0.0602,
+    "exactitud_balanceada_media": 0.6104,
+    "exactitud_balanceada_de": 0.0568
+  },
+  {
+    "tarea": "binaria",
+    "modelo": "RegresionLogistica",
+    "n_pliegues": 10,
+    "auc_media": 0.6453,
+    "auc_de": 0.0737,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.3704,
+    "precision_de": 0.0622,
+    "recall_media": 0.6,
+    "recall_de": 0.0674,
+    "f1_media": 0.4552,
+    "f1_de": 0.0562,
+    "exactitud_media": 0.6094,
+    "exactitud_de": 0.0664,
+    "exactitud_balanceada_media": 0.6057,
+    "exactitud_balanceada_de": 0.0507
+  },
+  {
+    "tarea": "binaria_130",
+    "modelo": "Dummy-mayoritaria",
+    "n_pliegues": 10,
+    "auc_media": 0.5,
+    "auc_de": 0.0,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.0,
+    "precision_de": 0.0,
+    "recall_media": 0.0,
+    "recall_de": 0.0,
+    "f1_media": 0.0,
+    "f1_de": 0.0,
+    "exactitud_media": 0.5936,
+    "exactitud_de": 0.0348,
+    "exactitud_balanceada_media": 0.5,
+    "exactitud_balanceada_de": 0.0
+  },
+  {
+    "tarea": "binaria_130",
+    "modelo": "LightGBM-clf",
+    "n_pliegues": 10,
+    "auc_media": 0.6924,
+    "auc_de": 0.0552,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.5494,
+    "precision_de": 0.0629,
+    "recall_media": 0.6329,
+    "recall_de": 0.1019,
+    "f1_media": 0.5839,
+    "f1_de": 0.0656,
+    "exactitud_media": 0.6387,
+    "exactitud_de": 0.0461,
+    "exactitud_balanceada_media": 0.6347,
+    "exactitud_balanceada_de": 0.042
+  },
+  {
+    "tarea": "binaria_130",
+    "modelo": "RegresionLogistica",
+    "n_pliegues": 10,
+    "auc_media": 0.6492,
+    "auc_de": 0.0653,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.5284,
+    "precision_de": 0.0679,
+    "recall_media": 0.6057,
+    "recall_de": 0.0794,
+    "f1_media": 0.5611,
+    "f1_de": 0.0598,
+    "exactitud_media": 0.617,
+    "exactitud_de": 0.0589,
+    "exactitud_balanceada_media": 0.6125,
+    "exactitud_balanceada_de": 0.0515
+  },
+  {
+    "tarea": "tres_clases",
+    "modelo": "Dummy-mayoritaria",
+    "n_pliegues": 10,
+    "auc_media": 0.5,
+    "auc_de": 0.0,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.15,
+    "precision_de": 0.0154,
+    "recall_media": 0.3333,
+    "recall_de": 0.0,
+    "f1_media": 0.2065,
+    "f1_de": 0.0146,
+    "exactitud_media": 0.45,
+    "exactitud_de": 0.0461,
+    "exactitud_balanceada_media": 0.3333,
+    "exactitud_balanceada_de": 0.0
+  },
+  {
+    "tarea": "tres_clases",
+    "modelo": "LightGBM-clf",
+    "n_pliegues": 10,
+    "auc_media": 0.6282,
+    "auc_de": 0.037,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.4375,
+    "precision_de": 0.0351,
+    "recall_media": 0.4386,
+    "recall_de": 0.0391,
+    "f1_media": 0.4315,
+    "f1_de": 0.0373,
+    "exactitud_media": 0.4573,
+    "exactitud_de": 0.0421,
+    "exactitud_balanceada_media": 0.4386,
+    "exactitud_balanceada_de": 0.0391
+  },
+  {
+    "tarea": "tres_clases",
+    "modelo": "RegresionLogistica",
+    "n_pliegues": 10,
+    "auc_media": 0.6012,
+    "auc_de": 0.0517,
+    "auc_pliegues_validos": 10,
+    "precision_media": 0.4095,
+    "precision_de": 0.0413,
+    "recall_media": 0.4161,
+    "recall_de": 0.0461,
+    "f1_media": 0.4068,
+    "f1_de": 0.0449,
+    "exactitud_media": 0.4352,
+    "exactitud_de": 0.0457,
+    "exactitud_balanceada_media": 0.4161,
+    "exactitud_balanceada_de": 0.0461
+  }
+]
+[cv] salidas en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/cv10 y /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/figuras
+
+== [4/4] Fase 3 · puerta_d3: Paso 6: puerta D3 (PAS barajada entre pacientes) ==
+  $ /home/luisrocha/Escritorio/AASIM_PROYECTO/.venv/bin/python -m src.modeling.validacion_cruzada --puerta-d3 --semilla 20260920
+{
+  "mae_real_paciente": 18.5485,
+  "mae_barajado_paciente": 19.5048,
+  "mejora_vs_barajado_pct": 4.9,
+  "mejora_exigida_pct": 15.0,
+  "supera_puerta": false,
+  "veredicto": "SIN_SENAL_REVISAR_DATOS"
+}
+
+== Resumen ==
+  Fase 3 modelado             ok         130.0 s
+  Fase 3 curvas               ok         106.5 s
+  Fase 3 cv                   ok          27.0 s
+  Fase 3 puerta_d3            falló        2.1 s
+  Total 265.6 s

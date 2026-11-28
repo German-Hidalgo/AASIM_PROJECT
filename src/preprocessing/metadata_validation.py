@@ -1,28 +1,3 @@
-"""Validación de metadatos de adquisición contra ``config/metadata_schema.json``.
-
-Proyecto AASIM - Fase 2.
-
-Responsables
-------------
-* Implementación y versionado de datos: Luis Carlos Rocha (Ingeniería TI).
-* Reglas de gobernanza y coherencia de calidad: German Alberto Hidalgo (Ética
-  y Pacientes).
-
-El esquema JSON valida tipos, rangos y enumeraciones. Las reglas que
-involucran varios campos a la vez (integridad referencial interna) no se
-expresan de forma natural en JSON Schema y se comprueban aquí:
-
-* ``acquisition.primary_lead`` debe pertenecer a ``acquisition.leads_utilized``.
-* ``quality_control.n_windows_rejected <= n_windows_total`` y la tasa de
-  rechazo debe coincidir con el cociente de ambos conteos (tolerancia 0.1 pp).
-* Un registro con ``reference_validation_standard = none_documented`` no puede
-  certificarse en el DQR (supuesto S1): se emite una advertencia bloqueante.
-* Un registro con ``custody_key_status = pseudonymised_key_retained`` se
-  reporta como seudonimizado (no como anonimizado irreversiblemente).
-
-La dependencia ``jsonschema`` es necesaria solo en este módulo.
-"""
-
 from __future__ import annotations
 
 import json
@@ -35,8 +10,6 @@ SCHEMA_PATH = Path(__file__).resolve().parents[2] / "config" / "metadata_schema.
 
 @dataclass
 class MetadataValidation:
-    """Resultado de validar un registro de metadatos."""
-
     schema_errors: list[str] = field(default_factory=list)
     semantic_errors: list[str] = field(default_factory=list)
     blocking_warnings: list[str] = field(default_factory=list)
@@ -44,17 +17,14 @@ class MetadataValidation:
 
     @property
     def is_valid(self) -> bool:
-        """``True`` si no hay errores de esquema ni semánticos."""
         return not (self.schema_errors or self.semantic_errors)
 
     @property
     def is_certifiable(self) -> bool:
-        """``True`` si además no existen advertencias bloqueantes para el DQR."""
         return self.is_valid and not self.blocking_warnings
 
 
 def load_schema(path: Path = SCHEMA_PATH) -> dict[str, Any]:
-    """Carga el esquema JSON de metadatos."""
     with path.open(encoding="utf-8") as fh:
         schema: dict[str, Any] = json.load(fh)
     return schema
@@ -63,15 +33,6 @@ def load_schema(path: Path = SCHEMA_PATH) -> dict[str, Any]:
 def validate_metadata(
     record: dict[str, Any], schema: dict[str, Any] | None = None
 ) -> MetadataValidation:
-    """Valida un registro contra el esquema y las reglas de integridad cruzada.
-
-    Args:
-        record: Metadatos de una sesión de monitorización.
-        schema: Esquema ya cargado; por defecto se lee ``SCHEMA_PATH``.
-
-    Returns:
-        ``MetadataValidation`` con los errores y advertencias detectados.
-    """
     from jsonschema import Draft202012Validator
 
     sch = schema or load_schema()

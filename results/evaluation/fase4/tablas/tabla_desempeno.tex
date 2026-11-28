@@ -1,0 +1,33 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Desempeño (mmHg; IC 95\% bootstrap por paciente)}
+\label{tab:desempeno}
+\begin{tabular}{lccccccc}
+\toprule
+Conjunto & MAE paciente & MAE ventana & Sesgo & DE error & r (pac.) & BHS & MAE/dummy \\
+\midrule
+dev\_oof & 18.64 [17.59, 19.68] & 18.85 [17.82, 19.83] & 0.79 [-1.04, 2.64] & 23.52 [22.29, 24.74] & 0.19 [0.08, 0.30] & D & 0.95 \\
+test & \textit{pendiente} & \textit{pendiente} & \textit{pendiente} & \textit{pendiente} & \textit{pendiente} & \textit{pendiente} & \textit{pendiente} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Intervalo de predicción del 90\% (conformal agrupado)}
+\label{tab:incertidumbre}
+\begin{tabular}{lr}
+\toprule
+Incertidumbre & Valor \\
+\midrule
+$q_{90}$ conformal (ponderado por ventana) & 37.86 \\
+$q_{90}$ por paciente (máximo) & 55.19 \\
+$\sigma$ de residuos OOF & 23.52 \\
+Ancho del intervalo (mmHg) & 75.71 \\
+Cobertura en test (ventana) & \textit{pendiente} \\
+Cobertura en test (paciente) & \textit{pendiente} \\
+\bottomrule
+\end{tabular}
+\end{table}

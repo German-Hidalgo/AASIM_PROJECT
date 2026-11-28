@@ -1,6 +1,3 @@
-"""Configuración de pytest: hace importable el paquete ``src`` y el generador
-sintético sin modificar ``pyproject.toml``."""
-
 from __future__ import annotations
 
 import sys

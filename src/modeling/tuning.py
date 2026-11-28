@@ -1,13 +1,3 @@
-# =====================================================================
-# FASE 3 | Bloque 7b: Tuning de hiperparámetros y ablación (AASIM)
-# ---------------------------------------------------------------------
-# * Búsqueda de hiperparámetros (Optuna) con validación agrupada por
-#   sujeto, nunca sobre ``test``.
-# * Ablación de grupos de características (morfológicas, HRV, wavelets,
-#   GLCM) para justificar la selección y detectar dependencias espurias.
-# Responsable: Rocha (ingeniería TI); revisión clínica: Buitrago.
-# =====================================================================
-
 from __future__ import annotations
 
 import argparse
@@ -23,9 +13,6 @@ from src.modeling.baselines import SEMILLA_DEFAULT
 from src.modeling.config import ConfigFase3
 
 
-# --------------------------------------------------------------------------
-# Tuning
-# --------------------------------------------------------------------------
 def _objetivo_optuna(
     trial: Any,
     abt: pd.DataFrame,
@@ -33,7 +20,6 @@ def _objetivo_optuna(
     tarea: str,
     semilla: int,
 ) -> float:
-    """Objetivo de Optuna: MAE (regresión) o -macro-F1 (clasificación) con CV por sujeto."""
     from sklearn.linear_model import LogisticRegression
 
     from src.modeling.validation import validacion_agrupada
@@ -71,21 +57,6 @@ def buscar_hiperparametros(
     semilla: int = SEMILLA_DEFAULT,
     n_trials: int = 20,
 ) -> dict[str, Any]:
-    """Busca hiperparámetros con Optuna (validación agrupada por sujeto).
-
-    Args:
-        abt: ABT con la partición ``train``.
-        target: Variable objetivo.
-        tarea: ``regresion`` o ``clasificacion``.
-        espacio: Espacio de búsqueda (se consulta con ``trial.suggest_*``).
-        n_splits: Pliegues internos de la CV por sujeto.
-        semilla: Semilla.
-        n_trials: Número de tanteos de Optuna.
-
-    Returns:
-        Dict con ``mejores_params``, ``mejor_valor``, ``tarea`` y
-        ``n_trials``.
-    """
     import optuna
 
     optuna.logging.set_verbosity(optuna.logging.WARNING)
@@ -106,11 +77,7 @@ def buscar_hiperparametros(
     }
 
 
-# --------------------------------------------------------------------------
-# Ablación
-# --------------------------------------------------------------------------
 def _grupos_features(abt: pd.DataFrame) -> dict[str, list[str]]:
-    """Agrupa las features de la ABT por familia (morfo/HRV/wavelet/GLCM)."""
     feats = [c for c in abt.columns if c.startswith("feat_")]
     grupos: dict[str, list[str]] = {}
     nombres = {
@@ -127,6 +94,9 @@ def _grupos_features(abt: pd.DataFrame) -> dict[str, list[str]]:
         "hrv": ("feat_hrv_",),
         "wavelet": ("feat_wpd_",),
         "glcm": ("feat_glcm_",),
+        "ecg_basicas": ("feat_ecg_",),
+        "ppg": ("feat_ppg_",),
+        "pat": ("feat_pat_",),
     }
     for feats_familia, prefijos in nombres.items():
         grupos[feats_familia] = sorted(
@@ -147,27 +117,16 @@ def ablation_features(
     semilla: int = SEMILLA_DEFAULT,
     n_splits: int = 3,
 ) -> pd.DataFrame:
-    """Mide el efecto de retirar cada bloque de características.
-
-    Para cada bloque ``b``:
-      1. base = todas las features;
-      2. config = "sin <bloque>" (base menos las columnas del bloque);
-      3. se evalúa con CV por sujeto (Ridge o LogReg) y se registra MAE/macro-F1.
-
-    Returns:
-        DataFrame con filas ``todas`` y ``sin_<bloque>`` y columnas con la
-        métrica principal (media de los pliegues).
-    """
     from src.modeling.validation import validacion_agrupada
 
     bloques_uso = dict(bloques) if bloques is not None else _grupos_features(abt)
     filas: list[dict[str, Any]] = []
 
     def _evaluar(sub: pd.DataFrame, etiqueta: str) -> dict[str, Any]:
-        from sklearn.linear_model import LinearRegression, LogisticRegression
+        from sklearn.linear_model import LogisticRegression, Ridge
 
         if tarea == "regresion":
-            est = lambda: LinearRegression()
+            est = lambda: Ridge(alpha=10.0, random_state=semilla)
         else:
             est = lambda: LogisticRegression(max_iter=2000, random_state=semilla)
         principal = "mae" if tarea == "regresion" else "macro_f1"
@@ -191,7 +150,6 @@ def ablation_features(
         ]
         sub = abt[["subject_id", "split", target, *restante]].copy()
         if not restante:
-            # Grupo que agota todas las features: no hay señal que evaluar.
             filas.append({"config": f"sin_{nombre}", "mae": float("nan")})
             continue
         filas.append(_evaluar(sub, f"sin_{nombre}"))
@@ -199,7 +157,6 @@ def ablation_features(
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI: tuning (Optuna) + ablación; guarda JSON/CSV."""
     p = argparse.ArgumentParser(description="FASE 3 - Bloque 7b: tuning y ablación")
     p.add_argument("--abt-dir", type=Path, default=None)
     p.add_argument("--target", type=str, default="sbp_mmhg")

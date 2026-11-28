@@ -1,14 +1,3 @@
-# =====================================================================
-# FASE 3 | Bloque 8: Clasificación derivada de la PAS (AASIM)
-# ---------------------------------------------------------------------
-# Convierte el problema de regresión en uno de 3 clases (normotenso,
-# elevada, hipertensa) para evaluar la utilidad práctica de los modelos
-# y reportar balanced accuracy / macro-F1 con balance explícito.
-# También prueba un Plan B (2 clases) si una clase es muy minoritaria o
-# desaparece en algún pliegue.
-# Responsable: Rocha (ingeniería TI); revisión clínica: Buitrago.
-# =====================================================================
-
 from __future__ import annotations
 
 import argparse
@@ -27,29 +16,21 @@ from src.modeling.config import CLASES_SBP_BORDES, CLASES_SBP_NOMBRES, ConfigFas
 def construir_clases(
     abt: pd.DataFrame,
     target: str = "sbp_mmhg",
-    bordes: tuple[float, float, float] = CLASES_SBP_BORDES,
+    bordes: tuple[float, float, float, float] = CLASES_SBP_BORDES,
     nombres: tuple[str, str, str] = CLASES_SBP_NOMBRES,
+    right: bool = False,
 ) -> pd.Series:
-    """Discretiza la PAS en ``k=len(bordes)-1`` clases.
-
-    Uses ``pd.cut`` con bordes cerrados a la derecha (i.e. hipertensa
-    incluye PAS >= 140 mmHg).
-
-    Returns:
-        Series de etiquetas categóricas (ordenadas), con el mismo índice
-        que ``abt``.
-    """
+    clipped = np.clip(abt[target], bordes[0], bordes[-1] - 1e-6)
     return pd.cut(
-        abt[target],
+        clipped,
         bins=bordes,
         labels=nombres,
-        right=True,
+        right=right,
         include_lowest=True,
     )
 
 
 def balance_clases(abt: pd.DataFrame, target: str = "sbp_mmhg") -> pd.DataFrame:
-    """Distribución de clases por partición (n y proporción)."""
     clases = construir_clases(abt, target)
     tabla = abt.assign(clase=clases).groupby(["split", "clase"]).size().rename("n")
     tabla = tabla.reset_index()
@@ -63,12 +44,6 @@ def evaluar_clasificadores(
     target: str = "sbp_mmhg",
     semilla: int = SEMILLA_DEFAULT,
 ) -> dict[str, Any]:
-    """Entrena LR / NB / SVM sobre las 3 clases y reporta métricas + matrices.
-
-    Returns:
-        Dict con ``balance_por_particion``, ``resultados`` (DF), y
-        ``matrices`` (por clase de verdad).
-    """
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import confusion_matrix
     from sklearn.naive_bayes import GaussianNB
@@ -129,7 +104,6 @@ def evaluar_clasificadores(
 
     resultados = pd.DataFrame(filas_raw)
 
-    # Consolidación por modelo.
     tabla_modelos = (
         resultados.groupby("modelo")[["balanced_accuracy", "macro_f1"]]
         .mean()
@@ -160,11 +134,6 @@ def evaluar_clasificadores(
 
 
 def _plan_b_si_necesario(balance: pd.DataFrame, umbral_min: float = 0.05) -> str | None:
-    """Detecta si una clase es demasiado minoritaria y sugiere el Plan B.
-
-    Si cualquier (partición, clase) tiene proporción < ``umbral_min``, o una
-    clase falta por completo, se recomienda colapsar a 2 clases y justificarlo.
-    """
     pt = balance.copy()
     falta = pt[pt["proporcion"] == 0.0]
     minoritarias = pt[pt["proporcion"] < umbral_min]
@@ -184,16 +153,6 @@ def _evaluar_plan_b(
     pliegues: list[Any],
     semilla: int = SEMILLA_DEFAULT,
 ) -> dict[str, Any]:
-    """Evalúa el Plan B de 2 clases: normotenso (<120) vs no normotenso (>=120).
-
-    Se ejecuta cuando ``_plan_b_si_necesario`` detecta una clase minoritaria
-    o ausente en alguna partición. Mismo esquema de CV por sujeto y mismos
-    clasificadores que el bloque principal.
-
-    Returns:
-        Dict con la definición del corte, el balance 2 clases, las métricas
-        por modelo y las matrices de confusión.
-    """
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import confusion_matrix
     from sklearn.naive_bayes import GaussianNB
@@ -270,7 +229,6 @@ def _evaluar_plan_b(
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI: evalúa clasificadores y guarda JSON + CSV."""
     p = argparse.ArgumentParser(description="FASE 3 - Bloque 8: clasificación")
     p.add_argument("--abt-dir", type=Path, default=None)
     p.add_argument("--target", type=str, default="sbp_mmhg")

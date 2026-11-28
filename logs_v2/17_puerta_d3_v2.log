@@ -1,0 +1,20 @@
+{
+  "mae_real_paciente": 18.5666,
+  "mae_barajado_paciente": 19.4551,
+  "mejora_vs_barajado_pct": 4.57,
+  "ic_bootstrap_mejora_mmhg": {
+    "diferencia_media": 0.8881771149889244,
+    "ic_inf": -0.4141366801606271,
+    "ic_sup": 2.2582876872450837,
+    "n_pacientes": 417,
+    "n_bootstrap": 2000,
+    "nivel": 0.95
+  },
+  "criterio": "v2: IC 95 % bootstrap por paciente de MAE_barajado - MAE_real con límite inferior > 0 (sustituye a mejora >= 15 %)",
+  "columnas_excluidas": [
+    "feat_pat_pie_media_ms",
+    "feat_pat_n_latidos"
+  ],
+  "supera_puerta": false,
+  "veredicto": "SIN_SENAL_REVISAR_DATOS"
+}

@@ -1,0 +1,363 @@
+{
+  "k_calibracion": 3,
+  "semilla": 20260920,
+  "n_pacientes_train": 341,
+  "n_pacientes_val": 73,
+  "n_ventanas_val": 1280,
+  "n_columnas_delta": {
+    "sin_fm": 35,
+    "con_fm": 67
+  },
+  "n_componentes_pca": 32,
+  "verificacion_vs_oficial": {
+    "realizada": true,
+    "mae_oficial": 12.658177319401968,
+    "mae_experimento": 12.658177319401968,
+    "diferencia_mmhg": 0.0
+  },
+  "metricas": {
+    "solo_calibracion": {
+      "mae": 14.613628146112404,
+      "mae_paciente": 14.602120634702771,
+      "me": -1.965633241727123,
+      "sd": 21.397372440601902,
+      "aami_cumple": false,
+      "auc_ventana": 0.8000440162371008,
+      "auc_paciente": 0.8248772504091654
+    },
+    "ridge_con_pat": {
+      "mae": 13.579979079298994,
+      "mae_paciente": 13.55503131608736,
+      "me": -1.2718352364384036,
+      "sd": 19.17899860651108,
+      "aami_cumple": false,
+      "auc_ventana": 0.8319212655962762,
+      "auc_paciente": 0.862520458265139
+    },
+    "ridge_con_pat_mas_fm": {
+      "mae": 13.593889542759985,
+      "mae_paciente": 13.541233960521879,
+      "me": -1.0632804564966238,
+      "sd": 18.92784015751915,
+      "aami_cumple": false,
+      "auc_ventana": 0.8409143869803999,
+      "auc_paciente": 0.8666121112929625
+    },
+    "lightgbm_con_pat": {
+      "mae": 12.658177319401968,
+      "mae_paciente": 12.64568454780166,
+      "me": -1.0067622981765914,
+      "sd": 17.722337307795563,
+      "aami_cumple": false,
+      "auc_ventana": 0.85829360843961,
+      "auc_paciente": 0.8862520458265141
+    },
+    "lightgbm_con_pat_mas_fm": {
+      "mae": 12.60580745598553,
+      "mae_paciente": 12.591087617490027,
+      "me": -0.9066090423178498,
+      "sd": 17.541412897615768,
+      "aami_cumple": false,
+      "auc_ventana": 0.8627901691316718,
+      "auc_paciente": 0.8968903436988543
+    }
+  },
+  "ic_bootstrap_pacientes": {
+    "ridge": {
+      "delta_mae_paciente_sin_menos_con": {
+        "diferencia": 0.013797355565479928,
+        "ic_inf": -0.3212294395403631,
+        "ic_sup": 0.36553393989332433
+      },
+      "delta_auc_paciente_con_menos_sin": {
+        "diferencia": 0.004091653027823439,
+        "ic_inf": -0.009303610979275512,
+        "ic_sup": 0.020869565217391254,
+        "n_bootstrap_validos": 2000
+      },
+      "n_pacientes": 73,
+      "n_bootstrap": 2000
+    },
+    "lightgbm": {
+      "delta_mae_paciente_sin_menos_con": {
+        "diferencia": 0.054596930311631146,
+        "ic_inf": -0.1668787013663147,
+        "ic_sup": 0.29918304542414664
+      },
+      "delta_auc_paciente_con_menos_sin": {
+        "diferencia": 0.010638297872340274,
+        "ic_inf": -0.0018328840970351422,
+        "ic_sup": 0.02954594861660078,
+        "n_bootstrap_validos": 2000
+      },
+      "n_pacientes": 73,
+      "n_bootstrap": 2000
+    }
+  },
+  "error_por_distancia": [
+    {
+      "distancia": 1,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 10.611092593768985,
+      "mae_ridge_con_pat": 10.282617468053108,
+      "mae_ridge_con_pat_mas_fm": 10.383059820002234,
+      "mae_lightgbm_con_pat": 9.720401227673676,
+      "mae_lightgbm_con_pat_mas_fm": 9.883998389153996
+    },
+    {
+      "distancia": 2,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 11.39087394870547,
+      "mae_ridge_con_pat": 11.192145046333009,
+      "mae_ridge_con_pat_mas_fm": 11.328325495997882,
+      "mae_lightgbm_con_pat": 10.211012478962173,
+      "mae_lightgbm_con_pat_mas_fm": 10.003556699655503
+    },
+    {
+      "distancia": 3,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 13.125738542544717,
+      "mae_ridge_con_pat": 12.219939721326998,
+      "mae_ridge_con_pat_mas_fm": 11.837344313282438,
+      "mae_lightgbm_con_pat": 11.175323896536417,
+      "mae_lightgbm_con_pat_mas_fm": 10.849522283200788
+    },
+    {
+      "distancia": 4,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 14.02326918396749,
+      "mae_ridge_con_pat": 12.655488251791713,
+      "mae_ridge_con_pat_mas_fm": 13.11638695813508,
+      "mae_lightgbm_con_pat": 11.417617712492431,
+      "mae_lightgbm_con_pat_mas_fm": 11.583250423733716
+    },
+    {
+      "distancia": 5,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 14.04016059141757,
+      "mae_ridge_con_pat": 12.603465113004107,
+      "mae_ridge_con_pat_mas_fm": 13.173347668549109,
+      "mae_lightgbm_con_pat": 12.17637618754094,
+      "mae_lightgbm_con_pat_mas_fm": 11.888197306135414
+    },
+    {
+      "distancia": 6,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 14.584072879977176,
+      "mae_ridge_con_pat": 13.282777550798343,
+      "mae_ridge_con_pat_mas_fm": 13.564444390056313,
+      "mae_lightgbm_con_pat": 12.607397439708278,
+      "mae_lightgbm_con_pat_mas_fm": 12.307201802276312
+    },
+    {
+      "distancia": 7,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 14.451207036550986,
+      "mae_ridge_con_pat": 12.929501738499072,
+      "mae_ridge_con_pat_mas_fm": 13.142282034750965,
+      "mae_lightgbm_con_pat": 12.024855717809443,
+      "mae_lightgbm_con_pat_mas_fm": 11.893750921953377
+    },
+    {
+      "distancia": 8,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 14.653181080457303,
+      "mae_ridge_con_pat": 12.542568368936521,
+      "mae_ridge_con_pat_mas_fm": 13.031334324292308,
+      "mae_lightgbm_con_pat": 12.515229388893891,
+      "mae_lightgbm_con_pat_mas_fm": 12.379534589359897
+    },
+    {
+      "distancia": 9,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 13.21913848816992,
+      "mae_ridge_con_pat": 12.351723661000594,
+      "mae_ridge_con_pat_mas_fm": 12.267589122475606,
+      "mae_lightgbm_con_pat": 11.54316305382831,
+      "mae_lightgbm_con_pat_mas_fm": 11.514968653596476
+    },
+    {
+      "distancia": 10,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 15.028007910912587,
+      "mae_ridge_con_pat": 14.171605760901135,
+      "mae_ridge_con_pat_mas_fm": 13.58890547111328,
+      "mae_lightgbm_con_pat": 14.20338033917014,
+      "mae_lightgbm_con_pat_mas_fm": 14.126657792994434
+    },
+    {
+      "distancia": 11,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 16.400571134883656,
+      "mae_ridge_con_pat": 15.307474071121653,
+      "mae_ridge_con_pat_mas_fm": 14.721093004162272,
+      "mae_lightgbm_con_pat": 14.22669518032168,
+      "mae_lightgbm_con_pat_mas_fm": 14.249979511232832
+    },
+    {
+      "distancia": 12,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 15.587093114569718,
+      "mae_ridge_con_pat": 14.462450385886784,
+      "mae_ridge_con_pat_mas_fm": 14.396323737404622,
+      "mae_lightgbm_con_pat": 12.972597169869239,
+      "mae_lightgbm_con_pat_mas_fm": 12.877044234115942
+    },
+    {
+      "distancia": 13,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 15.004985044341824,
+      "mae_ridge_con_pat": 14.058010951041792,
+      "mae_ridge_con_pat_mas_fm": 13.846621964279121,
+      "mae_lightgbm_con_pat": 13.38016375229706,
+      "mae_lightgbm_con_pat_mas_fm": 13.406113457477586
+    },
+    {
+      "distancia": 14,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 16.84204233158187,
+      "mae_ridge_con_pat": 15.036942426072509,
+      "mae_ridge_con_pat_mas_fm": 14.977883125178682,
+      "mae_lightgbm_con_pat": 14.297459204157887,
+      "mae_lightgbm_con_pat_mas_fm": 14.449415342964551
+    },
+    {
+      "distancia": 15,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 15.12618072736793,
+      "mae_ridge_con_pat": 13.924792308797487,
+      "mae_ridge_con_pat_mas_fm": 13.965209116572888,
+      "mae_lightgbm_con_pat": 12.511428381498954,
+      "mae_lightgbm_con_pat_mas_fm": 12.470545452170253
+    },
+    {
+      "distancia": 16,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 16.39622032583154,
+      "mae_ridge_con_pat": 15.332296168943358,
+      "mae_ridge_con_pat_mas_fm": 15.103546591354784,
+      "mae_lightgbm_con_pat": 14.25448702808046,
+      "mae_lightgbm_con_pat_mas_fm": 14.215676119717802
+    },
+    {
+      "distancia": 17,
+      "n_ventanas": 73,
+      "mae_solo_calibracion": 16.78161293182849,
+      "mae_ridge_con_pat": 16.028903013555947,
+      "mae_ridge_con_pat_mas_fm": 16.066471372721125,
+      "mae_lightgbm_con_pat": 14.429878478676637,
+      "mae_lightgbm_con_pat_mas_fm": 14.664706724292735
+    },
+    {
+      "distancia": 18,
+      "n_ventanas": 12,
+      "mae_solo_calibracion": 18.443157697313527,
+      "mae_ridge_con_pat": 23.89041074818692,
+      "mae_ridge_con_pat_mas_fm": 21.853079466768765,
+      "mae_lightgbm_con_pat": 19.16020960583589,
+      "mae_lightgbm_con_pat_mas_fm": 18.351350221121862
+    },
+    {
+      "distancia": 19,
+      "n_ventanas": 9,
+      "mae_solo_calibracion": 17.29102981543228,
+      "mae_ridge_con_pat": 22.0166415243854,
+      "mae_ridge_con_pat_mas_fm": 21.741091005292738,
+      "mae_lightgbm_con_pat": 17.984030593380055,
+      "mae_lightgbm_con_pat_mas_fm": 17.755530045340063
+    },
+    {
+      "distancia": 20,
+      "n_ventanas": 4,
+      "mae_solo_calibracion": 15.589004177786226,
+      "mae_ridge_con_pat": 16.446529824734466,
+      "mae_ridge_con_pat_mas_fm": 18.121715321516223,
+      "mae_lightgbm_con_pat": 12.463218036869971,
+      "mae_lightgbm_con_pat_mas_fm": 13.207145129167923
+    },
+    {
+      "distancia": 21,
+      "n_ventanas": 3,
+      "mae_solo_calibracion": 21.55793569045245,
+      "mae_ridge_con_pat": 21.837368940261104,
+      "mae_ridge_con_pat_mas_fm": 25.589346231549545,
+      "mae_lightgbm_con_pat": 18.335365036013872,
+      "mae_lightgbm_con_pat_mas_fm": 20.150365225961608
+    },
+    {
+      "distancia": 22,
+      "n_ventanas": 2,
+      "mae_solo_calibracion": 22.38008414286206,
+      "mae_ridge_con_pat": 17.61004746370731,
+      "mae_ridge_con_pat_mas_fm": 18.68158033579826,
+      "mae_lightgbm_con_pat": 15.661276251385601,
+      "mae_lightgbm_con_pat_mas_fm": 16.21554342923715
+    },
+    {
+      "distancia": 23,
+      "n_ventanas": 2,
+      "mae_solo_calibracion": 8.729814902919024,
+      "mae_ridge_con_pat": 5.940086575893581,
+      "mae_ridge_con_pat_mas_fm": 5.920442708565915,
+      "mae_lightgbm_con_pat": 7.420758090194212,
+      "mae_lightgbm_con_pat_mas_fm": 8.767283736905824
+    },
+    {
+      "distancia": 24,
+      "n_ventanas": 2,
+      "mae_solo_calibracion": 16.119502883011798,
+      "mae_ridge_con_pat": 5.249816216014096,
+      "mae_ridge_con_pat_mas_fm": 8.448938484446579,
+      "mae_lightgbm_con_pat": 11.14535866295256,
+      "mae_lightgbm_con_pat_mas_fm": 10.039770937389704
+    },
+    {
+      "distancia": 25,
+      "n_ventanas": 1,
+      "mae_solo_calibracion": 9.896205428275522,
+      "mae_ridge_con_pat": 4.021419876496026,
+      "mae_ridge_con_pat_mas_fm": 7.473546610155836,
+      "mae_lightgbm_con_pat": 7.383146062021709,
+      "mae_lightgbm_con_pat_mas_fm": 9.620117521747304
+    },
+    {
+      "distancia": 26,
+      "n_ventanas": 1,
+      "mae_solo_calibracion": 8.914608158153953,
+      "mae_ridge_con_pat": 6.9447617390157745,
+      "mae_ridge_con_pat_mas_fm": 7.601348259854433,
+      "mae_lightgbm_con_pat": 7.9313420913547645,
+      "mae_lightgbm_con_pat_mas_fm": 8.216878204480807
+    },
+    {
+      "distancia": 27,
+      "n_ventanas": 1,
+      "mae_solo_calibracion": 4.1069127163707435,
+      "mae_ridge_con_pat": 1.3340735453195691,
+      "mae_ridge_con_pat_mas_fm": 0.8050416997474201,
+      "mae_lightgbm_con_pat": 1.8835680653125593,
+      "mae_lightgbm_con_pat_mas_fm": 1.2108990341132255
+    },
+    {
+      "distancia": 28,
+      "n_ventanas": 1,
+      "mae_solo_calibracion": 14.198685416854389,
+      "mae_ridge_con_pat": 10.21454214523375,
+      "mae_ridge_con_pat_mas_fm": 13.212300935912737,
+      "mae_lightgbm_con_pat": 7.176238561483714,
+      "mae_lightgbm_con_pat_mas_fm": 6.312761246769583
+    },
+    {
+      "distancia": 29,
+      "n_ventanas": 1,
+      "mae_solo_calibracion": 19.52413267544503,
+      "mae_ridge_con_pat": 14.188348425304483,
+      "mae_ridge_con_pat_mas_fm": 16.580480285916124,
+      "mae_lightgbm_con_pat": 15.27506564052365,
+      "mae_lightgbm_con_pat_mas_fm": 14.951303796917372
+    }
+  ],
+  "papagei_mejora_calibrado": false,
+  "criterio": "ic_inf de ΔMAE paciente (sin − con PaPaGei) > 0 en LightGBM o en Ridge",
+  "limitacion": "PaPaGei se preentrenó sin etiquetas con VitalDB, MIMIC-III y MESA; pudo ver señales de estos pacientes, pero nunca su presión"
+}

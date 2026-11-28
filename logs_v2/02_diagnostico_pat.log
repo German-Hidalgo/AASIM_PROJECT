@@ -1,0 +1,69 @@
+[diagnostico_pat] 50/417 pacientes
+[diagnostico_pat] 100/417 pacientes
+[diagnostico_pat] 150/417 pacientes
+[diagnostico_pat] 200/417 pacientes
+[diagnostico_pat] 250/417 pacientes
+[diagnostico_pat] 300/417 pacientes
+[diagnostico_pat] 350/417 pacientes
+[diagnostico_pat] 400/417 pacientes
+{
+  "global": {
+    "n_pacientes": 417,
+    "n_ventanas": 8549,
+    "fraccion_ventanas_validas": 0.9886536437010177,
+    "mediana_retardo_ms": 648.0,
+    "p25_retardo_ms": 576.0,
+    "p75_retardo_ms": 720.0,
+    "de_entre_pacientes_ms": 82.15440603246955,
+    "de_intra_paciente_mediana_ms": 14.8270210157055,
+    "de_intra_ventana_mediana_ms": 5.656854249492381,
+    "n_pacientes_con_rho": 412,
+    "rho_mediana": -0.36226780049532625,
+    "fraccion_rho_negativa": 0.8033980582524272
+  },
+  "por_fuente": {
+    "MIMIC": {
+      "n_pacientes": 205,
+      "n_ventanas": 4264,
+      "fraccion_ventanas_validas": 0.99906191369606,
+      "mediana_retardo_ms": 576.0,
+      "p25_retardo_ms": 560.0,
+      "p75_retardo_ms": 592.0,
+      "de_entre_pacientes_ms": 33.364305075638796,
+      "de_intra_paciente_mediana_ms": 13.488192225268648,
+      "de_intra_ventana_mediana_ms": 5.798180907808145,
+      "n_pacientes_con_rho": 202,
+      "rho_mediana": -0.264778111889589,
+      "fraccion_rho_negativa": 0.7871287128712872
+    },
+    "VitalDB": {
+      "n_pacientes": 212,
+      "n_ventanas": 4285,
+      "fraccion_ventanas_validas": 0.978296382730455,
+      "mediana_retardo_ms": 720.0,
+      "p25_retardo_ms": 704.0,
+      "p75_retardo_ms": 736.0,
+      "de_entre_pacientes_ms": 45.52630220078565,
+      "de_intra_paciente_mediana_ms": 16.458232506177616,
+      "de_intra_ventana_mediana_ms": 5.593647190240809,
+      "n_pacientes_con_rho": 210,
+      "rho_mediana": -0.4903756080165337,
+      "fraccion_rho_negativa": 0.819047619047619
+    }
+  },
+  "criterios_aceptacion": {
+    "fraccion_valida_ge_60": true,
+    "mediana_pat_por_fuente_en_rango": true,
+    "de_intra_mediana_le_30": true,
+    "rho_mediana_negativa": true
+  },
+  "cumple_todo": true,
+  "fraccion_valida_antes_v110": 0.3245993683471751,
+  "nota": "La PAT absoluta incluye el retardo del equipo (constante por paciente/monitor); solo se interpreta su variación dentro del paciente. Solo pacientes de desarrollo (train+val); el test no se usa (R4).",
+  "histogramas": [
+    "diagnostico_pat_MIMIC.png",
+    "diagnostico_pat_VitalDB.png"
+  ]
+}
+[diagnostico_pat] válidas 98.9 % (antes 32.5 %) · ρ mediana -0.36226780049532625 · cumple todo: True
+[diagnostico_pat] guardado en /home/luisrocha/Escritorio/AASIM_PROYECTO/results/modeling/fase3/diagnostico_pat.json

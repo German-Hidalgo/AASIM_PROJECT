@@ -1,0 +1,23 @@
+{
+  "tamano_lote": 500,
+  "min_ventanas_lote": 200,
+  "psi_aviso": 0.10,
+  "psi_alerta": 0.25,
+  "min_features_psi_alerta": 3,
+  "psi_pred_aviso": 0.10,
+  "psi_pred_alerta": 0.25,
+  "tasa_rechazo_base": 0.05,
+  "factor_rechazo": 2.0,
+  "tasa_rechazo_max": 0.30,
+  "fuera_rango_max": 0.20,
+  "latencia_p95_base_ms": 5.0,
+  "factor_latencia": 3.0,
+  "factor_mae": 1.2,
+  "cobertura_min": 0.80,
+  "sensibilidad_min": 0.80,
+  "lotes_alerta_para_critico": 3,
+  "dias_max_sin_revision": 180,
+  "fraccion_datos_nuevos": 0.20,
+  "lotes_psi_sostenido": 3,
+  "nota": "Umbrales iniciales del plan de la Fase 5; ajustar con el equipo (Rocha/Hidalgo)."
+}

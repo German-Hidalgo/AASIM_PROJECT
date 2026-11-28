@@ -1,16 +1,3 @@
-# =====================================================================
-# FASE 3 | Bloque 5: Split por sujeto, métricas y tests (AASIM)
-# ---------------------------------------------------------------------
-# Validación cruzada K-fold agrupada POR SUJETO (un paciente nunca se
-# reparte entre pliegues), reutilizando ``subject_group_kfold`` de la
-# Fase 2. Incluye:
-#   * métricas de regresión (MAE, RMSE, ME±SD, r, BHS/AAMI);
-#   * métricas de clasificación (balanced accuracy, macro-F1);
-#   * early stopping agrupado por sujeto para modelos iterativos.
-# La partición ``test`` NO se toca durante la validación.
-# Responsable: Rocha (ingeniería TI).
-# =====================================================================
-
 from __future__ import annotations
 
 import argparse
@@ -25,20 +12,10 @@ import pandas as pd
 
 from src.modeling.baselines import SEMILLA_DEFAULT
 
-# Router típico: ``subject_group_kfold`` (Fase 2).
 from src.partitioning.split_dataset import subject_group_kfold
 
 
-# --------------------------------------------------------------------------
-# Métricas
-# --------------------------------------------------------------------------
 def metricas_regresion(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
-    """Métricas de regresión sobre valores observados *válidos*.
-
-    Returns:
-        Diccionario con ``mae``, ``rmse``, ``me`` (sesgo), ``sd_error``,
-        ``r_pearson`` y cumplimiento BHS (5/10/15 mmHg) y AAMI.
-    """
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
     validos = np.isfinite(y_true) & np.isfinite(y_pred)
@@ -73,17 +50,6 @@ def metricas_regresion(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, floa
 def metricas_clasificacion(
     y_true: np.ndarray, y_pred: np.ndarray, labels: Sequence[Any] | None = None
 ) -> dict[str, float]:
-    """Métricas de clasificación multiclase.
-
-    Args:
-        y_true: Etiquetas reales.
-        y_pred: Etiquetas predichas.
-        labels: Universo de clases (fija el conteo de clases ausentes, evita
-            avisos de ``f1_score`` y mantiene las 3 clases en matrices).
-
-    Returns:
-        ``balanced_accuracy`` y ``macro_f1``.
-    """
     from sklearn.metrics import balanced_accuracy_score, f1_score
 
     y_true = np.asarray(y_true)
@@ -94,19 +60,8 @@ def metricas_clasificacion(
     }
 
 
-# --------------------------------------------------------------------------
-# Folds agrupados por sujeto
-# --------------------------------------------------------------------------
 @dataclass(frozen=True)
 class EsquemaFold:
-    """Conjuntos (entrenar/validar) de sujetos de un pliegue.
-
-    Attributes:
-        indice: Número del pliegue (0-based).
-        sujetos_train: Sujetos del subentrenamiento del pliegue.
-        sujetos_val: Sujetos de validación del pliegue.
-    """
-
     indice: int
     sujetos_train: frozenset[str]
     sujetos_val: frozenset[str]
@@ -119,19 +74,6 @@ def esquema_cv(
     semilla: int = SEMILLA_DEFAULT,
     sobre: str = "train",
 ) -> list[EsquemaFold]:
-    """Construye las tuplas de sujetos (train/val) de la CV por sujeto.
-
-    Args:
-        abt: ABT con columna ``split`` y ``grupo``.
-        grupo: Columna de agrupación (sujeto).
-        n_splits: Número de pliegues.
-        semilla: Semilla determinista del reparto.
-        sobre: Partición sobre la que se produce la CV (``train``).
-
-    Returns:
-        Lista de pliegues (sujetos por pliegue, sin intersección entre
-        subconjuntos del mismo pliegue).
-    """
     base = abt[abt["split"] == sobre]
     sujetos = sorted(base[grupo].astype(str).unique())
     if len(sujetos) < n_splits:
@@ -159,27 +101,6 @@ def validacion_agrupada(
     modelo: Callable[..., Any] | None = None,
     **kwargs: Any,
 ) -> pd.DataFrame:
-    """Evalúa un modelo por CV agrupada por sujeto.
-
-    Archiva el modelo por pliegue: ajusta al subentrenamiento del pliegue
-    (re-escalando con estadísticos de ESE pliegue), predice a validación
-    y registra métricas por pliegue.
-
-    Args:
-        abt: ABT (debe incluir una columna ``split``).
-        target: Nombre de la variable objetivo.
-        tarea: ``regresion`` o ``clasificacion``.
-        grupo: Columna de agrupación.
-        n_splits: Número de pliegues.
-        semilla: Semilla del reparto.
-        modelo: Fabricante del estimador (callable sin argumentos o con
-            ``random_state``). Si es ``None``, se usa Ridge (regresión) o
-            LogisticRegression (clasificación).
-
-    Returns:
-        DataFrame con una fila por pliegue: métricas + `n_val` y
-        ``n_sujetos_val``.
-    """
     from sklearn.linear_model import LinearRegression, LogisticRegression
 
     if modelo is None:
@@ -188,7 +109,6 @@ def validacion_agrupada(
         else:
             modelo = lambda: LogisticRegression(max_iter=2000, random_state=semilla)
 
-    # Permite ensamblar el modelo con una semilla distinta si es configurable.
     fabrica = modelo
     pliegues = esquema_cv(abt, grupo, n_splits, semilla, sobre="train")
     filas: list[dict[str, Any]] = []
@@ -203,7 +123,6 @@ def validacion_agrupada(
         if len(Xva) == 0 or len(Xtr) == 0:
             continue
 
-        # Escalado robusto restringido a los sujetos de entrenamiento del pliegue.
         from src.modeling.pipeline import ajustar, construir_pipeline, transformar
 
         pipe = construir_pipeline(numericas)
@@ -243,20 +162,9 @@ def con_early_stopping(
     semilla: int = SEMILLA_DEFAULT,
     grupo: str = "subject_id",
 ) -> dict[str, Any]:
-    """Entrena un modelo con parada temprana agrupada por sujeto.
-
-    Divide los sujetos de ``train`` en ajuste/early-stop (agrupado) y
-    entrena un ``LGBMRegressor`` / ``LGBMClassifier`` con ``eval_set`` = el
-    subconjunto de early-stop. Devuelve el número de árboles elegido y las
-    métricas sobre el early-stop.
-
-    Returns:
-        ``n_arboles`` (best_iteration), métricas del eval-set y el conteo
-        de sujetos usados.
-    """
     try:
         from lightgbm import LGBMClassifier, LGBMRegressor
-    except ImportError as exc:  # pragma: no cover - dependencia opcional
+    except ImportError as exc:  # pragma: no cover
         raise RuntimeError(
             "Con_early_stopping requiere 'lightgbm' (uv add lightgbm)."
         ) from exc
@@ -265,7 +173,7 @@ def con_early_stopping(
     sujetos = sorted(train[grupo].astype(str).unique())
     rng = np.random.RandomState(semilla)
     sujetos = rng.permutation(sujetos)
-    n_es = max(1, round(len(sujetos) * validacion_fraccion))
+    n_es = max(4 if len(sujetos) >= 10 else 1, round(len(sujetos) * max(0.20, validacion_fraccion)))
     es_sujetos = set(sujetos[:n_es])
     fit_sujetos = set(sujetos[n_es:])
 
@@ -273,8 +181,6 @@ def con_early_stopping(
     from src.modeling.pipeline import ajustar, construir_pipeline, transformar
 
     pipe = construir_pipeline(tuple(features))
-    # Ajuste del pipeline con TODOS los sujetos fitness (correcto: el pipe
-    # con stats de train, no de es).
     fit_mask = train[grupo].astype(str).isin(fit_sujetos)
     pipe = ajustar(
         pipe, train.loc[fit_mask, features].assign(_subj=train.loc[fit_mask, grupo])
@@ -325,7 +231,6 @@ def con_early_stopping(
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI: ejecuta la CV agrupada por sujeto (modelo Ridge) y guarda CSV."""
     p = argparse.ArgumentParser(description="FASE 3 - Bloque 5: CV por sujeto")
     p.add_argument("--abt-dir", type=Path, default=None)
     p.add_argument("--target", type=str, default="sbp_mmhg")

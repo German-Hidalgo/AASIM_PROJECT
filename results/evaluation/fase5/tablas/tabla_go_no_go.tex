@@ -1,0 +1,43 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Decisión go/no-go}
+\label{tab:decision}
+\begin{tabular}{lp{8cm}}
+\toprule
+Campo & Valor \\
+\midrule
+Decisión propuesta & \textcolor{red}{\textbf{NO\_GO}} \\
+Estado & PROPUESTA \\
+Decisión final (firmada) & \textit{pendiente} \\
+Hash de evidencia & \texttt{72dc389c59d2a380\ldots} \\
+Techo regulatorio & sandbox de investigación (replay, modo sombra); nunca uso clínico \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Criterios del go/no-go}
+\label{tab:go_no_go}
+\begin{tabular}{lllll}
+\toprule
+Criterio & Fuente & Bloq. & Color & Valor \\
+\midrule
+escalera\_aprobo\_modelo & fase4 & sí & \textcolor{red}{\textbf{rojo}} & \textit{pendiente} \\
+mae\_paciente\_vs\_dummy & fase4 & sí & \textcolor{red}{\textbf{rojo}} & 0.95 \\
+auc\_hta\_140\_paciente & fase4 & sí & \textcolor{red}{\textbf{rojo}} & 0.60 \\
+privacidad\_ids & fase4 & sí & \textcolor{green!50!black}{\textbf{verde}} & 0 \\
+reproducibilidad & fase4 & sí & \textcolor{green!50!black}{\textbf{verde}} & sí \\
+cobertura\_intervalo\_90 & fase4 & no & \textit{pendiente} & \textit{pendiente} \\
+disparidad\_mae & fase4 & no & \textcolor{green!50!black}{\textbf{verde}} & 1.17 \\
+igualdad\_oportunidad & fase4 & no & \textcolor{orange}{\textbf{amarillo}} & 0.18 \\
+test\_evaluado & fase5 & sí & \textit{pendiente} & \textit{pendiente} \\
+kappa\_3clases\_test & fase5 & no & \textit{pendiente} & \textit{pendiente} \\
+tasa\_cruce\_grave\_test & fase5 & sí & \textit{pendiente} & \textit{pendiente} \\
+estratos\_problema\_test & fase5 & no & \textit{pendiente} & \textit{pendiente} \\
+discrepancia\_parametros & fase5 & sí & \textcolor{green!50!black}{\textbf{verde}} & no \\
+\bottomrule
+\end{tabular}
+\end{table}

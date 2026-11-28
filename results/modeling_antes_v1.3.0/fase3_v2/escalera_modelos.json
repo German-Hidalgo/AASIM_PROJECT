@@ -1,0 +1,257 @@
+{
+  "version_escalera": "v2",
+  "n_pliegues": 5,
+  "semilla": 20260920,
+  "target": "sbp_mmhg",
+  "n_pacientes": 417,
+  "n_ventanas_dev": 8549,
+  "n_features_abt": 35,
+  "mae_dummy_referencia": 19.577,
+  "criterio": {
+    "mejora_significativa": "IC 95 % bootstrap por paciente de MAE_dummy - MAE_modelo con límite inferior > 0",
+    "n_bootstrap": 2000,
+    "brecha_max_pct": 30.0,
+    "auc_min": 0.65,
+    "auc_de_max": 0.1,
+    "sustituye_a": "MAE <= 0.85 x MAE_dummy y AUC >= 0.70 (criterio v1)"
+  },
+  "criterio_auc": {
+    "auc_min": 0.65,
+    "auc_de_max": 0.1
+  },
+  "escalones_excluidos": {
+    "2_lineal_pat": "la PAT absoluta incluye el retardo del equipo (no comparable entre pacientes); se usa solo en el modo calibrado",
+    "5_red_hibrida": "anexo: rindió menos que LightGBM (18.77 vs 18.54) con brecha del 10 %; con pocos pacientes ganan los modelos de características"
+  },
+  "pat_sin_calibrar": {
+    "excluidas": [
+      "feat_pat_pie_media_ms",
+      "feat_pat_n_latidos"
+    ],
+    "permitidas": [
+      "feat_pat_pie_sd_ms",
+      "feat_pat_valida"
+    ]
+  },
+  "columnas_por_escalon": {
+    "1_dummy": [
+      "feat_dvdt_max",
+      "feat_ecg_amp_picos_sd",
+      "feat_ecg_asimetria",
+      "feat_ecg_cruces_cero_por_s",
+      "feat_ecg_curtosis",
+      "feat_ecg_freq_media_hz",
+      "feat_ecg_rms",
+      "feat_hrv_apen",
+      "feat_hrv_hf_ms2",
+      "feat_hrv_lf_hf",
+      "feat_hrv_lf_ms2",
+      "feat_hrv_mean_nn_ms",
+      "feat_hrv_pnn50_pct",
+      "feat_hrv_rmssd_ms",
+      "feat_hrv_sampen",
+      "feat_hrv_sdnn_ms",
+      "feat_pat_pie_sd_ms",
+      "feat_pat_valida",
+      "feat_ppg_amp_picos_media",
+      "feat_ppg_amp_picos_sd",
+      "feat_ppg_asimetria",
+      "feat_ppg_curtosis",
+      "feat_ppg_freq_media_hz",
+      "feat_ppg_intervalo_picos_sd_ms",
+      "feat_ppg_rms",
+      "feat_pr_interval_ms",
+      "feat_qrs_duration_ms",
+      "feat_qt_interval_ms",
+      "feat_qtc_fridericia_ms",
+      "feat_r_amplitude_mv",
+      "feat_s_depth_mv",
+      "feat_st_deviation_mv",
+      "feat_t_amplitude_mv"
+    ],
+    "3_ridge_nucleo": [
+      "feat_hrv_mean_nn_ms",
+      "feat_pat_pie_sd_ms",
+      "feat_pat_valida",
+      "feat_ppg_asimetria",
+      "feat_ppg_curtosis"
+    ],
+    "4_lightgbm_regularizado": [
+      "feat_dvdt_max",
+      "feat_ecg_amp_picos_sd",
+      "feat_ecg_asimetria",
+      "feat_ecg_cruces_cero_por_s",
+      "feat_ecg_curtosis",
+      "feat_ecg_freq_media_hz",
+      "feat_ecg_rms",
+      "feat_hrv_apen",
+      "feat_hrv_hf_ms2",
+      "feat_hrv_lf_hf",
+      "feat_hrv_lf_ms2",
+      "feat_hrv_mean_nn_ms",
+      "feat_hrv_pnn50_pct",
+      "feat_hrv_rmssd_ms",
+      "feat_hrv_sampen",
+      "feat_hrv_sdnn_ms",
+      "feat_pat_pie_sd_ms",
+      "feat_pat_valida",
+      "feat_ppg_amp_picos_media",
+      "feat_ppg_amp_picos_sd",
+      "feat_ppg_asimetria",
+      "feat_ppg_curtosis",
+      "feat_ppg_freq_media_hz",
+      "feat_ppg_intervalo_picos_sd_ms",
+      "feat_ppg_rms",
+      "feat_pr_interval_ms",
+      "feat_qrs_duration_ms",
+      "feat_qt_interval_ms",
+      "feat_qtc_fridericia_ms",
+      "feat_r_amplitude_mv",
+      "feat_s_depth_mv",
+      "feat_st_deviation_mv",
+      "feat_t_amplitude_mv"
+    ]
+  },
+  "modelo_seleccionado_optimo": "Ninguno_cumplio_criterio",
+  "modelo_seleccionado": null,
+  "escalera": [
+    {
+      "id": "1_dummy",
+      "nombre": "Dummy (media)",
+      "n_features": 33,
+      "mae_train_paciente": 19.561,
+      "mae_val_paciente": 19.577,
+      "mae_val_paciente_por_pliegue": [
+        19.531,
+        19.454,
+        20.976,
+        19.874,
+        18.048
+      ],
+      "mae_val_paciente_de": 1.049,
+      "brecha_val_train_pct": 0.1,
+      "auc_media": 0.5,
+      "auc_de": 0.0,
+      "hiperparametros": {
+        "estrategia": "media"
+      },
+      "mase": 1.0,
+      "mejora_vs_dummy_pct": 0.0,
+      "ic_bootstrap_mejora_mmhg": null,
+      "cumple_mejora_significativa": false,
+      "cumple_brecha": true,
+      "cumple_auc": false,
+      "cumple_criterios": false,
+      "anexo": false
+    },
+    {
+      "id": "3_ridge_nucleo",
+      "nombre": "Ridge Núcleo Fisiológico",
+      "n_features": 5,
+      "mae_train_paciente": 18.842,
+      "mae_val_paciente": 18.967,
+      "mae_val_paciente_por_pliegue": [
+        19.264,
+        18.586,
+        20.002,
+        19.761,
+        17.221
+      ],
+      "mae_val_paciente_de": 1.116,
+      "brecha_val_train_pct": 0.7,
+      "auc_media": 0.622,
+      "auc_de": 0.072,
+      "hiperparametros": {
+        "alpha": 10.0,
+        "peso": "1/n_ventanas por paciente",
+        "preproceso": "imputación mediana + escalado robusto mediana/IQR + recorte ±5 IQR"
+      },
+      "mase": 0.9688,
+      "mejora_vs_dummy_pct": 3.1,
+      "ic_bootstrap_mejora_mmhg": {
+        "diferencia_media": 0.61,
+        "ic_inf": 0.237,
+        "ic_sup": 0.975,
+        "n_pacientes": 417,
+        "n_bootstrap": 2000,
+        "nivel": 0.95
+      },
+      "cumple_mejora_significativa": true,
+      "cumple_brecha": true,
+      "cumple_auc": false,
+      "cumple_criterios": false,
+      "anexo": false
+    },
+    {
+      "id": "4_lightgbm_regularizado",
+      "nombre": "LightGBM Regularizado",
+      "n_features": 33,
+      "mae_train_paciente": 17.189,
+      "mae_val_paciente": 18.715,
+      "mae_val_paciente_por_pliegue": [
+        18.955,
+        18.903,
+        19.861,
+        18.89,
+        16.967
+      ],
+      "mae_val_paciente_de": 1.06,
+      "brecha_val_train_pct": 8.9,
+      "auc_media": 0.62,
+      "auc_de": 0.055,
+      "hiperparametros": {
+        "n_estimators": 1000,
+        "learning_rate": 0.03,
+        "num_leaves": 7,
+        "max_depth": 3,
+        "min_child_samples": 50,
+        "subsample": 0.7,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 2.0,
+        "verbose": -1,
+        "paciencia_early_stopping": 50,
+        "fraccion_pacientes_early_stopping": 0.2
+      },
+      "mase": 0.956,
+      "mejora_vs_dummy_pct": 4.4,
+      "ic_bootstrap_mejora_mmhg": {
+        "diferencia_media": 0.861,
+        "ic_inf": 0.409,
+        "ic_sup": 1.31,
+        "n_pacientes": 417,
+        "n_bootstrap": 2000,
+        "nivel": 0.95
+      },
+      "cumple_mejora_significativa": true,
+      "cumple_brecha": true,
+      "cumple_auc": false,
+      "cumple_criterios": false,
+      "anexo": false
+    }
+  ],
+  "comparacion_literatura": [
+    {
+      "fuente": "AASIM - Ridge Núcleo Fisiológico",
+      "mase": 0.9688,
+      "nota": "MAE 18.97 mmHg, CV por paciente, sin calibración"
+    },
+    {
+      "fuente": "AASIM - LightGBM Regularizado",
+      "mase": 0.956,
+      "nota": "MAE 18.71 mmHg, CV por paciente, sin calibración"
+    },
+    {
+      "fuente": "González et al. 2023",
+      "mase": "0.80-0.95",
+      "nota": "sin calibración, partición por paciente: 5-20 % de mejora sobre la media"
+    },
+    {
+      "fuente": "Moulaeifard et al. 2025 (PulseDB, CalibFree)",
+      "mase": "~0.85",
+      "nota": "frente a predecir la mediana"
+    }
+  ],
+  "abt_version": "vigente",
+  "predicciones_oof_csv": "predicciones_oof.csv"
+}

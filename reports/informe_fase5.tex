@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\geometry{margin=2.3cm}
+
+\newcommand{\dirfase}{results/evaluation/fase5}
+\newcommand{\tablaosino}[1]{%
+  \IfFileExists{\dirfase/tablas/#1.tex}%
+    {\input{\dirfase/tablas/#1.tex}}%
+    {\begin{center}\textit{Tabla pendiente: \detokenize{#1}}\end{center}}}
+\newcommand{\figuraosino}[3][0.7]{%
+  \IfFileExists{\dirfase/figuras/#2}%
+    {\begin{figure}[H]\centering\includegraphics[width=#1\textwidth]{\dirfase/figuras/#2}\caption{#3}\end{figure}}%
+    {\begin{center}\textit{Figura pendiente: \detokenize{#2}}\end{center}}}
+
+\title{\textbf{Fase 5: Evaluación final, decisión go/no-go y despliegue controlado — AASIM}}
+\author{Equipo Técnico AASIM \\ Luis Carlos Rocha (Ingeniería TI) \\ Juan Manuel Buitrago (Clínica) \\ German Hidalgo (Ética y Privacidad)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fcolorbox{red}{white}{\parbox{0.9\textwidth}{\textbf{\color{red}DECLARACIÓN REGULATORIA:}\\
+Prueba de concepto académica. No apto para diagnóstico clínico. Aun con una decisión
+\texttt{GO}, el máximo alcance es un \textbf{sandbox de investigación} (replay de datos,
+modo sombra). Nunca uso clínico.}}
+\end{center}
+
+\section{Alcance y techo regulatorio}
+La Fase 5 no reentrena, no recalibra y no elige umbrales ni estratos con el test: solo
+lee las predicciones de la Fase 3 y los JSON y el artefacto de la Fase 4. Los cortes,
+$q_{90}$ y $\sigma$ son los congelados del artefacto empaquetado (o, si no existe, de la
+Fase 4). La decisión go/no-go la \emph{propone} el código a partir de reglas editables y
+la \emph{firman} tres personas (validación clínica, ingeniería TI y ética, privacidad y
+calidad). Sin firma vigente, el estado es \texttt{PROPUESTA}.
+
+\section{Evaluación estratificada}
+Se evalúan, por paciente, las subpoblaciones demográficas (sexo, edad, fuente, estrato de
+PAS, estado de HTA), las técnicas (terciles de calidad de señal calculados en dev, frecuencia
+cardiaca y PPG completo) y los cruces fuente $\times$ sexo y fuente $\times$ edad. Un estrato
+es ``peor que el resto'' solo si su diferencia de MAE es significativa tras la corrección de
+Holm (p $<0{,}05$) \emph{y} supera 2 mmHg. Los estratos con menos de 5 pacientes se suprimen;
+con menos de 20 salen ``insuficiente''.
+\tablaosino{tabla_estratificacion}
+\figuraosino[0.75]{forest_mae_dev.png}{MAE por estrato en dev (OOF), con IC 95\,\%.}
+\figuraosino[0.75]{forest_mae_test.png}{MAE por estrato en el test congelado.}
+\figuraosino[0.55]{dev_vs_test_estratos.png}{Consistencia de los estratos entre dev y test.}
+
+\section{Clasificación: matrices, ROC/PR por estrato y lift/gain}
+La clasificación resulta de aplicar los cortes congelados a la PAS predicha. La matriz de
+3 clases usa los bordes clínicos fijos (no los cortes del tamizaje) y se resume con el kappa
+ponderado cuadrático y la tasa de cruce grave. Para los eventos raros (PAS $\geq 160$,
+$\geq 180$ y $<90$) se usan lift y gain por paciente, más informativos que la ROC cuando la
+prevalencia es baja.
+\tablaosino{tabla_confusion}
+\figuraosino[0.85]{matriz_3clases_test.png}{Matriz de 3 clases en el test congelado.}
+\figuraosino[0.5]{roc_estratos_fuente_test.png}{ROC por fuente en el test congelado.}
+\tablaosino{tabla_lift_gain}
+\figuraosino[0.5]{gain_pas_mayor_160_test.png}{Curva de gain de la HTA severa (test).}
+
+\section{Decisión go/no-go}
+La decisión aplica \texttt{config/reglas\_go\_no\_go.json}: un criterio bloqueante en rojo
+(o pendiente) da \texttt{NO\_GO}; un no bloqueante en rojo o amarillo da
+\texttt{GO\_CONDICIONAL}. La firma solo es válida si cita el hash de la evidencia vigente y
+no es menos restrictiva que la propuesta.
+\tablaosino{tabla_go_no_go}
+
+\section{Plan de mitigación}
+Cada riesgo tiene una acción, un responsable, un plazo y una métrica numérica de
+verificación. Los estratos problema se convierten en restricciones de uso que la
+inferencia aplica como advertencias. Las restricciones por frecuencia cardiaca y por
+calidad de señal son una aproximación: el estrato se definió con la mediana del
+paciente, pero la restricción se evalúa en cada ventana.
+\tablaosino{tabla_mitigacion}
+
+\section{Despliegue controlado}
+\IfFileExists{\dirfase/monitoreo_simulacion.json}{%
+La decisión firmada habilitó el sandbox de investigación (modo sombra). Se simuló un replay
+de ventanas de validación con escenarios de cambio, cada uno evaluado por separado para
+validar el detector (\texttt{monitoreo\_simulacion.json}); esas pruebas no generan alertas
+reales. El monitoreo real solo lee el registro del servidor.
+\figuraosino[0.75]{monitoreo_psi.png}{PSI máximo de entrada por lote.}
+\figuraosino[0.75]{monitoreo_rechazo.png}{Tasa de rechazo por lote.}
+\figuraosino[0.75]{monitoreo_mae.png}{MAE por paciente por lote (etiquetas diferidas).}
+}{%
+No se despliega: no hay una decisión firmada \texttt{GO} o \texttt{GO\_CONDICIONAL}. La
+Parte B (registro de modelos, sandbox, monitoreo y mantenimiento) está implementada y
+probada con datos sintéticos, pero no se activa. El plan de mitigación indica qué haría
+falta para pasar a \texttt{GO}. Un no-go bien documentado es un resultado válido.}
+
+\section{Limitaciones}
+\begin{itemize}
+  \item La estabilidad medida es de minutos u horas dentro de un registro, no de días o semanas.
+  \item El sandbox es un replay de validación: no sustituye una validación clínica prospectiva.
+  \item PulseDB no registra la etnia; la equidad se evalúa solo por edad, sexo y fuente.
+  \item Los estratos técnicos dependen de la ABT; si falta, quedan ``pendiente''.
+\end{itemize}
+
+\end{document}

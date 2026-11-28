@@ -1,0 +1,39 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Equidad por subgrupo (por paciente; celdas con $<$5 pacientes suprimidas)}
+\label{tab:equidad}
+\begin{tabular}{lllrrrrrl}
+\toprule
+Conj. & Variable & Grupo & n pac. & MAE & Sesgo & Cobert. & Sens. & Estado \\
+\midrule
+dev & sexo & F & 185 & 18.85 & 0.25 & 0.90 & 0.89 & ok \\
+dev & sexo & M & 232 & 18.61 & 0.26 & 0.90 & 0.93 & ok \\
+dev & edad & 40-60 & 142 & 17.94 & -0.72 & 0.91 & 0.91 & ok \\
+dev & edad & 60-75 & 146 & 18.86 & 1.11 & 0.90 & 0.85 & ok \\
+dev & edad & <40 & 46 & 17.41 & 3.79 & 0.91 & \textit{pendiente} & ok \\
+dev & edad & $\geq$75 & 83 & 20.53 & -1.56 & 0.86 & 1.00 & ok \\
+dev & fuente & MIMIC (UCI) & 205 & 18.99 & -0.41 & 0.89 & 0.91 & ok \\
+dev & fuente & VitalDB (quirófano) & 212 & 18.46 & 0.89 & 0.91 & 0.91 & ok \\
+dev & estrato\_pas & 120-140 & 132 & 11.88 & -4.58 & 0.98 & \textit{pendiente} & ok \\
+dev & estrato\_pas & <120 & 184 & 19.72 & 17.45 & 0.89 & \textit{pendiente} & ok \\
+dev & estrato\_pas & $\geq$140 & 101 & 25.83 & -24.77 & 0.82 & 0.91 & ok \\
+dev & estado\_hta & HTA & 101 & 25.83 & -24.77 & 0.82 & 0.91 & ok \\
+dev & estado\_hta & no HTA & 316 & 16.45 & 8.25 & 0.93 & \textit{pendiente} & ok \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Criterios de equidad (sin el estrato de PAS)}
+\label{tab:equidad_criterios}
+\begin{tabular}{lcccc}
+\toprule
+Conjunto & Disparidad MAE & $\leq$ 1.25 & Igualdad oport. & $\leq$ 0.10 \\
+\midrule
+dev & 1.18 & sí & 0.15 & no \\
+\bottomrule
+\end{tabular}
+\end{table}

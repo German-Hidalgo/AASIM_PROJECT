@@ -1,0 +1,57 @@
+{
+  "declaracion_regulatoria": "Prueba de concepto académica. No apto para diagnóstico clínico.",
+  "criterios": {
+    "mae_paciente_vs_dummy": {
+      "valor": 0.9518738077992229,
+      "base": "dev_oof",
+      "color": "rojo",
+      "regla": "verde <= 0.85x; amarillo <= 0.95x; rojo > 0.95x"
+    },
+    "auc_hta_140_paciente": {
+      "valor": 0.5955946860508836,
+      "ic_inferior": 0.5280213723224882,
+      "base": "dev",
+      "color": "rojo",
+      "regla": "verde >= 0.70 y IC inf >= 0.60; amarillo >= 0.65; rojo < 0.65"
+    },
+    "cobertura_intervalo_90": {
+      "valor": null,
+      "base": "test",
+      "color": "pendiente",
+      "regla": "verde 0.85-0.95; amarillo 0.80-0.97; rojo fuera"
+    },
+    "disparidad_mae": {
+      "valor": 1.1724657487093075,
+      "base": "dev",
+      "color": "verde",
+      "regla": "verde <= 1.25; amarillo <= 1.5; rojo > 1.5"
+    },
+    "igualdad_oportunidad": {
+      "valor": 0.17647058823529416,
+      "base": "dev",
+      "color": "amarillo",
+      "regla": "verde <= 0.10; amarillo <= 0.20; rojo > 0.20"
+    },
+    "privacidad_ids": {
+      "valor": 0,
+      "color": "verde",
+      "regla": "verde 0; rojo > 0"
+    },
+    "reproducibilidad": {
+      "valor": true,
+      "color": "verde",
+      "regla": "verde sí; rojo no"
+    },
+    "escalera_aprobo_modelo": {
+      "valor": null,
+      "color": "rojo",
+      "regla": "verde si la escalera eligió un escalón; rojo si ninguno cumplió"
+    }
+  },
+  "n_verde": 3,
+  "n_amarillo": 1,
+  "n_rojo": 3,
+  "n_pendiente": 1,
+  "test_evaluado": false,
+  "nota": "Entrada de la decisión go/no-go de la Fase 5."
+}

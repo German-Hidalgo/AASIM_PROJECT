@@ -1,0 +1,434 @@
+{
+  "declaracion_regulatoria": "Prueba de concepto académica. No apto para diagnóstico clínico.",
+  "escalon": "4_lightgbm_regularizado",
+  "origen_seleccion": "por_defecto_ninguno_cumplio",
+  "seguridad": {
+    "uv_lock_existe": true,
+    "allow_pickle_en_src": [],
+    "documental": "El artefacto solo se carga desde rutas propias, nunca desde una subida de usuario.",
+    "artefacto": "pendiente: corra --fase 4 --pasos empaquetar"
+  },
+  "privacidad": {
+    "ids_encontrados": [],
+    "pngs_revision_manual": [],
+    "git": {
+      "en_gitignore": {
+        "tabla_correspondencia": true,
+        "data_processed": true
+      },
+      "versionados_indebidos": [],
+      "ok": true
+    },
+    "k_anonimato": {
+      "k": 5,
+      "n_combinaciones": 16,
+      "combinaciones_menores_k": 0,
+      "nota": "Las tablas publicables suprimen las celdas con < 5 pacientes."
+    }
+  },
+  "robustez": {
+    "features": {
+      "ruido_0.1de": {
+        "delta_pred_abs_medio": 1.0104416135323215
+      },
+      "ruido_0.2de": {
+        "delta_pred_abs_medio": 1.6106798556811905
+      },
+      "ruido_0.3de": {
+        "delta_pred_abs_medio": 2.0924763039730707
+      },
+      "ruido_0.4de": {
+        "delta_pred_abs_medio": 2.52633616375161
+      },
+      "ruido_0.5de": {
+        "delta_pred_abs_medio": 3.0279071214416122
+      },
+      "alerta_pat_inestable": false
+    },
+    "senal": {
+      "limpia": {
+        "pct_rechazadas": 0.0,
+        "mae_aceptadas": 17.726957548899755,
+        "n": 200
+      },
+      "ecg_ruido_20db": {
+        "pct_rechazadas": 0.0050000000000000044,
+        "mae_aceptadas": 18.00892742610331,
+        "n": 200
+      },
+      "ppg_ruido_20db": {
+        "pct_rechazadas": 0.0,
+        "mae_aceptadas": 17.67054961825256,
+        "n": 200
+      },
+      "ecg_ruido_10db": {
+        "pct_rechazadas": 0.030000000000000027,
+        "mae_aceptadas": 18.38890465374032,
+        "n": 200
+      },
+      "ppg_ruido_10db": {
+        "pct_rechazadas": 0.0,
+        "mae_aceptadas": 17.645123654022235,
+        "n": 200
+      },
+      "ecg_ruido_5db": {
+        "pct_rechazadas": 0.08499999999999996,
+        "mae_aceptadas": 18.096688450058583,
+        "n": 200
+      },
+      "ppg_ruido_5db": {
+        "pct_rechazadas": 0.0,
+        "mae_aceptadas": 17.520878381146712,
+        "n": 200
+      },
+      "ecg_deriva_0.3hz": {
+        "pct_rechazadas": 0.0,
+        "mae_aceptadas": 17.672367580721474,
+        "n": 200
+      },
+      "ppg_deriva_0.3hz": {
+        "pct_rechazadas": 0.0,
+        "mae_aceptadas": 17.727815998417345,
+        "n": 200
+      },
+      "ecg_movimiento": {
+        "pct_rechazadas": 0.0050000000000000044,
+        "mae_aceptadas": 17.573074609728963,
+        "n": 200
+      },
+      "ppg_movimiento": {
+        "pct_rechazadas": 0.0,
+        "mae_aceptadas": 16.009144495748384,
+        "n": 200
+      },
+      "riesgos": []
+    },
+    "datos_faltantes": "una feature NaN sale rechazada (tests/test_fase4_serving.py)"
+  },
+  "dominio": {
+    "fuera_de_fuente": {
+      "MIMIC->VitalDB": {
+        "mae_fuera_de_fuente": 19.61233813860733,
+        "mae_intra_fuente_oof": 18.455887571058234,
+        "brecha_mmhg": 1.156450567549097
+      },
+      "VitalDB->MIMIC": {
+        "mae_fuera_de_fuente": 19.421833524644246,
+        "mae_intra_fuente_oof": 18.99070787857981,
+        "brecha_mmhg": 0.43112564606443726
+      }
+    },
+    "adversarial": {
+      "auc": 0.9974205363182794,
+      "interpretacion": "dominios distintos",
+      "features_mas_discriminantes": [
+        {
+          "feature": "feat_pat_pie_media_ms",
+          "ganancia": 451099.22503755987
+        },
+        {
+          "feature": "feat_qt_interval_ms",
+          "ganancia": 8448.303319891915
+        },
+        {
+          "feature": "feat_s_depth_mv",
+          "ganancia": 4434.106572708115
+        },
+        {
+          "feature": "feat_ecg_freq_media_hz",
+          "ganancia": 2186.795627553016
+        },
+        {
+          "feature": "feat_hrv_mean_nn_ms",
+          "ganancia": 2034.1920346412808
+        },
+        {
+          "feature": "feat_t_amplitude_mv",
+          "ganancia": 1902.7446456626058
+        },
+        {
+          "feature": "feat_pat_pie_sd_ms",
+          "ganancia": 1367.5746444575489
+        },
+        {
+          "feature": "feat_st_deviation_mv",
+          "ganancia": 1219.9200723171234
+        },
+        {
+          "feature": "feat_ecg_curtosis",
+          "ganancia": 1046.8169452399015
+        },
+        {
+          "feature": "feat_pr_interval_ms",
+          "ganancia": 1027.6709425523877
+        }
+      ]
+    },
+    "psi": [
+      {
+        "feature": "feat_dvdt_max",
+        "psi_train_val": 0.09022537393679325,
+        "psi_train_test": 0.057090705226496924
+      },
+      {
+        "feature": "feat_ecg_amp_picos_sd",
+        "psi_train_val": 0.014638679816648497,
+        "psi_train_test": 0.11378303088188435
+      },
+      {
+        "feature": "feat_ecg_asimetria",
+        "psi_train_val": 0.07388502588750154,
+        "psi_train_test": 0.11487963465720508
+      },
+      {
+        "feature": "feat_ecg_cruces_cero_por_s",
+        "psi_train_val": 0.027105318865920814,
+        "psi_train_test": 0.047372178976558814
+      },
+      {
+        "feature": "feat_ecg_curtosis",
+        "psi_train_val": 0.07529719108865654,
+        "psi_train_test": 0.17196178252838634
+      },
+      {
+        "feature": "feat_ecg_freq_media_hz",
+        "psi_train_val": 0.030021956540009928,
+        "psi_train_test": 0.16637090266974208
+      },
+      {
+        "feature": "feat_ecg_rms",
+        "psi_train_val": 0.038294595239919314,
+        "psi_train_test": 0.03916007117481446
+      },
+      {
+        "feature": "feat_hrv_apen",
+        "psi_train_val": 0.016901980933049655,
+        "psi_train_test": 0.0058899956949405585
+      },
+      {
+        "feature": "feat_hrv_hf_ms2",
+        "psi_train_val": 0.07092069957531434,
+        "psi_train_test": 0.043743745738900844
+      },
+      {
+        "feature": "feat_hrv_lf_hf",
+        "psi_train_val": 0.00460158095280297,
+        "psi_train_test": 0.003451052507247589
+      },
+      {
+        "feature": "feat_hrv_lf_ms2",
+        "psi_train_val": 0.012066233094440625,
+        "psi_train_test": 0.01867150152444917
+      },
+      {
+        "feature": "feat_hrv_mean_nn_ms",
+        "psi_train_val": 0.0757375375758532,
+        "psi_train_test": 0.07215027345273332
+      },
+      {
+        "feature": "feat_hrv_pnn50_pct",
+        "psi_train_val": 0.0071962191892473385,
+        "psi_train_test": 0.03384984180660167
+      },
+      {
+        "feature": "feat_hrv_rmssd_ms",
+        "psi_train_val": 0.019077746594461518,
+        "psi_train_test": 0.04737151270475454
+      },
+      {
+        "feature": "feat_hrv_sampen",
+        "psi_train_val": 0.025070744797465416,
+        "psi_train_test": 0.03973512290428616
+      },
+      {
+        "feature": "feat_hrv_sdnn_ms",
+        "psi_train_val": 0.012529518491888545,
+        "psi_train_test": 0.053752161433469954
+      },
+      {
+        "feature": "feat_pat_n_latidos",
+        "psi_train_val": 0.03475032012712424,
+        "psi_train_test": 0.04879541922455079
+      },
+      {
+        "feature": "feat_pat_pie_media_ms",
+        "psi_train_val": 0.011022834366773326,
+        "psi_train_test": 0.050305259771501326
+      },
+      {
+        "feature": "feat_pat_pie_sd_ms",
+        "psi_train_val": 0.018113820565995198,
+        "psi_train_test": 0.02201493659819154
+      },
+      {
+        "feature": "feat_pat_valida",
+        "psi_train_val": 0.0,
+        "psi_train_test": 0.0
+      },
+      {
+        "feature": "feat_ppg_amp_picos_media",
+        "psi_train_val": 0.009402118846539794,
+        "psi_train_test": 0.016372177809990812
+      },
+      {
+        "feature": "feat_ppg_amp_picos_sd",
+        "psi_train_val": 0.018941237380141755,
+        "psi_train_test": 0.024701425346060887
+      },
+      {
+        "feature": "feat_ppg_asimetria",
+        "psi_train_val": 0.038666224899999664,
+        "psi_train_test": 0.05308585222140656
+      },
+      {
+        "feature": "feat_ppg_curtosis",
+        "psi_train_val": 0.034514314157061785,
+        "psi_train_test": 0.02194780926446372
+      },
+      {
+        "feature": "feat_ppg_freq_media_hz",
+        "psi_train_val": 0.01400749415564959,
+        "psi_train_test": 0.10365823816539864
+      },
+      {
+        "feature": "feat_ppg_intervalo_picos_sd_ms",
+        "psi_train_val": 0.024883612799216408,
+        "psi_train_test": 0.06718671936037013
+      },
+      {
+        "feature": "feat_ppg_rms",
+        "psi_train_val": 0.004377329898346382,
+        "psi_train_test": 0.027073775031887896
+      },
+      {
+        "feature": "feat_pr_interval_ms",
+        "psi_train_val": 0.07439263329911147,
+        "psi_train_test": 0.035182614353426636
+      },
+      {
+        "feature": "feat_qrs_duration_ms",
+        "psi_train_val": 0.051427718070005984,
+        "psi_train_test": 0.23918218226411186
+      },
+      {
+        "feature": "feat_qt_interval_ms",
+        "psi_train_val": 0.05036876075742821,
+        "psi_train_test": 0.051236441641819265
+      },
+      {
+        "feature": "feat_qtc_fridericia_ms",
+        "psi_train_val": 0.08163493313747794,
+        "psi_train_test": 0.15659812123924335
+      },
+      {
+        "feature": "feat_r_amplitude_mv",
+        "psi_train_val": 0.06700568092557511,
+        "psi_train_test": 0.04816336301560685
+      },
+      {
+        "feature": "feat_s_depth_mv",
+        "psi_train_val": 0.06584768366679689,
+        "psi_train_test": 0.05960210544317202
+      },
+      {
+        "feature": "feat_st_deviation_mv",
+        "psi_train_val": 0.04477128148335653,
+        "psi_train_test": 0.06778117257598763
+      },
+      {
+        "feature": "feat_t_amplitude_mv",
+        "psi_train_val": 0.03410516910790184,
+        "psi_train_test": 0.04781457654852243
+      }
+    ],
+    "n_features_psi_alto": 0
+  },
+  "matriz_riesgos": [
+    {
+      "riesgo": "Uso diagnóstico fuera de alcance",
+      "categoria": "Regulatorio",
+      "p": 2,
+      "s": 3,
+      "evidencia": "MAE paciente OOF 18.72 mmHg; prueba de concepto",
+      "mitigacion": "Declaración regulatoria en todas las salidas; model card con usos no previstos",
+      "responsable": "Hidalgo",
+      "estado": "mitigado parcialmente"
+    },
+    {
+      "riesgo": "Subestimación de la HTA severa",
+      "categoria": "Clínico",
+      "p": 3,
+      "s": 3,
+      "evidencia": "error medio a PAS >= 160: -36.24 mmHg (regresión a la media)",
+      "mitigacion": "Corte de tamizaje con sensibilidad >= 0.90; confirmación con manguito",
+      "responsable": "Rocha",
+      "estado": "abierto"
+    },
+    {
+      "riesgo": "Señal ruidosa que pasa la compuerta",
+      "categoria": "Robustez",
+      "p": 2,
+      "s": 2,
+      "evidencia": "sin aumento > 30 % del MAE a 10 dB",
+      "mitigacion": "Compuerta SQI; advertencia fuera de rango de entrenamiento",
+      "responsable": "Rocha",
+      "estado": "vigilado"
+    },
+    {
+      "riesgo": "Cambio de dominio UCI -> quirófano -> ambulatorio",
+      "categoria": "Dominio",
+      "p": 3,
+      "s": 3,
+      "evidencia": "brechas fuera de fuente 1.16, 0.43 mmHg; AUC adversarial 1.00",
+      "mitigacion": "No usar fuera de UCI/quirófano; monitoreo de drift (PSI) en la Fase 5",
+      "responsable": "Rocha",
+      "estado": "abierto"
+    },
+    {
+      "riesgo": "Reidentificación",
+      "categoria": "Privacidad",
+      "p": 1,
+      "s": 3,
+      "evidencia": "IDs originales encontrados: 0; combinaciones < 5 pacientes: 0",
+      "mitigacion": "Solo SUBJ-xxxxx; supresión de celdas < 5; tabla de correspondencia fuera de git",
+      "responsable": "Hidalgo",
+      "estado": "mitigado"
+    },
+    {
+      "riesgo": "Artefacto alterado",
+      "categoria": "Seguridad",
+      "p": 1,
+      "s": 3,
+      "evidencia": "pendiente: corra --fase 4 --pasos empaquetar",
+      "mitigacion": "sha256 por archivo verificado antes de cargar; joblib solo desde rutas propias",
+      "responsable": "Rocha",
+      "estado": "mitigado"
+    },
+    {
+      "riesgo": "Desviación entre entrenamiento e inferencia",
+      "categoria": "Ingeniería",
+      "p": 2,
+      "s": 2,
+      "evidencia": "modo de extremo a extremo reutiliza process_window + extraer_ecg_ppg (test automático)",
+      "mitigacion": "Mismas funciones de features; esquema de entrada con rangos de train",
+      "responsable": "Rocha",
+      "estado": "mitigado"
+    },
+    {
+      "riesgo": "Falta de diversidad (edad y etnia)",
+      "categoria": "Equidad",
+      "p": 3,
+      "s": 2,
+      "evidencia": "PulseDB no registra etnia; equidad por edad/sexo/fuente en explicabilidad.json",
+      "mitigacion": "Declarar la limitación; validar en cohortes diversas antes de cualquier uso",
+      "responsable": "Hidalgo",
+      "estado": "abierto"
+    }
+  ],
+  "privacidad_ok": true,
+  "figuras": [
+    "robustez_senal.png",
+    "psi_features.png",
+    "dominio_fuente.png"
+  ]
+}

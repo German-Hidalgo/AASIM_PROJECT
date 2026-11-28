@@ -1,0 +1,17 @@
+name: CI AASIM
+on: [push, pull_request]
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.13
+      - run: uv sync --locked
+      - run: uv run ruff format --check src tests
+      - run: uv run ruff check .
+      # Todos los tests son sintéticos: la CI no tiene datos reales. Los que usan torch
+      # ya se omiten con pytest.importorskip("torch") si no está instalado.
+      - run: uv run pytest -q
+      - name: Escaneo de privacidad (IDs originales)
+        run: uv run python -c "from src.evaluation.riesgos import escanear_ids; import sys; h = escanear_ids(); print(h); sys.exit(1 if h else 0)"

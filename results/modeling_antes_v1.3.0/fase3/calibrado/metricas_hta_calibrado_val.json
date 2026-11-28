@@ -1,0 +1,64 @@
+{
+  "split": "val",
+  "k_calibracion": 3,
+  "tipo_modelo": "lightgbm",
+  "nombre_modelo": "LightGBM",
+  "semilla": 20260920,
+  "n_columnas_delta": 35,
+  "umbral_hta_mmhg": 140.0,
+  "n_ventanas": 1280,
+  "n_pacientes": 73,
+  "n_ventanas_train": 6024,
+  "n_pacientes_train": 341,
+  "prevalencia_hta_paciente": 0.3561643835616438,
+  "prevalencia_hta_ventana": 0.30546875,
+  "modelo": {
+    "ventana": {
+      "auc": 0.85829360843961,
+      "ap": 0.7694158532655351,
+      "f1": 0.6620879120879121,
+      "prec": 0.7151335311572701,
+      "rec": 0.6163682864450127,
+      "acc": 0.8078125,
+      "bal_acc": 0.7541908923788618
+    },
+    "paciente": {
+      "auc": 0.8862520458265141,
+      "ap": 0.8829310498107643,
+      "f1": 0.7391304347826086,
+      "prec": 0.85,
+      "rec": 0.6538461538461539,
+      "acc": 0.8356164383561644,
+      "bal_acc": 0.7950081833060556
+    }
+  },
+  "solo_calibracion": {
+    "ventana": {
+      "auc": 0.8000440162371008,
+      "ap": 0.7026505516730721,
+      "f1": 0.6033182503770739,
+      "prec": 0.7352941176470589,
+      "rec": 0.5115089514066496,
+      "acc": 0.79453125,
+      "bal_acc": 0.7152595375705915
+    },
+    "paciente": {
+      "auc": 0.8248772504091654,
+      "ap": 0.8436037983628468,
+      "f1": 0.7142857142857143,
+      "prec": 0.9375,
+      "rec": 0.5769230769230769,
+      "acc": 0.8356164383561644,
+      "bal_acc": 0.777823240589198
+    }
+  },
+  "regresion": {
+    "mae_modelo": 12.658177319401968,
+    "mae_solo_calibracion": 14.613628146112404,
+    "sesgo_modelo": -1.0067622981765914,
+    "sd_error_modelo": 17.722337307795563,
+    "r_modelo": 0.7432809862430553
+  },
+  "meta_auc": 0.8,
+  "meta_auc_superada": true
+}

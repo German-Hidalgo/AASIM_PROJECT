@@ -1,15 +1,3 @@
-# =====================================================================
-# FASE 3 | Bloque 2: Acceso a datos y caché local (AASIM)
-# ---------------------------------------------------------------------
-# Punto único de entrada a los datos de modelado:
-#   * carga la ABT versionada validando su SHA-256 contra el manifiesto;
-#   * lista los pacientes válidos (una fila por ventana usable);
-#   * describe el estado de la caché (espejo local/ventanas por paciente).
-# No descarga la base completa: lee únicamente los artefactos ya
-# producidos por la Fase 2 (package offline-first).
-# Responsable: Rocha (ingeniería TI).
-# =====================================================================
-
 from __future__ import annotations
 
 import argparse
@@ -28,22 +16,12 @@ from src.modeling.config import (
 
 
 def cargar_datos(cfg: ConfigFase3) -> pd.DataFrame:
-    """Carga la ABT versionada y valida su huella SHA-256 (anti-tampering)."""
     cfg.preparar_salidas()
     abt = cargar_abt(cfg.abt_dir)
     return abt
 
 
 def listado_pacientes(abt: pd.DataFrame) -> pd.DataFrame:
-    """Tabla patient-wise: nº de ventanas, fuentes y partición por sujeto.
-
-    Args:
-        abt: ABT cargada (una fila por ventana).
-
-    Returns:
-        DataFrame indexado por ``subject_id`` con columnas
-        ``n_ventanas``, ``fuentes``, ``particion`` y ``sbp_media``.
-    """
     tabla = (
         abt.groupby("subject_id")
         .agg(
@@ -60,11 +38,6 @@ def listado_pacientes(abt: pd.DataFrame) -> pd.DataFrame:
 
 
 def resumen_caché(abt: pd.DataFrame) -> dict:
-    """Inventario de la caché derivada: ventanas por paciente y por partición.
-
-    La caché de la Fase 3 es *derivada* (ABT en disco); el espejo local de
-    señales (``~/AASIM_mini``) queda fuera de la cadena de modelado.
-    """
     por_particion = (
         abt.groupby("split")
         .agg(n_ventanas=("win_index", "size"), n_pacientes=("subject_id", "nunique"))
@@ -84,7 +57,6 @@ def resumen_caché(abt: pd.DataFrame) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI: carga, valida y vuelca el inventario de pacientes y caché."""
     p = argparse.ArgumentParser(description="FASE 3 - Bloque 2: acceso y caché")
     p.add_argument("--abt-dir", type=Path, default=None)
     p.add_argument("--semilla", type=int, default=SEMILLA_DEFAULT)

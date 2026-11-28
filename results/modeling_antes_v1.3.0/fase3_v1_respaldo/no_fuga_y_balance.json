@@ -1,0 +1,108 @@
+{
+  "advertencias_fuga_objetivo": [],
+  "balance": [
+    {
+      "clase": "normotenso",
+      "n": 624,
+      "proporcion": 0.4194,
+      "split": "test"
+    },
+    {
+      "clase": "elevada",
+      "n": 426,
+      "proporcion": 0.2863,
+      "split": "test"
+    },
+    {
+      "clase": "hipertensa",
+      "n": 438,
+      "proporcion": 0.2944,
+      "split": "test"
+    },
+    {
+      "clase": "normotenso",
+      "n": 3189,
+      "proporcion": 0.4524,
+      "split": "train"
+    },
+    {
+      "clase": "elevada",
+      "n": 2000,
+      "proporcion": 0.2837,
+      "split": "train"
+    },
+    {
+      "clase": "hipertensa",
+      "n": 1860,
+      "proporcion": 0.2639,
+      "split": "train"
+    },
+    {
+      "clase": "normotenso",
+      "n": 660,
+      "proporcion": 0.44,
+      "split": "val"
+    },
+    {
+      "clase": "elevada",
+      "n": 392,
+      "proporcion": 0.2613,
+      "split": "val"
+    },
+    {
+      "clase": "hipertensa",
+      "n": 448,
+      "proporcion": 0.2987,
+      "split": "val"
+    }
+  ],
+  "distribucion_por_particion": [
+    {
+      "max": 201.55,
+      "mean": 125.78,
+      "median": 124.88,
+      "min": 60.77,
+      "n_ventanas": 1488,
+      "split": "test",
+      "std": 24.21
+    },
+    {
+      "max": 244.78,
+      "mean": 124.22,
+      "median": 123.44,
+      "min": 50.58,
+      "n_ventanas": 7049,
+      "split": "train",
+      "std": 23.55
+    },
+    {
+      "max": 219.24,
+      "mean": 125.29,
+      "median": 124.15,
+      "min": 65.55,
+      "n_ventanas": 1500,
+      "split": "val",
+      "std": 25.82
+    }
+  ],
+  "no_fuga": {
+    "certificado_verificado": {
+      "train&test": 0,
+      "train&val": 0,
+      "val&test": 0
+    },
+    "conteos_particion": {
+      "test": 73,
+      "train": 343,
+      "val": 74
+    },
+    "intersecciones_ok": true,
+    "n_particiones": 3,
+    "recomprobacion_abt": {
+      "test&train": 0,
+      "test&val": 0,
+      "train&val": 0
+    },
+    "sujetos_en_varias_particiones": []
+  }
+}

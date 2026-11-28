@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Plan de mitigación (detalle en plan\_mitigacion.md)}
+\label{tab:mitigacion}
+\begin{tabular}{lp{4cm}llp{2.2cm}p{4cm}}
+\toprule
+Id & Riesgo & Tipo & Resp. & Plazo & Verificación \\
+\midrule
+MIT-01 & Uso diagnóstico fuera de alcance & documental & Hidalgo & antes del sandbox & fracción de salidas con la declaración regulatoria = 1 1.0 \\
+MIT-02 & Subestimación de la HTA severa & tecnica & Buitrago & antes del sandbox & sensibilidad HTA $\geq$ 140 por paciente en sandbox $\geq$ 0.8 \\
+MIT-03 & Señal ruidosa que pasa la compuerta & monitoreo & Rocha & durante el sandbox & tasa de rechazo por lote en sandbox $\leq$ 0.3 \\
+MIT-04 & Cambio de dominio UCI -> quirófano -> ambulatorio & monitoreo & Rocha & durante el sandbox & features con PSI > 0.25 por lote en sandbox < 3.0 \\
+MIT-05 & Reidentificación & documental & Hidalgo & antes del sandbox & IDs originales encontrados por escanear\_ids = 0.0 \\
+MIT-06 & Artefacto alterado & tecnica & Rocha & antes del sandbox & cargas con IntegridadError del artefacto en sandbox = 0.0 \\
+MIT-07 & Desviación entre entrenamiento e inferencia & tecnica & Rocha & antes del sandbox & diferencia de predicción extremo a extremo vs features $\leq$ 1e-06 \\
+MIT-08 & Falta de diversidad (edad y etnia) & datos & Hidalgo & antes de reentrenar & cociente de disparidad del MAE por paciente $\leq$ 1.25 \\
+MIT-09 & Desempeño por subgrupo: estrato\_pas = $\geq$140 (dev) & restriccion\_uso & Buitrago & antes del sandbox & MAE por paciente del estrato en sandbox $\leq$ 1.25 x MAE global (hoy 25.8 mmHg) \\
+MIT-10 & Desempeño por subgrupo: estado\_hta = HTA (dev) & restriccion\_uso & Buitrago & antes del sandbox & MAE por paciente del estrato en sandbox $\leq$ 1.25 x MAE global (hoy 25.8 mmHg) \\
+MIT-11 & Error crítico de categoría (cruce grave en 4.1\% de los pacientes) & tecnica & Buitrago & antes del sandbox & tasa de cruce grave por paciente $\leq$ 0.02 \\
+MIT-12 & Criterio escalera\_aprobo\_modelo en rojo & tecnica & Rocha & antes del sandbox & criterio escalera\_aprobo\_modelo en verde en la próxima evaluación \\
+MIT-13 & Criterio mae\_paciente\_vs\_dummy en amarillo & tecnica & Rocha & antes del sandbox & criterio mae\_paciente\_vs\_dummy en verde en la próxima evaluación \\
+MIT-14 & Criterio auc\_hta\_140\_paciente en rojo & tecnica & Rocha & antes del sandbox & criterio auc\_hta\_140\_paciente en verde en la próxima evaluación \\
+MIT-15 & Criterio privacidad\_ids en rojo & documental & Hidalgo & antes del sandbox & criterio privacidad\_ids en verde en la próxima evaluación \\
+MIT-16 & Criterio igualdad\_oportunidad en amarillo & tecnica & Rocha & durante el sandbox & criterio igualdad\_oportunidad en verde en la próxima evaluación \\
+\bottomrule
+\end{tabular}
+\end{table}

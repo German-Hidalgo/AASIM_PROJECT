@@ -1,38 +1,3 @@
-"""Particionamiento jerárquico anti-fuga (Patient-Wise y Site-Wise).
-
-Proyecto AASIM - Fase 2.
-
-Responsables
-------------
-* Diseño de la arquitectura de partición y sellado: Luis Carlos Rocha
-  (Ingeniería TI).
-* Requisitos de aislamiento de sujetos y de estratificación demográfica
-  (R2, S4): German Alberto Hidalgo (Ética y Pacientes).
-
-Fundamento
-----------
-La morfología del ECG es casi biométrica (eje de despolarización, masa
-miocárdica, posición de los electrodos). Si ventanas o latidos de un mismo
-paciente se reparten entre entrenamiento y prueba, el modelo aprende la
-identidad electrofisiológica del sujeto y no la relación hemodinámica
-generalizable (Identity Leakage). Por ello la unidad de partición es siempre
-el **paciente** (y, en datos multicéntricos, el **centro**), nunca el latido,
-la época o la ventana.
-
-Garantías que ofrece este módulo
---------------------------------
-1. Asignación determinista (independiente del orden de las filas) basada en el
-   hash SHA-256 de ``semilla:sujeto``.
-2. Partición 70 % / 15 % / 15 % con estratificación opcional; el error de
-   redondeo se compensa entre estratos para que las proporciones globales sean
-   fieles.
-3. ``assert_disjoint_subjects``: aserción criptográfica de intersección vacía
-   entre entrenamiento, validación y prueba (sobre identificadores y sobre sus
-   huellas SHA-256 con sal), con sellado del manifiesto (``seal_manifest``).
-4. ``fit_transform_partitions``: todo estadístico de normalización (mediana/IQR)
-   se ajusta exclusivamente con las filas de entrenamiento.
-"""
-
 from __future__ import annotations
 
 import hashlib
@@ -51,20 +16,8 @@ PARTITIONS: tuple[str, str, str] = ("train", "val", "test")
 DEFAULT_RATIOS: tuple[float, float, float] = (0.70, 0.15, 0.15)
 
 
-# --------------------------------------------------------------------------
-# Configuración y estructuras
-# --------------------------------------------------------------------------
 @dataclass(frozen=True)
 class SplitConfig:
-    """Parámetros de la partición.
-
-    Attributes:
-        ratios: Proporciones ``(train, val, test)``; deben sumar 1.
-        seed: Semilla de la asignación determinista (se guarda en el manifiesto).
-        stratify_by: Columnas de la tabla de sujetos usadas para estratificar
-            (p. ej., ``("sbp_stratum", "age_bracket", "biological_sex")``).
-    """
-
     ratios: tuple[float, float, float] = DEFAULT_RATIOS
     seed: int = 20260919
     stratify_by: tuple[str, ...] = ()
@@ -78,8 +31,6 @@ class SplitConfig:
 
 @dataclass
 class SplitManifest:
-    """Manifiesto de una partición: quién pertenece a qué subconjunto."""
-
     scheme: str
     seed: int
     ratios: tuple[float, float, float]
@@ -88,19 +39,15 @@ class SplitManifest:
     salt: str = ""
 
     def subjects(self, name: str) -> set[str]:
-        """Conjunto de sujetos de una partición."""
         return set(self.partitions[name])
 
     def assignment(self) -> dict[str, str]:
-        """Mapa ``sujeto -> partición``."""
         return {s: p for p, ids in self.partitions.items() for s in ids}
 
     def counts(self) -> dict[str, int]:
-        """Número de sujetos por partición."""
         return {p: len(ids) for p, ids in self.partitions.items()}
 
     def sites(self, name: str) -> set[str]:
-        """Centros presentes en una partición (si hay información de centro)."""
         return {
             self.subject_site[s]
             for s in self.partitions[name]
@@ -110,8 +57,6 @@ class SplitManifest:
 
 @dataclass(frozen=True)
 class SplitCertificate:
-    """Certificado de aislamiento emitido por ``assert_disjoint_subjects``."""
-
     scheme: str
     counts: dict[str, int]
     pairwise_subject_intersections: dict[str, int]
@@ -119,25 +64,18 @@ class SplitCertificate:
     manifest_sha256: str
 
     def to_json(self) -> str:
-        """Serializa el certificado (para el expediente de la Fase 2)."""
         return json.dumps(self.__dict__, indent=2, sort_keys=True)
 
 
-# --------------------------------------------------------------------------
-# Utilidades criptográficas
-# --------------------------------------------------------------------------
 def _rank_key(subject_id: str, seed: int) -> str:
-    """Clave de ordenamiento pseudoaleatoria y reproducible de un sujeto."""
     return hashlib.sha256(f"{seed}:{subject_id}".encode()).hexdigest()
 
 
 def hash_subject(subject_id: str, salt: str) -> str:
-    """Huella SHA-256 con sal de un identificador de sujeto."""
     return hashlib.sha256(f"{salt}|{subject_id}".encode()).hexdigest()
 
 
 def _canonical_payload(m: SplitManifest) -> str:
-    """Representación canónica (orden estable) del manifiesto para el sellado."""
     body = {
         "scheme": m.scheme,
         "seed": m.seed,
@@ -150,29 +88,19 @@ def _canonical_payload(m: SplitManifest) -> str:
 
 
 def seal_manifest(manifest: SplitManifest) -> str:
-    """Devuelve el SHA-256 del manifiesto canónico (sello de inmutabilidad)."""
     return hashlib.sha256(_canonical_payload(manifest).encode()).hexdigest()
 
 
 def verify_seal(manifest: SplitManifest, digest: str) -> None:
-    """Comprueba que el manifiesto no fue alterado desde su sellado.
-
-    Raises:
-        DataLeakageError: Si el resumen no coincide.
-    """
     if seal_manifest(manifest) != digest:
         raise DataLeakageError(
             "El manifiesto de partición fue modificado tras el sellado."
         )
 
 
-# --------------------------------------------------------------------------
-# Asignación por estratos con compensación de redondeo
-# --------------------------------------------------------------------------
 def _allocate(
     n: int, targets_after: NDArray[np.float64], assigned: NDArray[np.int64]
 ) -> NDArray[np.int64]:
-    """Reparte ``n`` sujetos entre 3 particiones minimizando la desviación global."""
     desired = targets_after - assigned
     counts = np.floor(np.maximum(desired, 0.0)).astype(np.int64)
     while counts.sum() < n:
@@ -194,19 +122,6 @@ def _require_columns(subjects: pd.DataFrame, cols: Iterable[str]) -> None:
 def patient_wise_split(
     subjects: pd.DataFrame, cfg: SplitConfig | None = None
 ) -> SplitManifest:
-    """Partición Patient-Wise 70/15/15 con estratificación opcional.
-
-    Args:
-        subjects: Tabla con una fila por sujeto: ``subject_id`` (obligatoria),
-            ``site_id`` (opcional) y las columnas de estratificación.
-        cfg: Configuración.
-
-    Returns:
-        ``SplitManifest`` con esquema ``patient_wise``.
-
-    Raises:
-        ValueError: Si hay menos de 3 sujetos o falta alguna columna.
-    """
     c = cfg or SplitConfig()
     _require_columns(subjects, ("subject_id", *c.stratify_by))
     if len(subjects) < 3:
@@ -258,15 +173,6 @@ def _salt(seed: int) -> str:
 def site_wise_split(
     subjects: pd.DataFrame, cfg: SplitConfig | None = None
 ) -> SplitManifest:
-    """Partición Site-Wise: cada centro completo pertenece a un único subconjunto.
-
-    Los centros se ordenan por tamaño decreciente (desempate por hash) y se
-    asignan de forma voraz a la partición con mayor déficit respecto de su
-    objetivo de sujetos. Permite estimar la generalización a centros no vistos.
-
-    Raises:
-        ValueError: Si hay menos de 3 centros.
-    """
     c = cfg or SplitConfig()
     _require_columns(subjects, ("subject_id", "site_id"))
     sites = subjects.groupby(subjects["site_id"].astype(str))["subject_id"].apply(
@@ -279,7 +185,6 @@ def site_wise_split(
     target = np.asarray(c.ratios) * total
     load = np.zeros(3)
     parts: dict[str, list[str]] = {p: [] for p in PARTITIONS}
-    # Garantiza un centro por partición antes del reparto voraz por déficit.
     for i, site in enumerate(order):
         if i < 3:
             k = int(np.argsort(-target)[i])
@@ -295,11 +200,6 @@ def site_wise_split(
 def leave_one_site_out(
     subjects: pd.DataFrame, cfg: SplitConfig | None = None
 ) -> Iterator[tuple[str, SplitManifest]]:
-    """Genera un manifiesto por centro: ese centro completo es la prueba.
-
-    Los demás centros se reparten patient-wise entre entrenamiento y validación
-    en proporción 70:15 (re-normalizada).
-    """
     c = cfg or SplitConfig()
     _require_columns(subjects, ("subject_id", "site_id"))
     for site in sorted(subjects["site_id"].astype(str).unique()):
@@ -330,8 +230,6 @@ def leave_one_site_out(
 
 @dataclass
 class HierarchicalSplit:
-    """Resultado de la partición jerárquica obligatoria de la Fase 2."""
-
     patient_wise: SplitManifest
     site_wise: SplitManifest | None
     multicenter: bool
@@ -341,14 +239,6 @@ class HierarchicalSplit:
 def hierarchical_split(
     subjects: pd.DataFrame, cfg: SplitConfig | None = None
 ) -> HierarchicalSplit:
-    """Partición jerárquica: primero por paciente y, si es multicéntrico, por centro.
-
-    * Siempre genera la partición Patient-Wise 70/15/15 (vinculante para la
-      Fase 3).
-    * Si existe ``site_id`` con >= 3 centros, genera además la partición
-      Site-Wise (validación de generalización a centros no vistos).
-    * Ambos manifiestos se verifican con ``assert_disjoint_subjects``.
-    """
     c = cfg or SplitConfig()
     pw = patient_wise_split(subjects, c)
     assert_disjoint_subjects(pw)
@@ -366,25 +256,7 @@ def hierarchical_split(
     return HierarchicalSplit(pw, sw, multicenter, notes)
 
 
-# --------------------------------------------------------------------------
-# Aserciones de aislamiento
-# --------------------------------------------------------------------------
 def assert_disjoint_subjects(manifest: SplitManifest) -> SplitCertificate:
-    """Aserción criptográfica: intersección de sujetos entre particiones = vacío.
-
-    Comprueba, para cada par de particiones, que:
-
-    * la intersección de identificadores es el conjunto vacío;
-    * la intersección de las huellas SHA-256 (con sal) es el conjunto vacío;
-    * ningún sujeto figura dos veces dentro de una misma partición;
-    * las tres particiones son no vacías.
-
-    Returns:
-        ``SplitCertificate`` (con el sello SHA-256 del manifiesto).
-
-    Raises:
-        DataLeakageError: Ante cualquier violación.
-    """
     for name in PARTITIONS:
         ids = manifest.partitions.get(name, [])
         if not ids:
@@ -416,12 +288,6 @@ def assert_disjoint_subjects(manifest: SplitManifest) -> SplitCertificate:
 
 
 def assert_disjoint_sites(manifest: SplitManifest) -> None:
-    """Comprueba que ningún centro aparece en más de una partición (site-wise).
-
-    Raises:
-        DataLeakageError: Si un centro está en dos particiones o falta la
-            información de centro.
-    """
     if not manifest.subject_site:
         raise DataLeakageError("El manifiesto no contiene información de centro.")
     for a, b in combinations(PARTITIONS, 2):
@@ -432,19 +298,9 @@ def assert_disjoint_sites(manifest: SplitManifest) -> None:
             )
 
 
-# --------------------------------------------------------------------------
-# Ventanas y validación cruzada agrupada
-# --------------------------------------------------------------------------
 def make_window_grid(
     n_samples: int, fs: float, window_s: float, hop_s: float
 ) -> NDArray[np.int64]:
-    """Rejilla de ventanas ``(inicio, fin)`` dentro de **una** grabación.
-
-    Las ventanas pueden solaparse (``hop_s < window_s``); esto es inocuo solo
-    porque toda la grabación, y por tanto todas sus ventanas, pertenece a un
-    único sujeto y a una única partición. Nunca debe construirse una rejilla
-    que atraviese fronteras de sujetos o de particiones.
-    """
     win, hop = round(window_s * fs), round(hop_s * fs)
     if win <= 0 or hop <= 0:
         raise ValueError("window_s y hop_s deben ser positivos")
@@ -453,12 +309,6 @@ def make_window_grid(
 
 
 def assign_windows(windows: pd.DataFrame, manifest: SplitManifest) -> pd.DataFrame:
-    """Añade la columna ``partition`` a una tabla de ventanas por sujeto.
-
-    Raises:
-        DataLeakageError: Si hay sujetos ausentes del manifiesto o un sujeto
-            terminara en más de una partición.
-    """
     if "subject_id" not in windows.columns:
         raise ValueError("La tabla de ventanas requiere 'subject_id'")
     mapping = manifest.assignment()
@@ -474,7 +324,6 @@ def assign_windows(windows: pd.DataFrame, manifest: SplitManifest) -> pd.DataFra
 
 
 def assert_no_cross_partition_subjects(windows_with_partition: pd.DataFrame) -> None:
-    """Verifica que cada sujeto de la tabla pertenezca a una sola partición."""
     n_parts = windows_with_partition.groupby("subject_id")["partition"].nunique()
     bad = n_parts[n_parts > 1]
     if len(bad):
@@ -484,14 +333,6 @@ def assert_no_cross_partition_subjects(windows_with_partition: pd.DataFrame) -> 
 def subject_group_kfold(
     train_subjects: Sequence[str], k: int, seed: int
 ) -> list[tuple[set[str], set[str]]]:
-    """Pliegues de validación cruzada agrupados por sujeto dentro de train.
-
-    Sirve para el ajuste de hiperparámetros sin romper el aislamiento entre
-    sujetos (las ventanas de un mismo paciente nunca se dividen entre pliegues).
-
-    Returns:
-        Lista de tuplas ``(sujetos_entrenamiento_pliegue, sujetos_validación)``.
-    """
     if k < 2 or k > len(train_subjects):
         raise ValueError("k debe estar entre 2 y el número de sujetos")
     ordered = sorted(train_subjects, key=lambda s: _rank_key(s, seed))
@@ -499,26 +340,11 @@ def subject_group_kfold(
     return [(set(ordered) - f, f) for f in folds]
 
 
-# --------------------------------------------------------------------------
-# Ajuste de transformaciones únicamente con entrenamiento
-# --------------------------------------------------------------------------
 def fit_transform_partitions(
     features: pd.DataFrame,
     manifest: SplitManifest,
     feature_cols: Sequence[str],
 ) -> tuple[dict[str, pd.DataFrame], TrainOnlyRobustScaler]:
-    """Normaliza (mediana/IQR) ajustando solo con entrenamiento.
-
-    Args:
-        features: Tabla con ``subject_id`` y las columnas de características.
-        manifest: Manifiesto ya verificado (se re-verifica aquí).
-        feature_cols: Columnas a escalar.
-
-    Returns:
-        ``(particiones_transformadas, escalador)`` donde el escalador se ajustó
-        con las filas de ``train`` y se aplicó sin modificación a ``val`` y
-        ``test``.
-    """
     assert_disjoint_subjects(manifest)
     tab = assign_windows(features, manifest)
     train_rows = tab[tab["partition"] == "train"]
@@ -541,14 +367,6 @@ def assert_scaler_train_only(
     table_with_partition: pd.DataFrame,
     manifest: SplitManifest,
 ) -> None:
-    """Verifica la procedencia del escalador: solo sujetos de entrenamiento.
-
-    Recalcula la huella de los sujetos de ``train`` presentes en la tabla y la
-    compara con la registrada en el escalador durante el ajuste.
-
-    Raises:
-        DataLeakageError: Si la huella no coincide.
-    """
     train_ids = sorted(
         set(
             table_with_partition.loc[

@@ -1,20 +1,10 @@
 #!/usr/bin/env bash
-# Monta el Google Drive compartido de PulseDB en ~/AASIM_datos con flags
-# estables (evita RATE_LIMIT_EXCEEDED y caídas del montaje).
-#
-# Uso:
-#   bash scripts/fase2/montar_drive.sh
-#
-# Nota: la carpeta compartida solo da acceso a PulseDB_MIMIC y PulseDB_Vital.
-# El client_id compartido de rclone se retira en 2026; si deja de funcionar,
-# crear uno propio (https://rclone.org/drive/#making-your-own-client-id).
 set -euo pipefail
 
 export PATH="$HOME/.local/bin:$PATH"
 ROOT_ID="1-WKcJgO9lAjY2HBepRGDqyF3xjFADr8-"
 PUNTO="$HOME/AASIM_datos"
 
-# Si ya está montado, no duplicar.
 if mountpoint -q "$PUNTO" 2>/dev/null; then
   echo "El Drive ya está montado en $PUNTO."
   exit 0

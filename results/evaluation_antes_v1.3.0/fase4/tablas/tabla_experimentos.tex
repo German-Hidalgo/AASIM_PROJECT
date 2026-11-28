@@ -1,0 +1,40 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Reproducibilidad y trazabilidad}
+\label{tab:experimentos}
+\begin{tabular}{lr}
+\toprule
+Concepto & Valor \\
+\midrule
+Reproducible (misma semilla) & sí \\
+$|\Delta$MAE$|$ entre dos corridas & 0.00e+00 \\
+MAE por paciente, 5 semillas (media) & 18.81 \\
+MAE por paciente, 5 semillas (DE) & 0.08 \\
+Corridas registradas & 17 \\
+Alertas (git sucio / semilla) & 17 \\
+Commit de git & b2f40566 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Últimas corridas de la Fase 4 (registro append-only)}
+\label{tab:corridas}
+\begin{tabular}{lllll}
+\toprule
+Id & Paso & Semilla & Código & Commit \\
+\midrule
+exp-20261119T021533-2a737562 & reporte\_exp & 20260920 & 42d1ad00 & b2f40566 \\
+exp-20261119T022049-0ad6fb31 & curvas & 20260920 & 42d1ad00 & b2f40566 \\
+exp-20261119T022106-568b776f & validez\_tec & 20260920 & 42d1ad00 & b2f40566 \\
+exp-20261119T022256-672f0f0e & validez\_clin & 20260920 & 42d1ad00 & b2f40566 \\
+exp-20261119T022353-01e3da6f & explicabilidad & 20260920 & 42d1ad00 & b2f40566 \\
+exp-20261119T022454-b649d70a & riesgos & 20260920 & 42d1ad00 & b2f40566 \\
+exp-20261119T022454-d0b08b39 & tablas & 20260920 & 42d1ad00 & b2f40566 \\
+exp-20261119T022455-24791711 & tablas & 20260920 & 42d1ad00 & b2f40566 \\
+\bottomrule
+\end{tabular}
+\end{table}

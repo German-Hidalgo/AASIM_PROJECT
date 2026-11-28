@@ -1,0 +1,143 @@
+{
+  "declaracion_regulatoria": "Prueba de concepto académica. No apto para diagnóstico clínico.",
+  "decision_propuesta": "NO_GO",
+  "criterios": [
+    {
+      "criterio": "escalera_aprobo_modelo",
+      "color": "rojo",
+      "valor": null,
+      "bloqueante": true,
+      "fuente": "fase4",
+      "regla": "verde si la escalera eligió un escalón; rojo si ninguno cumplió"
+    },
+    {
+      "criterio": "mae_paciente_vs_dummy",
+      "color": "amarillo",
+      "valor": 0.9468141800608081,
+      "bloqueante": true,
+      "fuente": "fase4",
+      "regla": "verde <= 0.85x; amarillo <= 0.95x; rojo > 0.95x"
+    },
+    {
+      "criterio": "auc_hta_140_paciente",
+      "color": "rojo",
+      "valor": 0.590048878305552,
+      "bloqueante": true,
+      "fuente": "fase4",
+      "regla": "verde >= 0.70 y IC inf >= 0.60; amarillo >= 0.65; rojo < 0.65"
+    },
+    {
+      "criterio": "privacidad_ids",
+      "color": "rojo",
+      "valor": 2,
+      "bloqueante": true,
+      "fuente": "fase4",
+      "regla": "verde 0; rojo > 0"
+    },
+    {
+      "criterio": "reproducibilidad",
+      "color": "verde",
+      "valor": true,
+      "bloqueante": true,
+      "fuente": "fase4",
+      "regla": "verde sí; rojo no"
+    },
+    {
+      "criterio": "cobertura_intervalo_90",
+      "color": "pendiente",
+      "valor": null,
+      "bloqueante": false,
+      "fuente": "fase4",
+      "regla": "verde 0.85-0.95; amarillo 0.80-0.97; rojo fuera"
+    },
+    {
+      "criterio": "disparidad_mae",
+      "color": "verde",
+      "valor": 1.1793553650517632,
+      "bloqueante": false,
+      "fuente": "fase4",
+      "regla": "verde <= 1.25; amarillo <= 1.5; rojo > 1.5"
+    },
+    {
+      "criterio": "igualdad_oportunidad",
+      "color": "amarillo",
+      "valor": 0.1470588235294118,
+      "bloqueante": false,
+      "fuente": "fase4",
+      "regla": "verde <= 0.10; amarillo <= 0.20; rojo > 0.20"
+    },
+    {
+      "criterio": "test_evaluado",
+      "color": "pendiente",
+      "valor": null,
+      "bloqueante": true,
+      "fuente": "fase5",
+      "regla": "test congelado evaluado una vez (existe test_final.json sin reevaluacion_forzada)"
+    },
+    {
+      "criterio": "kappa_3clases_test",
+      "color": "pendiente",
+      "valor": null,
+      "bloqueante": false,
+      "fuente": "fase5",
+      "regla": {
+        "verde": 0.6,
+        "amarillo": 0.4
+      }
+    },
+    {
+      "criterio": "tasa_cruce_grave_test",
+      "color": "pendiente",
+      "valor": null,
+      "bloqueante": true,
+      "fuente": "fase5",
+      "regla": {
+        "verde_max": 0.02,
+        "amarillo_max": 0.05
+      }
+    },
+    {
+      "criterio": "estratos_problema_test",
+      "color": "pendiente",
+      "valor": null,
+      "bloqueante": false,
+      "fuente": "fase5",
+      "regla": {
+        "verde_max": 0,
+        "amarillo_max": 1
+      }
+    },
+    {
+      "criterio": "discrepancia_parametros",
+      "color": "verde",
+      "valor": false,
+      "bloqueante": true,
+      "fuente": "fase5",
+      "regla": "artefacto y Fase 4 usan los mismos cortes"
+    }
+  ],
+  "motivos": [
+    "escalera_aprobo_modelo (BLOQUEANTE) en rojo (valor: None)",
+    "mae_paciente_vs_dummy (BLOQUEANTE) en amarillo (valor: 0.9468141800608081)",
+    "auc_hta_140_paciente (BLOQUEANTE) en rojo (valor: 0.590048878305552)",
+    "privacidad_ids (BLOQUEANTE) en rojo (valor: 2)",
+    "cobertura_intervalo_90 (no bloqueante) en pendiente (valor: None)",
+    "igualdad_oportunidad (no bloqueante) en amarillo (valor: 0.1470588235294118)",
+    "test_evaluado (BLOQUEANTE) en pendiente (valor: None)",
+    "kappa_3clases_test (no bloqueante) en pendiente (valor: None)",
+    "tasa_cruce_grave_test (BLOQUEANTE) en pendiente (valor: None)",
+    "estratos_problema_test (no bloqueante) en pendiente (valor: None)",
+    "Decisión propuesta: NO_GO. Techo regulatorio: sandbox de investigación (replay, modo sombra); nunca uso clínico."
+  ],
+  "hash_evidencia": "426f0f50f5cb0145aab748f0340b107b8fd54d5955b864d692d37e2506b89084",
+  "archivos_evidencia": {
+    "resumen_fase4.json": "3bd1ebf46edd61dfc8f76b5a31861e298317381ef0dbbc999afc031931c1b190",
+    "riesgos.json": "626ce0e7d9da183c524279eab70d2ddf6995a625ef317a3534f156637adce741",
+    "estratificacion.json": "e48f0cbacf510c69ee4cd6d0fcc26912b996f30ee1e114d5a86ee665ab05af54",
+    "clasificacion.json": "31453db94e5045462d488cf8e32bc3497401959c69aeed843e37b46e5c899524"
+  },
+  "version_reglas": "1.0",
+  "estado": "PROPUESTA",
+  "techo_regulatorio": "sandbox de investigación (replay, modo sombra); nunca uso clínico",
+  "motivo_estado": "la firma no cita el hash de evidencia vigente"
+}

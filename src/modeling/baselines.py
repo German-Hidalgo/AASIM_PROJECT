@@ -1,18 +1,3 @@
-# =====================================================================
-# FASE 3 | Bloque 6: Modelos base y pruebas de fuga (AASIM)
-# ---------------------------------------------------------------------
-# Baselines interpretables para una referencia honesta antes de los
-# modelos avanzados:
-#   * regresión: Dummy (media), Ridge, SVR;
-#   * clasificación: Dummy, Regresión Logística, Naive Bayes, SVM.
-# Además ejecuta las **pruebas de fuga** con Random Forest:
-#   * split aleatorio (fugado, ventanas del mismo sujeto en train y val);
-#   * split por sujeto (honesto);
-#   * label-shuffle (control: sin relación señal-objetivo).
-# Se ajustan SOLO con ``train`` y se evalúan sobre ``val``.
-# Responsable: Rocha (ingeniería TI); lectura clínica: Buitrago.
-# =====================================================================
-
 from __future__ import annotations
 
 import argparse
@@ -30,20 +15,6 @@ from src.modeling.config import SEMILLA_DEFAULT, ConfigFase3
 
 @dataclass(frozen=True)
 class ResultadoModelo:
-    """Resultado trazable de un modelo entrenado y evaluado.
-
-    Attributes:
-        nombre: Identificador del modelo.
-        tarea: ``regresion`` o ``clasificacion``.
-        metrica_principal: Nombre de la métrica principal.
-        valor: Valor de la métrica principal.
-        metricas: Compendio de métricas (adicionales).
-        n_train: Número de ventanas de entrenamiento.
-        n_val: Número de ventanas de validación.
-        params: Hiperparámetros usados.
-        semilla: Semilla de la corrida.
-    """
-
     nombre: str
     tarea: str
     metrica_principal: str
@@ -56,12 +27,6 @@ class ResultadoModelo:
 
 
 def modelos_baseline(tarea: str) -> dict[str, Any]:
-    """Devuelve los estimadores base sin entrenar para la ``tarea`` indicada.
-
-    Returns:
-        Dict ``nombre -> clase`` (instanciado con ``random_state=semilla`` se
-        hace en ``entrenar_baselines`` para mantener una semilla única).
-    """
     from sklearn.dummy import DummyClassifier, DummyRegressor
     from sklearn.linear_model import LogisticRegression, Ridge
     from sklearn.naive_bayes import GaussianNB
@@ -95,16 +60,6 @@ def _split_train_val(
 def preparar_target(
     abt: pd.DataFrame, target: str, tarea: str
 ) -> tuple[pd.DataFrame, str]:
-    """Devuelve una ABT con el target listo para la tarea.
-
-    En ``clasificacion`` el target continuo (PAS) se discretiza a 3 clases
-    (normotenso/elevada/hipertensa) mediante
-    ``src.modeling.classification.construir_clases`` y se devuelve en una
-    columna nueva ``_clase``. En ``regresion`` se usa el target original.
-
-    Returns:
-        ``(abt_copia, nombre_columna_target)``.
-    """
     abt2 = abt.copy()
     if tarea == "clasificacion":
         from src.modeling.classification import construir_clases
@@ -120,14 +75,6 @@ def entrenar_baselines(
     tarea: str,
     semilla: int = SEMILLA_DEFAULT,
 ) -> list[ResultadoModelo]:
-    """Entrena y evalúa los baselines sobre train/val.
-
-    Cada modelo se ajusta con imputación de mediana + escalado robusto
-    aprendidos SOLO con train (en ``src.modeling.pipeline``).
-
-    Returns:
-        Lista de ``ResultadoModelo`` (una por modelo).
-    """
     from src.modeling.pipeline import ajustar, construir_pipeline, transformar
     from src.modeling.validation import metricas_clasificacion, metricas_regresion
 
@@ -136,9 +83,9 @@ def entrenar_baselines(
     pipe = construir_pipeline(tuple(col_features))
     pipe = ajustar(pipe, train[col_features].assign(_subj=train["subject_id"]))
     Xtr = transformar(pipe, train[col_features])
-    ytr = train[target_uso].to_numpy(dtype=float)
+    ytr = train[target_uso].to_numpy() if tarea == "clasificacion" else train[target_uso].to_numpy(dtype=float)
     Xva = transformar(pipe, val[col_features])
-    yva = val[target_uso].to_numpy(dtype=float)
+    yva = val[target_uso].to_numpy() if tarea == "clasificacion" else val[target_uso].to_numpy(dtype=float)
 
     resultados: list[ResultadoModelo] = []
     for nombre, est_fabrica in modelos_baseline(tarea).items():
@@ -170,7 +117,6 @@ def entrenar_baselines(
 
 
 def _parametros_publicos(est: Any) -> dict[str, Any]:
-    """Extrae los parámetros del estimador compatibles con JSON."""
     if not hasattr(est, "get_params"):
         return {}
     try:
@@ -179,29 +125,16 @@ def _parametros_publicos(est: Any) -> dict[str, Any]:
             k: (str(v) if not isinstance(v, (int, float, str, bool, type(None))) else v)
             for k, v in p.items()
         }
-    except Exception:  # pragma: no cover - defensivo  # noqa: BLE001
+    except Exception:  # pragma: no cover  # noqa: BLE001
         return {}
 
 
-# --------------------------------------------------------------------------
-# Pruebas de fuga (Bloque 6): split aleatorio vs por sujeto vs shuffle
-# --------------------------------------------------------------------------
 def pruebas_fuga_modelo(
     abt: pd.DataFrame,
     target: str,
     semilla: int = SEMILLA_DEFAULT,
     n_estimators: int = 100,
 ) -> dict[str, Any]:
-    """Compara RF bajo tres diseños para evidenciar la fuga.
-
-    La brecha entre split aleatorio (fugado) y split por sujeto cuantifica
-    cuánto del rendimiento aparente venía de reconocer al paciente. El
-    label-shuffle debe quedar al nivel del Dummy (o peor).
-
-    Returns:
-        Dict con ``mae_por_diseño`` (mean de folds?) — aquí se usa un solo
-        hold-out patient-wise sobre el 15 % de sujetos de ``train``.
-    """
     from sklearn.ensemble import RandomForestRegressor
 
     from src.modeling.pipeline import ajustar, construir_pipeline, transformar
@@ -210,21 +143,24 @@ def pruebas_fuga_modelo(
     train = abt[abt["split"] == "train"].copy()
     col_features = sorted(c for c in abt.columns if c.startswith("feat_"))
 
-    # Hold-out patient-wise interno: 15 % de sujetos no vuelven a entrenar.
     sujetos = sorted(train["subject_id"].unique())
     rng.shuffle(sujetos)
     n_val = max(1, round(0.15 * len(sujetos)))
     val_sujetos = set(sujetos[:n_val])
     tr_sujetos = set(sujetos[n_val:])
 
-    def preparar(sub: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    def preparar_par(
+        sub_tr: pd.DataFrame, sub_va: pd.DataFrame
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         pipe = ajustar(
             construir_pipeline(tuple(col_features)),
-            sub[col_features].assign(_subj=sub["subject_id"]),
+            sub_tr[col_features].assign(_subj=sub_tr["subject_id"]),
         )
-        X = transformar(pipe, sub[col_features]).to_numpy(dtype=float)
-        y = sub[target].to_numpy(dtype=float)
-        return X, y
+        Xtr = transformar(pipe, sub_tr[col_features]).to_numpy(dtype=float)
+        ytr = sub_tr[target].to_numpy(dtype=float)
+        Xva = transformar(pipe, sub_va[col_features]).to_numpy(dtype=float)
+        yva = sub_va[target].to_numpy(dtype=float)
+        return Xtr, ytr, Xva, yva
 
     def mae(Xtr, ytr, Xva, yva) -> float:
         m = RandomForestRegressor(
@@ -233,19 +169,16 @@ def pruebas_fuga_modelo(
         m.fit(Xtr, ytr)
         return float(np.mean(np.abs(m.predict(Xva) - yva)))
 
-    # Diseño 1: split ALEATORIO de ventanas (fugado).
     train_sh = train.sample(frac=1.0, random_state=rng).reset_index(drop=True)
     n_tr = round(0.85 * len(train_sh))
-    Xtr1, ytr1 = preparar(train_sh.iloc[:n_tr])
-    Xva1, yva1 = preparar(train_sh.iloc[n_tr:])
+    Xtr1, ytr1, Xva1, yva1 = preparar_par(train_sh.iloc[:n_tr], train_sh.iloc[n_tr:])
     mae_aleatorio = mae(Xtr1, ytr1, Xva1, yva1)
 
-    # Diseño 2: split POR SUJETO (honesto).
-    Xtr2, ytr2 = preparar(train[train["subject_id"].isin(tr_sujetos)])
-    Xva2, yva2 = preparar(train[train["subject_id"].isin(val_sujetos)])
+    df_tr2 = train[train["subject_id"].isin(tr_sujetos)]
+    df_va2 = train[train["subject_id"].isin(val_sujetos)]
+    Xtr2, ytr2, Xva2, yva2 = preparar_par(df_tr2, df_va2)
     mae_sujeto = mae(Xtr2, ytr2, Xva2, yva2)
 
-    # Diseño 3: label-shuffle (sin relación señal-objetivo).
     m = RandomForestRegressor(
         n_estimators=n_estimators, random_state=semilla, n_jobs=-1
     )
@@ -267,7 +200,6 @@ def pruebas_fuga_modelo(
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI: entrena baselines + pruebas de fuga y guarda CSV/JSON."""
     p = argparse.ArgumentParser(description="FASE 3 - Bloque 6: baselines y fuga")
     p.add_argument("--abt-dir", type=Path, default=None)
     p.add_argument("--target", type=str, default="sbp_mmhg")
@@ -314,7 +246,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def json_fuga(fuga: dict[str, Any]) -> str:
-    """Formateo legible de las pruebas de fuga."""
     from json import dumps
 
     return dumps(fuga, indent=2, ensure_ascii=False)

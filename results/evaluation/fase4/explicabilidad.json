@@ -1,0 +1,990 @@
+{
+  "declaracion_regulatoria": "Prueba de concepto académica. No apto para diagnóstico clínico.",
+  "escalon": "4_lightgbm_regularizado",
+  "origen_seleccion": "por_defecto_ninguno_cumplio",
+  "definicion_critico": "|error| > 15.0 mmHg o cruce >=140 vs <120",
+  "q_90": 37.85551853176729,
+  "corte_operativo_140": 119.62313236011218,
+  "test": "pendiente: corra --fase 3 --pasos cierre",
+  "criticos": {
+    "dev": {
+      "tasas": {
+        "tasa_ventana": {
+          "est": 0.5333957187975201,
+          "li": 0.5002925620110168,
+          "ls": 0.5659030832044912
+        },
+        "tasa_paciente": {
+          "est": 0.5262933912638975,
+          "li": 0.49257549796360606,
+          "ls": 0.5571504491048903
+        },
+        "frac_pacientes_con_alguno": {
+          "est": 0.9256594724220624,
+          "li": 0.8992805755395683,
+          "ls": 0.9496402877697842
+        }
+      },
+      "error_vs_pas": [
+        {
+          "pas_real_desde": 50,
+          "error_medio": 68.90171359576611,
+          "n": 2,
+          "n_pacientes": 2
+        },
+        {
+          "pas_real_desde": 60,
+          "error_medio": 59.84711858584614,
+          "n": 30,
+          "n_pacientes": 15
+        },
+        {
+          "pas_real_desde": 70,
+          "error_medio": 49.3424686331106,
+          "n": 125,
+          "n_pacientes": 35
+        },
+        {
+          "pas_real_desde": 80,
+          "error_medio": 38.93517396355841,
+          "n": 389,
+          "n_pacientes": 107
+        },
+        {
+          "pas_real_desde": 90,
+          "error_medio": 28.22424603229785,
+          "n": 884,
+          "n_pacientes": 176
+        },
+        {
+          "pas_real_desde": 100,
+          "error_medio": 17.82119343323357,
+          "n": 1174,
+          "n_pacientes": 235
+        },
+        {
+          "pas_real_desde": 110,
+          "error_medio": 8.29092725514415,
+          "n": 1245,
+          "n_pacientes": 250
+        },
+        {
+          "pas_real_desde": 120,
+          "error_medio": -0.01892744475497108,
+          "n": 1226,
+          "n_pacientes": 271
+        },
+        {
+          "pas_real_desde": 130,
+          "error_medio": -8.453946208677614,
+          "n": 1166,
+          "n_pacientes": 257
+        },
+        {
+          "pas_real_desde": 140,
+          "error_medio": -18.247710797896325,
+          "n": 972,
+          "n_pacientes": 216
+        },
+        {
+          "pas_real_desde": 150,
+          "error_medio": -27.085605043490666,
+          "n": 732,
+          "n_pacientes": 161
+        },
+        {
+          "pas_real_desde": 160,
+          "error_medio": -36.29254200868296,
+          "n": 402,
+          "n_pacientes": 104
+        },
+        {
+          "pas_real_desde": 170,
+          "error_medio": -44.59700619290399,
+          "n": 111,
+          "n_pacientes": 51
+        },
+        {
+          "pas_real_desde": 180,
+          "error_medio": -54.7296741756661,
+          "n": 43,
+          "n_pacientes": 24
+        },
+        {
+          "pas_real_desde": 190,
+          "error_medio": -63.145356291126575,
+          "n": 32,
+          "n_pacientes": 13
+        },
+        {
+          "pas_real_desde": 200,
+          "error_medio": -65.93441776085382,
+          "n": 6,
+          "n_pacientes": 3
+        },
+        {
+          "pas_real_desde": 210,
+          "error_medio": -78.4067780532069,
+          "n": 5,
+          "n_pacientes": 2
+        },
+        {
+          "pas_real_desde": 230,
+          "error_medio": -104.61932736664313,
+          "n": 3,
+          "n_pacientes": 1
+        },
+        {
+          "pas_real_desde": 240,
+          "error_medio": -113.42156547672549,
+          "n": 2,
+          "n_pacientes": 1
+        }
+      ]
+    }
+  },
+  "equidad": {
+    "dev": {
+      "subgrupos": {
+        "sexo": {
+          "F": {
+            "n_pacientes": 185,
+            "estado": "ok",
+            "mae": 18.75660745287874,
+            "sesgo": 0.11426190115175829,
+            "cobertura": 0.9006746985880725,
+            "n_hta": 45,
+            "sensibilidad": 0.8888888888888888,
+            "especificidad": 0.20714285714285716,
+            "mae_ic": {
+              "est": 18.75660745287874,
+              "li": 17.382647363161126,
+              "ls": 20.1821984073046
+            }
+          },
+          "M": {
+            "n_pacientes": 232,
+            "estado": "ok",
+            "mae": 18.54263874129636,
+            "sesgo": 0.41267144610527384,
+            "cobertura": 0.9035696233048699,
+            "n_hta": 56,
+            "sensibilidad": 0.9107142857142857,
+            "especificidad": 0.17045454545454544,
+            "mae_ic": {
+              "est": 18.542638741296358,
+              "li": 17.24023912513269,
+              "ls": 20.11846363173904
+            }
+          }
+        },
+        "edad": {
+          "40-60": {
+            "n_pacientes": 142,
+            "estado": "ok",
+            "mae": 18.004055023807613,
+            "sesgo": -0.43853934330528876,
+            "cobertura": 0.919398835211486,
+            "n_hta": 33,
+            "sensibilidad": 0.9696969696969697,
+            "especificidad": 0.11926605504587157,
+            "mae_ic": {
+              "est": 18.004055023807613,
+              "li": 16.425113744934905,
+              "ls": 19.67051365441716
+            }
+          },
+          "60-75": {
+            "n_pacientes": 146,
+            "estado": "ok",
+            "mae": 18.767752061928118,
+            "sesgo": 0.4494794266614739,
+            "cobertura": 0.903419733950073,
+            "n_hta": 34,
+            "sensibilidad": 0.8235294117647058,
+            "especificidad": 0.21428571428571427,
+            "mae_ic": {
+              "est": 18.767752061928118,
+              "li": 17.132310947850403,
+              "ls": 20.439885708720322
+            }
+          },
+          "<40": {
+            "n_pacientes": 46,
+            "estado": "ok",
+            "mae": 17.271066349295833,
+            "sesgo": 3.4485149628358935,
+            "cobertura": 0.9046953905833789,
+            "n_hta": 6,
+            "sensibilidad": null,
+            "especificidad": 0.35,
+            "mae_ic": {
+              "est": 17.271066349295833,
+              "li": 14.15856275304675,
+              "ls": 20.611903191375497
+            }
+          },
+          ">=75": {
+            "n_pacientes": 83,
+            "estado": "ok",
+            "mae": 20.249733738235264,
+            "sesgo": -0.5434321761948975,
+            "cobertura": 0.8696755195415193,
+            "n_hta": 28,
+            "sensibilidad": 1.0,
+            "especificidad": 0.14545454545454545,
+            "mae_ic": {
+              "est": 20.249733738235264,
+              "li": 17.67099882353412,
+              "ls": 23.164195250514457
+            }
+          }
+        },
+        "fuente": {
+          "MIMIC (UCI)": {
+            "n_pacientes": 205,
+            "estado": "ok",
+            "mae": 18.776359411487118,
+            "sesgo": -0.034996682838984945,
+            "cobertura": 0.8905365449894661,
+            "n_hta": 54,
+            "sensibilidad": 0.8888888888888888,
+            "especificidad": 0.18543046357615894,
+            "mae_ic": {
+              "est": 18.776359411487118,
+              "li": 17.17260953298444,
+              "ls": 20.42540607056997
+            }
+          },
+          "VitalDB (quirófano)": {
+            "n_pacientes": 212,
+            "estado": "ok",
+            "mae": 18.50335324249275,
+            "sesgo": 0.5851535244881637,
+            "cobertura": 0.9136461326541634,
+            "n_hta": 47,
+            "sensibilidad": 0.9148936170212766,
+            "especificidad": 0.18787878787878787,
+            "mae_ic": {
+              "est": 18.50335324249275,
+              "li": 17.283160667576745,
+              "ls": 19.684803812550268
+            }
+          }
+        },
+        "estrato_pas": {
+          "120-140": {
+            "n_pacientes": 132,
+            "estado": "ok",
+            "mae": 11.737807560907857,
+            "sesgo": -4.339071191128813,
+            "cobertura": 0.9834155238700694,
+            "n_hta": 0,
+            "sensibilidad": null,
+            "especificidad": 0.09848484848484848,
+            "mae_ic": {
+              "est": 11.737807560907857,
+              "li": 10.808941211109316,
+              "ls": 12.644310676818003
+            }
+          },
+          "<120": {
+            "n_pacientes": 184,
+            "estado": "ok",
+            "mae": 19.71647464713997,
+            "sesgo": 17.239809206870138,
+            "cobertura": 0.8860512339266312,
+            "n_hta": 0,
+            "sensibilidad": null,
+            "especificidad": 0.25,
+            "mae_ic": {
+              "est": 19.716474647139975,
+              "li": 18.155171336799977,
+              "ls": 21.381047135818914
+            }
+          },
+          ">=140": {
+            "n_pacientes": 101,
+            "estado": "ok",
+            "mae": 25.689531026234953,
+            "sesgo": -24.579101679461424,
+            "cobertura": 0.8258286698235043,
+            "n_hta": 101,
+            "sensibilidad": 0.900990099009901,
+            "especificidad": null,
+            "mae_ic": {
+              "est": 25.689531026234953,
+              "li": 23.86969260806734,
+              "ls": 27.66087154771031
+            }
+          }
+        },
+        "estado_hta": {
+          "HTA": {
+            "n_pacientes": 101,
+            "estado": "ok",
+            "mae": 25.689531026234953,
+            "sesgo": -24.579101679461424,
+            "cobertura": 0.8258286698235043,
+            "n_hta": 101,
+            "sensibilidad": 0.900990099009901,
+            "especificidad": null,
+            "mae_ic": {
+              "est": 25.689531026234953,
+              "li": 23.86969260806734,
+              "ls": 27.66087154771031
+            }
+          },
+          "no HTA": {
+            "n_pacientes": 316,
+            "estado": "ok",
+            "mae": 16.383613712384786,
+            "sesgo": 8.225846508971843,
+            "cobertura": 0.9267223930169282,
+            "n_hta": 0,
+            "sensibilidad": null,
+            "especificidad": 0.18670886075949367,
+            "mae_ic": {
+              "est": 16.383613712384786,
+              "li": 15.319684716536159,
+              "ls": 17.44728026412813
+            }
+          }
+        }
+      },
+      "criterios": {
+        "sexo": {
+          "n_grupos_validos": 2,
+          "cociente_disparidad": 1.0115392806044292,
+          "cumple_disparidad": true,
+          "diferencia_igualdad_oportunidad": 0.02182539682539686,
+          "cumple_igualdad_oportunidad": true,
+          "entra_en_criterio": true
+        },
+        "edad": {
+          "n_grupos_validos": 4,
+          "cociente_disparidad": 1.1724657487093075,
+          "cumple_disparidad": true,
+          "diferencia_igualdad_oportunidad": 0.17647058823529416,
+          "cumple_igualdad_oportunidad": false,
+          "entra_en_criterio": true
+        },
+        "fuente": {
+          "n_grupos_validos": 2,
+          "cociente_disparidad": 1.014754415884328,
+          "cumple_disparidad": true,
+          "diferencia_igualdad_oportunidad": 0.026004728132387744,
+          "cumple_igualdad_oportunidad": true,
+          "entra_en_criterio": true
+        },
+        "estrato_pas": {
+          "n_grupos_validos": 3,
+          "cociente_disparidad": 2.1886140910839744,
+          "cumple_disparidad": false,
+          "entra_en_criterio": false
+        },
+        "estado_hta": {
+          "n_grupos_validos": 2,
+          "cociente_disparidad": 1.568001509142979,
+          "cumple_disparidad": false,
+          "entra_en_criterio": false
+        }
+      },
+      "resumen": {
+        "max_cociente_disparidad": 1.1724657487093075,
+        "max_diferencia_igualdad_oportunidad": 0.17647058823529416,
+        "cumple_disparidad": true,
+        "cumple_igualdad_oportunidad": false,
+        "nota_estrato_pas": "La disparidad por nivel de PAS es esperable en regresión; se informa aparte."
+      }
+    }
+  },
+  "perfil_criticos": [
+    {
+      "variable": "feat_ppg_amp_picos_media",
+      "smd": -0.21209702428073135,
+      "marcada": true
+    },
+    {
+      "variable": "feat_pat_pie_sd_ms",
+      "smd": 0.2017844022104525,
+      "marcada": true
+    },
+    {
+      "variable": "feat_ppg_asimetria",
+      "smd": -0.19986262894988552,
+      "marcada": false
+    },
+    {
+      "variable": "feat_ppg_amp_picos_sd",
+      "smd": 0.14637254617477977,
+      "marcada": false
+    },
+    {
+      "variable": "feat_hrv_mean_nn_ms",
+      "smd": -0.11673507288287796,
+      "marcada": false
+    },
+    {
+      "variable": "feat_ppg_curtosis",
+      "smd": -0.1141168169764907,
+      "marcada": false
+    },
+    {
+      "variable": "feat_ecg_rms",
+      "smd": 0.10703529546042384,
+      "marcada": false
+    },
+    {
+      "variable": "feat_ppg_rms",
+      "smd": -0.09973035607677233,
+      "marcada": false
+    },
+    {
+      "variable": "age",
+      "smd": 0.09212961925522241,
+      "marcada": false
+    },
+    {
+      "variable": "feat_demo_edad",
+      "smd": 0.09212961925522241,
+      "marcada": false
+    },
+    {
+      "variable": "feat_ppg_intervalo_picos_sd_ms",
+      "smd": 0.08160147967153346,
+      "marcada": false
+    },
+    {
+      "variable": "feat_ecg_freq_media_hz",
+      "smd": -0.06646246298209132,
+      "marcada": false
+    },
+    {
+      "variable": "feat_hrv_apen",
+      "smd": 0.06112596671165264,
+      "marcada": false
+    },
+    {
+      "variable": "feat_qt_interval_ms",
+      "smd": -0.05966522371935736,
+      "marcada": false
+    },
+    {
+      "variable": "feat_dvdt_max",
+      "smd": -0.05770506295661771,
+      "marcada": false
+    },
+    {
+      "variable": "feat_r_amplitude_mv",
+      "smd": 0.051163778214417824,
+      "marcada": false
+    },
+    {
+      "variable": "feat_hrv_rmssd_ms",
+      "smd": 0.05102570002420258,
+      "marcada": false
+    },
+    {
+      "variable": "feat_ppg_freq_media_hz",
+      "smd": -0.04965154900576592,
+      "marcada": false
+    },
+    {
+      "variable": "feat_ecg_curtosis",
+      "smd": -0.049414860291011345,
+      "marcada": false
+    },
+    {
+      "variable": "feat_s_depth_mv",
+      "smd": 0.048850619397122395,
+      "marcada": false
+    },
+    {
+      "variable": "feat_hrv_pnn50_pct",
+      "smd": 0.04750044785410591,
+      "marcada": false
+    },
+    {
+      "variable": "feat_hrv_hf_ms2",
+      "smd": 0.044306977867166496,
+      "marcada": false
+    },
+    {
+      "variable": "feat_ecg_asimetria",
+      "smd": 0.0437812762118075,
+      "marcada": false
+    },
+    {
+      "variable": "feat_t_amplitude_mv",
+      "smd": 0.04367481150211555,
+      "marcada": false
+    },
+    {
+      "variable": "feat_hrv_lf_ms2",
+      "smd": 0.03815873395621729,
+      "marcada": false
+    },
+    {
+      "variable": "feat_pat_n_latidos",
+      "smd": 0.035015152872444576,
+      "marcada": false
+    },
+    {
+      "variable": "feat_ecg_amp_picos_sd",
+      "smd": 0.0334736732724897,
+      "marcada": false
+    },
+    {
+      "variable": "feat_qtc_fridericia_ms",
+      "smd": -0.03278170776628169,
+      "marcada": false
+    },
+    {
+      "variable": "feat_ecg_cruces_cero_por_s",
+      "smd": 0.030964056261114946,
+      "marcada": false
+    },
+    {
+      "variable": "feat_pat_pie_media_ms",
+      "smd": 0.02963850564119662,
+      "marcada": false
+    },
+    {
+      "variable": "source==VitalDB",
+      "smd": 0.02857422401235089,
+      "marcada": false
+    },
+    {
+      "variable": "feat_hrv_sdnn_ms",
+      "smd": 0.027912760101184618,
+      "marcada": false
+    },
+    {
+      "variable": "feat_hrv_lf_hf",
+      "smd": -0.023417855193634412,
+      "marcada": false
+    },
+    {
+      "variable": "feat_demo_sexo_m",
+      "smd": -0.020000465509116692,
+      "marcada": false
+    },
+    {
+      "variable": "biological_sex==F",
+      "smd": 0.020000465509116692,
+      "marcada": false
+    },
+    {
+      "variable": "feat_pr_interval_ms",
+      "smd": -0.019035747644667745,
+      "marcada": false
+    },
+    {
+      "variable": "feat_pat_valida",
+      "smd": -0.010045920264980681,
+      "marcada": false
+    },
+    {
+      "variable": "feat_hrv_sampen",
+      "smd": -0.009821643766686346,
+      "marcada": false
+    },
+    {
+      "variable": "feat_st_deviation_mv",
+      "smd": 0.00951675334604247,
+      "marcada": false
+    },
+    {
+      "variable": "feat_qrs_duration_ms",
+      "smd": 0.0008153562786186139,
+      "marcada": false
+    }
+  ],
+  "explicacion_local": {
+    "frecuencia_top3": [
+      {
+        "variable": "feat_ppg_curtosis",
+        "veces": 1914,
+        "frac": 0.13991228070175438
+      },
+      {
+        "variable": "feat_ecg_cruces_cero_por_s",
+        "veces": 1453,
+        "frac": 0.10621345029239766
+      },
+      {
+        "variable": "feat_demo_edad",
+        "veces": 1394,
+        "frac": 0.10190058479532164
+      },
+      {
+        "variable": "feat_qtc_fridericia_ms",
+        "veces": 1123,
+        "frac": 0.0820906432748538
+      },
+      {
+        "variable": "feat_qt_interval_ms",
+        "veces": 905,
+        "frac": 0.06615497076023392
+      },
+      {
+        "variable": "feat_ppg_asimetria",
+        "veces": 893,
+        "frac": 0.06527777777777778
+      },
+      {
+        "variable": "feat_pr_interval_ms",
+        "veces": 810,
+        "frac": 0.05921052631578947
+      },
+      {
+        "variable": "feat_hrv_apen",
+        "veces": 748,
+        "frac": 0.054678362573099416
+      },
+      {
+        "variable": "feat_ppg_freq_media_hz",
+        "veces": 564,
+        "frac": 0.0412280701754386
+      },
+      {
+        "variable": "feat_ecg_freq_media_hz",
+        "veces": 497,
+        "frac": 0.036330409356725143
+      },
+      {
+        "variable": "feat_hrv_mean_nn_ms",
+        "veces": 437,
+        "frac": 0.03194444444444444
+      },
+      {
+        "variable": "feat_ecg_curtosis",
+        "veces": 340,
+        "frac": 0.024853801169590642
+      },
+      {
+        "variable": "feat_st_deviation_mv",
+        "veces": 329,
+        "frac": 0.024049707602339182
+      },
+      {
+        "variable": "feat_ppg_amp_picos_sd",
+        "veces": 303,
+        "frac": 0.022149122807017543
+      },
+      {
+        "variable": "feat_dvdt_max",
+        "veces": 298,
+        "frac": 0.02178362573099415
+      },
+      {
+        "variable": "feat_ppg_rms",
+        "veces": 240,
+        "frac": 0.017543859649122806
+      },
+      {
+        "variable": "feat_t_amplitude_mv",
+        "veces": 221,
+        "frac": 0.01615497076023392
+      },
+      {
+        "variable": "feat_qrs_duration_ms",
+        "veces": 220,
+        "frac": 0.01608187134502924
+      },
+      {
+        "variable": "feat_hrv_sdnn_ms",
+        "veces": 212,
+        "frac": 0.015497076023391813
+      },
+      {
+        "variable": "feat_ppg_amp_picos_media",
+        "veces": 190,
+        "frac": 0.013888888888888888
+      }
+    ],
+    "ejemplos": [
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 19,
+        "error": -43.37290966826785,
+        "top3": [
+          "feat_ecg_cruces_cero_por_s",
+          "feat_ppg_amp_picos_sd",
+          "feat_ppg_curtosis"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 39,
+        "error": -16.75373679298488,
+        "top3": [
+          "feat_dvdt_max",
+          "feat_pat_pie_sd_ms",
+          "feat_demo_edad"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 60,
+        "error": -38.405537288385574,
+        "top3": [
+          "feat_demo_edad",
+          "feat_ppg_curtosis",
+          "feat_dvdt_max"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 152,
+        "error": -23.372021085613497,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_qt_interval_ms",
+          "feat_demo_edad"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 213,
+        "error": -28.771058344831005,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_hrv_mean_nn_ms",
+          "feat_qt_interval_ms"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 244,
+        "error": -39.99065698818312,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_qt_interval_ms",
+          "feat_hrv_apen"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 281,
+        "error": -35.51880246525613,
+        "top3": [
+          "feat_hrv_sdnn_ms",
+          "feat_hrv_apen",
+          "feat_dvdt_max"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 302,
+        "error": -43.87449165560494,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_ppg_amp_picos_sd",
+          "feat_qt_interval_ms"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 323,
+        "error": -43.99443989623924,
+        "top3": [
+          "feat_qtc_fridericia_ms",
+          "feat_ppg_curtosis",
+          "feat_qt_interval_ms"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 334,
+        "error": -55.185864651628776,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_qtc_fridericia_ms",
+          "feat_ecg_curtosis"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 355,
+        "error": -37.014065331757934,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_qt_interval_ms",
+          "feat_demo_edad"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 362,
+        "error": -52.197944621460735,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_hrv_apen",
+          "feat_qt_interval_ms"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 404,
+        "error": -46.92839149099561,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_ecg_curtosis",
+          "feat_ecg_cruces_cero_por_s"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 405,
+        "error": -41.54795321616864,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_ecg_curtosis",
+          "feat_ecg_cruces_cero_por_s"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 423,
+        "error": -43.40769882212433,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_ecg_curtosis",
+          "feat_qt_interval_ms"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00004",
+        "win_index": 480,
+        "error": -41.839235703739135,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_ecg_curtosis",
+          "feat_qt_interval_ms"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00053",
+        "win_index": 3,
+        "error": -36.75233977936661,
+        "top3": [
+          "feat_demo_edad",
+          "feat_ppg_asimetria",
+          "feat_hrv_apen"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00069",
+        "win_index": 51,
+        "error": -20.231480291843198,
+        "top3": [
+          "feat_qtc_fridericia_ms",
+          "feat_ppg_curtosis",
+          "feat_demo_edad"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00069",
+        "win_index": 100,
+        "error": -21.83171316379395,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_qtc_fridericia_ms",
+          "feat_demo_edad"
+        ]
+      },
+      {
+        "subject_id": "SUBJ-00069",
+        "win_index": 307,
+        "error": -17.822264777505552,
+        "top3": [
+          "feat_ppg_curtosis",
+          "feat_demo_edad",
+          "feat_qt_interval_ms"
+        ]
+      }
+    ]
+  },
+  "galeria_val": [
+    {
+      "subject_id": "SUBJ-04194",
+      "win_index": 158,
+      "y_true": 199.9761152563434,
+      "y_pred": 120.46335180807203
+    },
+    {
+      "subject_id": "SUBJ-03929",
+      "win_index": 432,
+      "y_true": 219.24046506331325,
+      "y_pred": 140.9283063521233
+    },
+    {
+      "subject_id": "SUBJ-03929",
+      "win_index": 605,
+      "y_true": 216.16467903530847,
+      "y_pred": 138.92726797478048
+    },
+    {
+      "subject_id": "SUBJ-03929",
+      "win_index": 678,
+      "y_true": 216.8224469487384,
+      "y_pred": 140.84697577090023
+    },
+    {
+      "subject_id": "SUBJ-03929",
+      "win_index": 622,
+      "y_true": 216.1717836392339,
+      "y_pred": 140.65318887643656
+    },
+    {
+      "subject_id": "SUBJ-00747",
+      "win_index": 7,
+      "y_true": 71.39379907814896,
+      "y_pred": 145.9409290709014
+    },
+    {
+      "subject_id": "SUBJ-03078",
+      "win_index": 2,
+      "y_true": 201.9580023147658,
+      "y_pred": 128.79600942395265
+    },
+    {
+      "subject_id": "SUBJ-00747",
+      "win_index": 2,
+      "y_true": 76.79107260024846,
+      "y_pred": 149.83332401060238
+    },
+    {
+      "subject_id": "SUBJ-00747",
+      "win_index": 6,
+      "y_true": 76.92502385590458,
+      "y_pred": 147.3399329405864
+    },
+    {
+      "subject_id": "SUBJ-00747",
+      "win_index": 9,
+      "y_true": 79.65721959069393,
+      "y_pred": 147.54875632641736
+    },
+    {
+      "subject_id": "SUBJ-02920",
+      "win_index": 55,
+      "y_true": 65.54573517703545,
+      "y_pred": 133.32732240975102
+    },
+    {
+      "subject_id": "SUBJ-04100",
+      "win_index": 30,
+      "y_true": 196.5448813791364,
+      "y_pred": 129.42353207575272
+    }
+  ],
+  "figuras": [
+    "error_vs_pas_dev.png",
+    "equidad_dev.png",
+    "smd_criticos.png",
+    "galeria_val.png"
+  ]
+}
